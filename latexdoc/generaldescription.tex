@@ -1136,6 +1136,188 @@ general operations that are defined here, operations that are
 specific to location descriptions are defined in
 Section \refersec{chap:locationdescriptions}.
 
+\bb
+\subsection{DWARF Expression Evaluation Context}
+\label{chap:dwarfexpressionevaluationcontext}
+DWARF expressions and location descriptions (see Section
+\refersec{chap:locationdescriptions}) are evaluated within a
+context provided by the debugger or other DWARF consumer. 
+The context includes the following elements:
+\begin{enumerate}[1. ]
+\itembfnl{Required result kind}
+
+The kind of result required -- either a location or a value -- is 
+determined by the DWARF construct where the expression is found.
+
+\textit{For example, DWARF attributes with \CLASSexprval{} class
+require a value, and attributes with \CLASSlocdesc{} class require 
+a location description (see Section \refersec{datarep:classesandforms}).}
+
+\itembfnl{Initial stack}
+
+In most cases, the DWARF expression stack is empty at the start
+of expression evaluation. In certain circumstances, however, one
+or more values are pushed implicitly onto the stack before evaluation
+of the expression starts (e.g., \DWATdatamemberlocation).
+
+\itembfnl{Current compilation unit}
+
+The current compilation unit is the compilation unit debugging
+information entry that contains the DWARF expression being evaluated.
+
+A current compilation unit is required for operations that reference
+debug information associated with the same compilation unit, including
+indicating if such references use the 32-bit or 64-bit DWARF format.
+ 
+\textit{For example, the \DWOPconstx{} and \DWOPaddrx{} operations
+require the address size, which is a property of the compilation unit.}
+
+\textit{Note that this compilation unit might not be the same as the
+compilation unit determined from the loaded code object corresponding
+to the current program location. For example, the evaluation of the
+expression E associated with a \DWATlocation{} attribute of the debug
+information entry operand of the \DWOPcalln{} operations is evaluated
+with the compilation unit that contains E and not the one that contains
+the \DWOPcalln{} operation expression.}
+
+\itembfnl{Target architecture}
+
+The target architecture is typically provided by the object file
+containing the DWARF information. It may also be refined by instruction
+set identifiers in the line number table.
+
+The target architecture is required for operations that specify
+architecture-specific entities.
+
+\textit{Architecture-specific entities include DWARF register identifiers,
+DWARF address space identifiers, the default address space, and the
+address space address sizes.}
+
+\itembfnl{Current thread}
+
+\textit{Many programming environments support the concept of independent
+threads of execution, where the process and its address space are shared
+among the threads, but each thread has its own stack, program counter,
+and possibly its own block of memory for thread-local storage (TLS). 
+These threads may be implemented in user-space or with kernel threads,
+or by a combination of the two.}
+
+The current thread identifies a current thread of execution. When
+debugging a multi-threaded program, the current thread may be selected
+by a user command that focuses on a specific thread, or it may be selected
+automatically when the running thread stops at a breakpoint.
+
+\textit{If there is no current process (or an image of a process, as from
+a core file), there is no current thread.}
+
+A current thread is required for the \DWOPformtlsaddress{} operation 
+(see Section \refersec{chap:stackoperations}) which provides access to 
+thread-local storage.
+
+\itembfnl{Current call frame}
+
+The current call frame identifies an active invocation of a subprogram.
+It is identified by its address on the call stack (see Section 
+\refersec{chap:framebase}). The address is referred to as the frame base
+or the call frame address (CFA). The call frame information is used to
+determine the base addresses for the call frames of the current thread’s
+call stack (see Section \refersec{chap:callframeinformation}).
+
+\textit{When debugging a running program or examining a core file,
+the current frame may be the topmost (most recently activated) frame 
+(e.g., where a breakpoint has triggered), or may be selected by a user
+command to focus the view on a frame further down the call stack.
+The current frame provides a view of the state of the running process
+at a particular point in time.}
+
+The current call frame (if there is one) must be an active call frame
+in the current call stack.
+
+A current call frame is required for operations that use the contents
+of registers (e.g., \DWOPregn) or frame-local storage (e.g., \DWOPfbreg)
+so that the debugger can retrieve values from the selected view of the
+process state.
+
+\itembfnl{Current lane}
+
+\textit{On SIMD (Single-Instruction Multiple-Data Stream) and SIMT
+(Single-Instruction Multiple-Thread) architectures, fine-grained parallel
+execution can be achieved by dispatching a single instruction across
+multiple data streams (e.g., a vector or array). Some parallel programming
+models allow for the vectorization of loops using SIMD instructions.
+These parallel streams can be considered fine-grain threads of execution,
+or lanes, where all lanes typically share a common stack, program counter,
+and register file.}
+
+\textit{In SIMT architectures, control flow may diverge through the use of
+predication, where each instruction executes only in certain lanes. Some
+SIMT architectures, however, provide separate stacks and register files
+for each lane, and the parallel streams of execution may instead be
+represented as threads (above).}
+
+The current lane is a SIMD/SIMT lane identifier. This applies to source
+languages with scalar code that is vectorized by the compiler using a
+SIMD/SIMT execution model. These implementations map vectorized operations
+to SIMD/SIMT lanes of execution (see Section 3.3.5.4). When debugging a
+SIMD/SIMT program, the current lane is typically selected by a user command
+that focuses on a specific lane.
+
+The current lane number must be consistent with the value of the \DWATnumlanes{}
+attribute of the subprogram corresponding to the current frame and program 
+location. It is consistent if the lane number is greater than or equal to 0 and 
+less than the, possibly default, value of the \DWATnumlanes{} attribute.
+
+If the current program is not using a SIMD/SIMT execution model, the current
+lane is always 0.
+
+A current lane is required for the \DWOPpushlane{} operation (see Section 
+\refersec{chap:stackoperations}), which pushes the value of the current lane.
+
+\itembfnl{Current program counter (PC)}
+
+The current program counter (PC) identifies the current point of execution
+in the current call frame.
+
+The PC in each call frame is the address of the next instruction to be
+executed in that frame. For the top (most recent) frame on the call stack,
+this is where execution would resume; for frames lower on the stack, it
+is where the callee will return. The call frame information is used to
+obtain the value of the return address register to determine the PC of
+the other call frames (see Section \refersec{chap:callframeinformation}).
+
+If there is no current frame, there is no current PC.
+
+The current PC is used during the evaluation of value lists and location 
+lists to select from among multiple program location ranges.
+
+\textit{When evaluating value lists and location lists when no current PC
+is available, only default location descriptions may be used.}
+
+\itembfnl{Current object}
+
+The current object is a data object described by a data object entry 
+(see Section \refersec{chap:dataobjectentries}) that is being inspected. 
+When evaluating expressions that provide attribute values of a data object,
+the containing debugging information entry is the current object. When 
+evaluating expressions that provide attribute values for a type (e.g.,
+\DWATdatalocation{} for a \DWTAGmember), the current object is the data
+object entry (if there is one) that referred to the type entry (e.g., 
+via \DWATtype).
+
+A current object is required for the \DWOPpushobjectaddress{} (see
+Section \refersec{chap:stackoperations}) operation and by some attributes
+(e.g., \DWATdatamemberlocation{} and \DWATuselocation{}) where the object's
+location is provided as part of the initial stack.
+
+\end{enumerate}
+
+\textit{A DWARF expression for a location description may be able to be
+evaluated without a thread, call frame, lane, program counter, or architecture
+context element. For example, the location of a global variable may be able
+to be evaluated without such context, while the location of local variables
+in a stack frame cannot be evaluated without additional context.}
+\eb
+
 \needlines{6}
 \subsection{General Operations}
 \label{chap:generaloperations}
@@ -1174,6 +1356,7 @@ Operations other than \DWOPconsttype{} push a value with the
 operations is larger than can be stored in a single stack element,
 the value is truncated to the element size and the low-order bits
 are pushed on the stack.
+w
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPlitzeroTARG, \DWOPlitoneTARG, \dots, \DWOPlitthirtyoneTARG}
 The \DWOPlitnTARG{} operations encode the unsigned literal values
@@ -1275,7 +1458,10 @@ signed offset together with the \generictype.
 The \DWOPfbregNAME{} operation provides a
 signed LEB128\addtoindexx{LEB128!signed} offset
 from the address specified by the location description in the
-\DWATframebase{} attribute of the current function.
+\DWATframebase{} attribute of the current function
+\bb
+(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
+\eb
 
 \textit{This is typically a stack pointer register plus or minus some offset.}
 
@@ -1473,7 +1659,11 @@ debugging information entry in the current compilation unit, which must be a
 The \DWOPpushobjectaddressNAME{}
 operation pushes the address
 of the object currently being evaluated as part of evaluation
-of a user presented expression. This object may correspond
+of a user presented expression
+\bb
+(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
+\eb
+This object may correspond
 to an independent variable described by its own debugging
 information entry or it may be a component of an array,
 structure, or class whose address has been dynamically
@@ -1493,10 +1683,13 @@ Appendix \refersec{app:aggregateexamples}.}
 \itembfnl{\DWOPformtlsaddressTARG}
 The \DWOPformtlsaddressNAME{}
 operation pops a value from the stack, which must have an
-integral type identifier, translates this
-value into an address in the
-\addtoindex{thread-local storage}
-for a thread, and pushes the address
+integral type identifier, translates this value into an 
+address in the \addtoindex{thread-local storage} for
+\bb
+the current thread (see Section 
+\refersec{chap:dwarfexpressionevaluationcontext}),
+\eb
+and pushes the address
 onto the stack together with the \generictype{} identifier.
 The meaning of the value on the top of the stack prior to this
 operation is defined by the run-time environment.  If the run-time
@@ -1530,10 +1723,15 @@ to perform the computation based on the run-time environment.}
 
 \needlines{6}
 \itembfnl{\DWOPcallframecfaTARG}
-The \DWOPcallframecfaNAME{}
-operation pushes the value of the
-CFA, obtained from the Call Frame Information
-(see Section \refersec{chap:callframeinformation}).
+The \DWOPcallframecfaNAME{} operation pushes the value of the
+\bb
+current call frame address (CFA), 
+\eb
+obtained from the Call Frame Information
+\bb
+(see Section \refersec{chap:dwarfexpressionevaluationcontext} and 
+\eb
+Section \refersec{chap:callframeinformation}).
 
 \textit{Although the value of \DWATframebase{}
 can be computed using other DWARF expression operators,
@@ -1549,18 +1747,10 @@ space efficient to reference that.}
 \itembfnl{\DWOPpushlaneTARG}
 The \DWOPpushlaneNAME{} operation pushes a lane index value
 of the generic type, which provides the context of the lane in
-which the expression is being evaluated.
-See section \refersec{chap:lowlevelinformation}.
-
-\textit{Producers that widen source code into vectorized machine
-code may use this operation to describe the location of a source
-variable as function of a single lane in the widened machine code.}
-
-\textit{Consumers supply the lane argument to obtain the
-location of the instance of that source variable that corresponds
-to the provided lane argument.}
-\eb
-
+which the expression is being evaluated (see 
+Section \refersec{chap:dwarfexpressionevaluationcontext} and 
+Section \refersec{chap:lowlevelinformation}).
+\eb\db
 \end{enumerate}
 
 \textit{Examples illustrating many of these stack operations are
@@ -1956,12 +2146,11 @@ excluding any prologue or epilogue ranges,
 \eb
 and it does not move during its lifetime.
 
-
 \needlines{4}
-\item \textit{Location lists}, which are used to
+\item \textit{Location lists},
 \addtoindexx{location list}
-describe
 \addtoindexx{location description!use in location list}
+which are used to describe
 objects that have a limited lifetime or change their location
 during their lifetime. Location lists are described in
 Section \refersec{chap:locationlists} below.
@@ -2361,6 +2550,12 @@ A location list consists of a sequence of zero or more bounded
 location description or base address entries, optionally followed
 by a default location entry, and terminated by an end-of-list
 entry.
+
+\bb
+If there is no current PC (see Section 
+\refersec{chap:dwarfexpressionevaluationcontext}), only the
+default location list entry is used.
+\eb
 
 Each location list entry begins with a single byte identifying
 the kind of that entry, followed by zero or more operands depending

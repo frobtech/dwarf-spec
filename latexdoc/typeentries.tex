@@ -1264,11 +1264,13 @@ offset then the beginning of the member entry has that same
 bit offset as well.
 
 \item Otherwise, the value must be a \addtoindex{location description}.
-In
-this case, the beginning of the containing entity must be byte
+In this case, the beginning of the containing entity must be byte
 aligned. The beginning address is pushed on the DWARF stack
 before the \addtoindex{location} description is evaluated; the result of
-the evaluation is the base address of the member entry.
+the evaluation is the base address of the member entry
+\bb
+(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
+\eb
 
 \textit{The push on the DWARF expression stack of the base address of
 the containing construct is equivalent to execution of the
@@ -2167,8 +2169,7 @@ pointer to member entry has a
 whose value is a
 null\dash terminated string containing the type name.
 
-The \addtoindex{pointer to member} entry
-has
+The \addtoindex{pointer to member} entry has
 \addtoindexx{type attribute}
 a \DWATtype{} attribute to
 describe the type of the class or structure member to which
@@ -2205,7 +2206,10 @@ class instance. The \DWATuselocation{}
 attribute expects two values to be
 \addtoindexi{pushed}{address!implicit push for member operator}
 onto the DWARF expression stack before
-the \DWATuselocation{} description is evaluated.
+the \DWATuselocation{} description is evaluated
+\bb
+(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
+\eb
 The first value
 \addtoindexi{pushed}{address!implicit push for member operator}
 is the value of the \addtoindex{pointer to member} object

@@ -3102,8 +3102,13 @@ to make the size of this entry match the \HFNlength{} value above.
 Each call frame instruction is defined to take 0 or more
 operands. Some of the operands may be encoded as part of the
 opcode (see Section \refersec{datarep:callframeinformation}).
-The instructions are defined in
-the following sections.
+The instructions are defined in the following sections.
+
+\bb
+The DWARF expressions for call frame information are restricted
+to those operations that do not require a current compilation unit
+(see Section \refersec{chap:dwarfexpressionevaluationcontext}). 
+\eb
 
 \needlines{8}
 Some call frame instructions have operands that are encoded
@@ -3111,7 +3116,6 @@ as DWARF expressions
 (see Section \refersec{chap:generaloperations}).
 The following DWARF
 operators cannot be used in such operands:
-
 
 \begin{itemize}
 \item

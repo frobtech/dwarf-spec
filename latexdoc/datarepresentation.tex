@@ -141,15 +141,15 @@ An \livetarg{datarep:initiallengthvalues}{initial length} field
 \addtoindexx{initial length field|see{initial length}}
 is one of the fields that occur at the beginning
 of those DWARF sections that have a header
-\db	% Delete \dotdebugaranges{},
-(\dotdebuginfo{},
+% Delete \dotdebugaranges{},
+(\dotdebugaddr,\bbeb
+\dotdebugframe,\bbeb
+\dotdebuginfo{},
 \dotdebugline{},
 \dotdebugloclists{},
-\dotdebugnames{} and
-\dotdebugrnglists)
-or the length field
-that occurs at the beginning of the CIE and FDE structures
-in the \dotdebugframe{} section.
+\dotdebugnames{},
+\dotdebugrnglists{} and
+\dotdebugstroffsets\bbeb).\db
 
 \needlines{4}
 In an \addtoindex{initial length} field, the values \wfffffffzero through
@@ -3185,11 +3185,25 @@ defined language.
 \addtoindexx{ANSI-defined language names}
 \addtoindexx{ISO-defined language names}
 
+  %%% Begin DRAFT ONLY NOTE %%%
+  \ifthen{\boolean{isdraft}}{
+  \needlines{5}
+  \bb
+  \textit{NOTE IN DRAFT DOCUMENT ONLY: Per DWARF Committee Issue 241209.1, adopted January 6, 2025,
+  the values in Table \referfol{tab:languageencodings}, as well as the related version schemes in
+  Table \refersec{tab:versionencodingschemes}, are protected 
+  against change so that \DWATlanguagename{} and \DWATlanguageversion{} may be 
+  used in \DWARFVersionV{} producers and consumers prior to completion of this
+  \DWARFVersionVI{} specification.}
+  \eb
+  }
+  %%% End DRAFT ONLY NOTE %%%
+  
 \needlines{10}
 \begin{centering}
 \setlength{\extrarowheight}{0.1cm}
 \begin{longtable}{l|c|c}
-  \caption{Language encodings} \label{tab:languageencodings}\\
+  \caption{Language encodings} \label{tab:languageencodings} \\
   \hline \bfseries Language name&\bfseries Value &\bfseries Default Lower Bound \\
   \hline
 \endfirsthead
