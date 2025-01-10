@@ -1258,9 +1258,9 @@ represented as threads (above).}
 The current lane is a SIMD/SIMT lane identifier. This applies to source
 languages with scalar code that is vectorized by the compiler using a
 SIMD/SIMT execution model. These implementations map vectorized operations
-to SIMD/SIMT lanes of execution (see Section 3.3.5.4). When debugging a
-SIMD/SIMT program, the current lane is typically selected by a user command
-that focuses on a specific lane.
+to SIMD/SIMT lanes of execution (see Section \refersec{chap:lanesinsimdvectorization}).
+When debugging a SIMD/SIMT program, the current lane is typically selected
+by a user command that focuses on a specific lane.
 
 The current lane number must be consistent with the value of the \DWATnumlanes{}
 attribute of the subprogram corresponding to the current frame and program 
