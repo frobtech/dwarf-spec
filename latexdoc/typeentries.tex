@@ -1405,8 +1405,8 @@ called. The name attribute of that formal parameter is defined
 by the current language (for example,
 \texttt{this} for \addtoindex{C++} or \texttt{self}
 for \addtoindex{Objective C}
-and some other languages). That parameter
-also has a \DWATartificial{} attribute whose value is true.
+and some other languages).
+\db
 
 Conversely, if the member function entry describes a static
 member function, the entry does not have a
@@ -1602,8 +1602,9 @@ selects a given variant may be represented in one of three
 ways. The variant entry may have a \DWATdiscrvalueDEFN{}
 attribute\addtoindexx{discriminant value attribute}
 whose value represents the discriminant value selecting
-this variant. The value of this
-attribute is encoded as an LEB128 number. The number is signed
+this variant.
+\db
+The number is signed
 if the tag type for the variant part containing this variant
 is a signed type. The number is unsigned if the tag type is
 an unsigned type.
