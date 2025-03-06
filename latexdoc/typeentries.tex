@@ -1401,7 +1401,13 @@ a \DWATobjectpointerDEFN{} attribute
 whose value is a \livelink{chap:classreference}{reference}
 to the formal parameter entry
 that corresponds to the object for which the function is
-called. The name attribute of that formal parameter is defined
+called. 
+\bb
+Alternatively, the formal parameter may be specified by an attribute value of class
+\CLASSconstant{} that is the zero-based index of the formal parameter 
+that corresponds to the object parameter.
+\eb
+The name attribute of that formal parameter is defined
 by the current language (for example,
 \texttt{this} for \addtoindex{C++} or \texttt{self}
 for \addtoindex{Objective C}

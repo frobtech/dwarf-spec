@@ -1,4 +1,4 @@
-\chapter{Program Scope Entries}
+F\chapter{Program Scope Entries}
 \label{chap:programscopeentries}
 This section describes debugging information entries that
 relate to different levels of program scope: compilation,
@@ -252,7 +252,7 @@ and applicable versions may be found at}
 \DWLNAMEOpenCLCTARG\footnote{This is equivalent to DW\_LANG\_OpenCL in \DWARFVersionV}
 							& \OpenCLC 		& \LVESVVMM \\
 \DWLNAMEOpenCLCPPTARG		& \OpenCLCPP	& \LVESVVMM \\
-\DWLNAMEPFourTARG				& \PFour		& \LVESVVMMPP \\
+\DWLNAMEPFourTARG			& \PFour		& \LVESVVMMPP \\
 \DWLNAMEPascalTARG 			& ISO \Pascal	& \LVESYYYY \\
 \DWLNAMEPLITARG{}	 		& ANSI \PLI 	& \\
 \DWLNAMEPythonTARG{}	 	& \Python 		& \\
@@ -263,7 +263,8 @@ and applicable versions may be found at}
 \DWLNAMESYCLTARG			& \SYCL			& \LVESYYYYRR \\*
 \DWLNAMEUPCTARG{} 			& \UPC~(Unified Parallel C) &
 								\index{Unified Parallel C|see{UPC}} \\*
-\DWLNAMEZigTARG 			& \Zig 			&
+\DWLNAMEVTARG{}				& \V			& \LVESVVMMPP \\*
+\DWLNAMEZigTARG 			& \Zig 			& \\
 \eb
 \end{longtable}
 \end{centering}
@@ -750,10 +751,10 @@ split full compilation unit.}
 \textit{Use of \DWFORMsecoffset{} and other equivalent encodings
 (for example, the abbrev offset in a compilation unit header) are resolved
 relative to the beginning of the contribution of the relevant
-section within the dwo or dwp file and cannot be used for sharing
+section within the .dwo or .dwp file and cannot be used for sharing
 content between multiple compilation units. \DWFORMsecoffset{} may
 not be used when a reference to content in the skeleton unit is
-required (as the value present in the dwo file could not be relocated
+required (as the value present in the .dwo file could not be relocated
 during linking of the skeleton units), such as for the \CLASSaddrptr{} class.}
 \eb
 
