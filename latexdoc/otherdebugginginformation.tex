@@ -1117,7 +1117,10 @@ Table \refersec{tab:indexattributeencodings}.
 \DWIDXcompileunitTARG 	& Index of CU                                  \\
 \DWIDXtypeunitTARG    	& Index of TU (\mbox{local} or foreign)        \\
 \DWIDXdieoffsetTARG   	& Offset of DIE within CU or TU                \\
-\DWIDXparentTARG      	& Index of name \mbox{table} entry for parent  \\
+\DWIDXparentTARG      	& 
+\bb
+						  Offset of the parent entry relative to the start of entry pool
+\eb	\\
 \DWIDXtypehashTARG    	& Hash of type \mbox{declaration}              \\
 \bb
 \DWIDXexternalTARG		& Whether \DWATexternal{} is present

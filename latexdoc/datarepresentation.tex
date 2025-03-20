@@ -2244,7 +2244,11 @@ A location list (see Section \refersec{chap:locationlists}).
 This is represented as either:
 \begin{itemize}
 \item
-An index into the \dotdebugloclists{} section (\DWFORMloclistxTARG).
+An index into the \dotdebugloclists{}
+\bb
+or \dotdebugloclistsdwo{}
+\eb
+section (\DWFORMloclistxTARG).
 The unsigned ULEB operand identifies an offset location
 relative to the base of that section (the location of the first offset
 in the section, not the first byte of the section). The contents of
@@ -2299,7 +2303,11 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 This is represented as either:
 \begin{itemize}
 \item
-An index into the \dotdebugrnglists{} section (\DWFORMrnglistxTARG).
+An index into the \dotdebugrnglists{} 
+\bb
+or \dotdebugrnglistsdwo{}
+\eb
+section (\DWFORMrnglistxTARG).
 The unsigned ULEB operand identifies an offset location
 relative to the base of that section (the location of the first offset
 in the section, not the first byte of the section). The contents of
@@ -3262,7 +3270,9 @@ defined language.
 \DWLNAMEOdin~\ddag			&0x002a &0 \\
 \DWLNAMEPFour~\ddag			&0x002b &0 \\
 \DWLNAMEMetal~\ddag			&0x002c &0 \\
-\DWLNAMEV~\ddag				&0x002d &0
+\DWLNAMEV~\ddag				&0x002d &0 \\
+\DWLNAMEAlgolSixtyEight~\ddag&0x002e&1
+
 \eb
 \\
 \DWLNAMElouser				&0x8000 &  \\

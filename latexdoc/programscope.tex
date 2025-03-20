@@ -218,13 +218,14 @@ and applicable versions may be found at}
 \endlastfoot
 \bb
 \DWLNAMEAdaTARG		 		& ISO \Ada 		& \LVESYYYY \\
+\DWLNAMEAlgolSixtyEightTARG	& \AlgolSixtyEight& \LVESYYYY \\
 \DWLNAMEAssemblyTARG 		& \Assembly		& \\
 \DWLNAMEBLISSTARG 			& \BLISS 		& \\
 \DWLNAMECTARG 				& ISO \C 		& \LVESYYYYMM \\
 %\DWLANGCTARG & Non-standardized C, such as K\&R \addtoindexx{C!non-standard} \\*
 \DWLNAMECplusplusTARG   	& ISO \Cplusplus& \LVESYYYYMM \\
 \DWLNAMECobolTARG 			& ISO \COBOL 	& \LVESYYYY \\
-\DWLNAMECPPforOpenCLTARG	& \CPPforOpenCL& \LVESVVMM \\
+\DWLNAMECPPforOpenCLTARG	& \CPPforOpenCL & \LVESVVMM \\
 \DWLNAMECrystalTARG 		& \Crystal 		& \\
 \DWLNAMECsharpTARG 			& \Csharp 		& \\
 \DWLNAMEDTARG{}		 		& \D 			& \\
@@ -668,17 +669,28 @@ of a \DWATuseUTFeight{} attribute in the full compilation unit
 \bb
 \DWATstroffsets{}
 \eb
-attribute, for indirect strings references from the
+attribute, for indirect string references from
 \bb
-corresponding split full
+this skeleton compilation unit to a (non-split) \dotdebugstroffsets{} section.
 \eb
-compilation unit.
 
-\item A \DWATaddrbase{} attribute.
+\item A \DWATaddrbase{} attribute,
+\bb
+for indirect references from this skeleton compilation unit
+and from the corresponding split full compilation unit 
+(see Section \refersec{chap:splitfullcompilationunitentries})
+to the compilation unit's contribution to the \dotdebugaddr{}
+section. 
+
+\textit{The \DWATaddrbase{} attribute provides context that
+may be necessary to interpret the contents of the corresponding
+split DWARF object file.}
+\eb
 
 \bb
-\item A \DWATrnglistsbase{} attribute, for range list entry references
-from the corresponding split full compilation unit.
+\item A \DWATrnglistsbase{} attribute, for range list entry 
+references from this skeleton compilation unit to a (non-split)
+\dotdebugrnglists{} section.
 \eb
 
 \end{enumerate}
@@ -690,14 +702,7 @@ are placed in the split full compilation unit
 The attributes provided by the skeleton compilation
 unit entry do not need to be repeated in the full compilation
 unit entry.
-
-\textit{The \DWATaddrbase{},
-\bb
-\DWATstroffsets{}, and \DWATrnglistsbase{}
-\eb
-attributes provide context that may be
-necessary to interpret the contents
-of the corresponding \splitDWARFobjectfile.}
+\db
 
 \textit{The \DWATbasetypes{} attribute is not defined for a
 skeleton compilation unit.}
