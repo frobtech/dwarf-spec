@@ -1316,12 +1316,20 @@ of storage needed to hold the value of the data member.
 see Appendix \refersec{app:pascalexample} and
 \refersec{app:ccppbitfieldexamples}.}
 
+\subsection{Property Entries}
+\bb
+\label{chap:propertyentriesinclass}
+A property member\addtoindexx{Property member (of class)}
+is represented by a debugging information entry with the 
+tag \DWTAGproperty, as specified in Section \refersec{chap:propertyentries}.
+\eb
+
 \needlines{8}
 \subsection{Class Variable Entries}
 \label{chap:classvariableentries}
 \addtoindexx{class variable entry}
 A class variable (\doublequote{static data member} in
-\addtoindex{C++}) is a variable shared by all instances
+\addtoindex{C++}) is a variable shared by all instances{Con
 of a class. It is represented by a
 debugging information entry with the tag \DWTAGvariable.
 
@@ -2457,3 +2465,74 @@ order.
 
 \textit{For an example in Fortran 2008, see
   Section~\refersec{app:assumedrankexample}.}
+
+\section{Property Entries}
+\label{chap:propertyentries}
+\livetarg{chap:DWATpropertyforward}{}
+\bb
+\textit{Object-oriented languages, such as \Pascal{} and \ObjC{},
+have properties, which are variable- or data member-like entities
+of compilation units or classes. Syntactically, properties can be accessed
+like variables and data members. However, access is implemented
+by invoking user-defined or compiler-generated subprograms,
+allowing programmed constraints, including but not limited to
+read-only and write-only semantics.}
+
+A property is represented by a debugging information entry with the 
+tag \DWTAGpropertyTARG. A property entry has a \DWATname{} attribute,
+whose value is a null-terminated string containing the property name. 
+A property entry has a \DWATtype{} attribute to denote the type of that
+property.
+
+A property may have \DWATexternal, \DWATvirtuality, \DWATstartscope, 
+\DWATdeclcolumn, \DWATdeclfile{} and \DWATdeclline{} attributes with 
+the respective semantics described for these attributes for 
+\DWTAGmember (see Section \refersec{chap:datamemberentries}).
+
+A property may have one or several of \DWTAGpropertygetterTARG,
+\DWTAGpropertysetterTARG, or \DWTAGpropertystoredTARG{} children to
+represent the getter and setter (member) functions, or underlying
+storage. A \DWTAGpropertystoredNAME{} child describes the
+\Pascal{-style} stored accessor for a property. Each of these tags 
+have a \DWATpropertyforwardTARG{} attribute to refer to a (member)
+function declaration or a data member. If they refer to a function, 
+they may also have \DWTAGformalparameter{} children (matching the
+ones in the function) that can have \DWATdefaultvalue{} attributes
+to declare additional default arguments for when these functions are
+used as property accessors.
+
+Some languages can automatically derive property accessors from a
+data member in the property's parent entity. In such cases the
+\DWATpropertyforward{} attribute of the accessor entry points to the
+\DWTAGproperty{'s} sibling \DWTAGmember{} entry that holds the 
+property's underlying storage. In the case of a global property it
+may point to a \DWTAGvariable{} or \DWTAGconstant.
+
+Property accessors may also have any other attributes allowed in a
+\DWTAGsubprogram{} entry. If the value of a property can be derived
+by evaluating a DWARF expression, the \DWTAGpropertygetter{} may have
+a \DWATlocation{} holding a DWARF expression that uses
+\DWOPpushobjectaddress{} to inquire of the address of the property's
+parent entity.
+
+To change the accessibility of a property in an inherited class, an 
+access declaration (see Section \refersec{chap:accessdeclarations})
+can be specified with the property name and accessibility. For example,
+if an inherited property (\texttt{InheritedProperty} in the following)
+becomes private in a subclass (\texttt{SubClass}), it is sufficient to
+add the following to the subclass entry:
+\eb
+
+\begin{figure}[ht]
+\begin{dwflisting}
+\begin{alltt}
+    \DWTAGclasstype
+        \DWATname("Subclass")
+        \DWTAGinheritance
+        ...
+        \DWTAGaccessdeclaration
+            \DWATname("InheritedProperty")
+            \DWATaccessibility(\DWACCESSprivate)
+\end{alltt}
+\end{dwflisting}
+\end{figure}

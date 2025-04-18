@@ -3,7 +3,7 @@
 % If draft is in the document class list, pix are just suggested
 % by an outline, that is, the pic does not appear as a picture.
 %
-\newcommand{\docdate}{March 20, 2025}
+\newcommand{\docdate}{April 18, 2025}
 \newcommand{\thisversion}{6}
 %
 
@@ -18,6 +18,8 @@
 \usepackage{palatino}
 \usepackage{cmtt}
     \renewcommand{\ttdefault}{cmtt}	% Use Computer Modern Typewriter instead of Courier
+
+
 \usepackage{url} 	        % for color in letters. Links instead?
 \usepackage[usenames]{color}% for color in letters. Links instead?
 \usepackage{ellipsis} 	    % provides ... as \dots
@@ -398,11 +400,11 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 % the following chapter starts on an odd numbered page
 %
 \condlinenumbers\include{introduction}              \emptypage
-\condlinenumbers\include{generaldescription}        %\emptypage
+\condlinenumbers\include{generaldescription}        \emptypage
 \condlinenumbers\include{programscope}              %\emptypage
 \condlinenumbers\include{dataobject}                \emptypage
-\condlinenumbers\include{typeentries}               %\emptypage
-\condlinenumbers\include{otherdebugginginformation} \emptypage
+\condlinenumbers\include{typeentries}               \emptypage
+\condlinenumbers\include{otherdebugginginformation} %\emptypage
 \condlinenumbers\include{datarepresentation}        %\emptypage
 
 %  The \appendix command toggles us into appendix chapters

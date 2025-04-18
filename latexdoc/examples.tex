@@ -659,16 +659,6 @@ in Figure \refersec{fig:fortranarrayexampledwarfdescription}.
             !                 offset(dims\_str, [lower|upper]\_bound)
             !  That is, the expression does not get longer for each successive
             !  dimension (other than to express the larger offsets involved).
-\end{alltt}
-\end{dwflisting}
-\caption{Fortran array example: DWARF description}
-\label{fig:fortranarrayexampledwarfdescription}
-\end{figure}
-
-\begin{figure}
-\figurepart{2}{2}
-\begin{dwflisting}
-\begin{alltt}
 3\$: \DWTAGstructuretype
         \DWATname("array\_ptr")
         \DWATbytesize(constant sizeof(REAL) + sizeof(desc<1>))
@@ -4709,7 +4699,6 @@ This function may be described in DWARF as shown in Figure
 \begin{dwflisting}
 \begin{alltt}
 
-
     \DWTAGsubprogram
         \DWATname ("vec_add")
         \DWATnumlanes .vallist.0
@@ -4741,4 +4730,147 @@ This function may be described in DWARF as shown in Figure
 \end{dwflisting}
 \caption{SIMD Lane Example: DWARF Encoding}
 \label{fig:simdlaneexampledwarfencoding}
+\end{figure}
+\clearpage
+
+\section{Property Example}
+\label{app:propertyexample}
+\bb
+Consider the \Pascal{} example of definitions of several
+variable-like properties, namely \texttt{PropfromMethods},
+\texttt{PropFromField}, \texttt{Indexed} and
+\texttt{MaybeStored} in Figure \referfol{fig:propertyexamplepascalsource}.
+\eb
+
+\begin{figure}[ht]
+\begin{nlnlisting}
+
+TClass = class
+
+  ! Read-only field
+  !
+  private
+    PrivateField: integer;
+  public
+    property PropFromField: integer read PrivateField;
+
+  ! User-provided read and write
+  !
+  private
+    function GetProp: integer;
+    procedure SetProp(AVal: integer);
+  public
+    property PropFromMethods: integer read GetProp write SetProp;
+
+  ! Indexed property
+  !
+  private
+    function GetValue(x: word; AIndex: Integer): char;
+  public
+    property Indexed[x: word]: char index 1 read GetValue;
+	
+  ! Stored property
+  !
+  private
+    function shouldStore: boolean;
+  public
+    property MaybeStored: integer stored shouldStore;
+	
+end;
+
+\end{nlnlisting}
+\caption{Property Example: Pascal Source}
+\label{fig:propertyexamplepascalsource}
+\end{figure}
+
+\needlines{8}
+\bb
+A DWARF representation for this example, with many details
+elided, is shown in
+Figure \referfol{fig:propertyexampledwarfencoding}.
+\eb
+
+\begin{figure}[ht]
+\figurepart{1}{2}
+\begin{dwflisting}
+\begin{alltt}
+
+\DWTAGclasstype
+    \DWATname("TClass")
+
+    ! Read-only field
+    !
+    \DWTAGmember                        ! PrivateField: integer;
+        \DWATaccessibility(\DWACCESSprivate)
+        \DWATname("PrivateField")
+        \DWATtype(ref to integer)
+    \DWTAGproperty                      ! property PropFromField: integer
+        \DWATaccessibility(\DWACCESSpublic)
+        \DWATname("PropFromField")
+        \DWTAGpropertygetter           !          read PrivateField;
+            \DWATpropertyforward(ref to PrivateField)   ! Note: read-only
+    !
+    ! User-provided read and write
+    !
+    \DWTAGsubprogram                    ! function GetProp: integer;
+        \DWATaccessibility(\DWACCESSprivate)
+        \DWATname("GetProp")
+        ...
+    \DWTAGsubprogram                    ! procedure SetProp(AVal: Integer);
+        \DWATaccessibility(\DWACCESSprivate)
+        \DWATname("SetProp")
+        ...
+    \DWTAGproperty                      ! property PropFromMethods: integer
+        \DWATaccessibility(\DWACCESSpublic)
+	    \DWATname("PropFromMethods")
+        \DWTAGpropertygetter           !          read GetProp
+            \DWATpropertyforward(ref to GetProp)
+        \DWTAGpropertysetter           !          write SetProp;    
+            \DWATpropertyforward(ref to SetProp)
+\end{alltt}
+\end{dwflisting}
+\caption{Property Example: DWARF Encoding}
+\label{fig:propertyexampledwarfencoding}
+\end{figure}
+
+\begin{figure}[ht]
+\figurepart{2}{2}
+\begin{dwflisting}
+\begin{alltt}
+    !
+    ! Indexed property
+    !
+    \DWTAGsubprogram                    ! function GetValue
+        \DWATaccessibility(\DWACCESSprivate)
+        \DWATname("GetValue")           !        (x: word; AIndex: Integer): char;
+        \DWATtype(ref to char)
+        \DWTAGformalparameter          ! implicit _this
+        \DWTAGformalparameter          ! x (no default specified)
+        \DWTAGformalparameter          ! AIndex
+             \DWATdefaultvalue         !
+                 \DWOPlitone              ! default index =1
+        ...
+    \DWTAGproperty                      ! property Indexed[x: word]: char index 1 
+        \DWATaccessibility(\DWACCESSpublic)
+        \DWATname("Indexed")
+        \DWTAGpropertygetter           !          read GetValue;
+            \DWATpropertyforward(ref to GetValue)
+    !
+    ! Stored property
+    !
+    \DWTAGsubprogram                    ! function shouldStore : boolean;
+        \DWATaccessibility(\DWACCESSprivate)
+        \DWATname("shouldStore")
+        \DWATtype(ref to boolean)
+    \DWTAGproperty                      ! property MaybeStored: integer
+        \DWATaccessibility(\DWACCESSpublic)
+        \DWATname("MaybeStored")
+        \DWTAGpropertystored           !          stored shouldStore;
+            \DWATpropertyforward(ref to shouldStore)
+\end{alltt}
+\end{dwflisting}
+\begin{center}
+\vspace{3mm}
+Figure~\ref{fig:propertyexampledwarfencoding}: Property Example: DWARF Encoding \textit{(concluded)}
+\end{center}
 \end{figure}

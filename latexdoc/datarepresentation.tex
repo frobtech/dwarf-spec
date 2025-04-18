@@ -1399,7 +1399,7 @@ tag names are given in Table \refersec{tab:tagencodings}.
 with null bytes.}
 \eb
 
-\needlines{20}
+%\needlines{20}
 \begin{centering}
 \setlength{\extrarowheight}{0.1cm}
 \begin{longtable}{l|c}
@@ -1412,6 +1412,7 @@ with null bytes.}
   \multicolumn{2}{l}{\emph{Continued on next page}}
 \endfoot
   \hline
+  \multicolumn{2}{l}{\ddagnewinversionx}
 \endlastfoot
 \DWTAGarraytype{} 			&0x01 \\
 \DWTAGclasstype				&0x02 \\
@@ -1491,6 +1492,10 @@ with null bytes.}
 \DWTAGcallsiteparameter 	& 0x49  \\
 \DWTAGskeletonunit 			& 0x4a  \\
 \DWTAGimmutabletype 		& 0x4b  \\
+\bbeb \DWTAGproperty~\ddag		& 0x4c  \\
+\bbeb \DWTAGpropertygetter~\ddag	& 0x4d	\\
+\bbeb \DWTAGpropertysetter~\ddag	& 0x4e	\\
+\bbeb \DWTAGpropertystored~\ddag	& 0x4f	\\
 \DWTAGlouser				& 0x4080\\
 \DWTAGhiuser				& \xffff\\
 \end{longtable}
@@ -2019,8 +2024,10 @@ Table \referfol{tab:attributeencodings}.
 \bbeb
 \DWATnumlanes~\ddag	&0x94&	\CLASSconstant, \CLASSexprval, \CLASSvallist
 								\addtoindexx{number of lanes attribute} \\
-\DWATlouser& 0x2000 & --- \addtoindexx{low user attribute encoding}  \\
-\DWAThiuser&\xiiifff& --- \addtoindexx{high user attribute encoding} \\
+\bbeb
+\DWATpropertyforward~\ddag &0x95& \CLASSreference \\
+\DWATlouser			& 0x2000 & --- \addtoindexx{low user attribute encoding}  \\
+\DWAThiuser			&\xiiifff& --- \addtoindexx{high user attribute encoding} \\
 
 \end{longtable}
 \end{centering}
@@ -2072,7 +2079,10 @@ the purpose and general usage of each class):
 
 \item \CLASSaddress \\
 \livetarg{datarep:classaddress}{}
-Represented as either:
+Represented as 
+\bb
+one of:
+\eb
 \begin{itemize}
 \item An object of appropriate size to hold an
 address on the target machine (\DWFORMaddrTARG).
@@ -2094,6 +2104,11 @@ The representation of a \DWFORMaddrxoneNAME, \DWFORMaddrxtwoNAME,
 which is similarly interpreted.
 The index is relative to the value of the \DWATaddrbase{} attribute
 of the associated compilation unit.
+
+\bb
+\item A sum (\DWFORMaddrxoffset) of an address, using one of 
+the above forms, and an offset, using one of the constant forms.
+\eb
 
 \end{itemize}
 
@@ -2391,15 +2406,7 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 \textit{A debugging information entry that may be referenced by
 another compilation unit using
 \DWFORMrefaddr{} must have a global symbolic name.}
-
-\needlines{5}
-\textit{For a reference from one executable or shared object file to
-another, the reference is resolved by the debugger to identify
-the executable or shared object file and the offset into that
-file\textquoteright s \dotdebuginfo{}
-section in the same fashion as the run
-time loader, either when the debug information is first read,
-or when the reference is used.}
+\db
 
 \item
 The third type of reference can identify any debugging
@@ -2621,8 +2628,10 @@ Table \referfol{tab:attributeformencodings}.
 \DWFORMaddrxtwo{}    	&0x2a &\CLASSaddress \\
 \DWFORMaddrxthree{}  	&0x2b &\CLASSaddress \\
 \DWFORMaddrxfour{}   	&0x2c &\CLASSaddress \\
-\bbeb \DWFORMstrpeight   ~\ddag&0x2d&\CLASSstring \\
-\bbeb \DWFORMstrpsupeight~\ddag&0x2e&\CLASSstring \\
+\bbeb \DWFORMstrpeight   ~\ddag&0x2d &\CLASSstring \\
+\bbeb \DWFORMstrpsupeight~\ddag&0x2e &\CLASSstring \\
+\bbeb \DWFORMaddrxoffset ~\ddag &0x2f &\CLASSaddress \\
+
 \end{longtable}
 \end{centering}
 
@@ -3271,7 +3280,8 @@ defined language.
 \DWLNAMEPFour~\ddag			&0x002b &0 \\
 \DWLNAMEMetal~\ddag			&0x002c &0 \\
 \DWLNAMEV~\ddag				&0x002d &0 \\
-\DWLNAMEAlgolSixtyEight~\ddag&0x002e&1
+\DWLNAMEAlgolSixtyEight~\ddag&0x002e&1 \\
+\DWLNAMENim~\ddag			&0x002f &0
 
 \eb
 \\
@@ -4292,6 +4302,7 @@ code, and the attribute value.
 \DWATmutable,
 \DWATordering,
 \DWATpicturestring,
+\bbeb \DWATpropertyforward,
 \DWATprototyped,
 \DWATrank,
 \DWATreference,
@@ -4364,14 +4375,26 @@ and \DWFORMblock.
 \DWTAGreferencetype,
 \DWTAGrvaluereferencetype,
 \DWTAGptrtomembertype,
+\bb
+\DWTAGpropertygetter,
+\DWTAGpropertysetter,
+\DWTAGpropertystored, 
+\eb
 or \DWTAGfriend, and the referenced
 type (via the \DWATtype{} or
 \DWATfriend{} attribute) has a
 \DWATname{} attribute, append to S the letter 'N', the DWARF
-attribute code (\DWATtype{} or
-\DWATfriend), the context of
+attribute code
+\bb
+(\DWATfriend, \DWATpropertyforward{} or \DWATtype),
+\eb
+the context of
 the type (according to the method in Step 2), the letter 'E',
-and the name of the type. For \DWTAGfriend, if the referenced
+and the name of the type. For \DWTAGfriend{}
+\bb
+and \DWATpropertyforward,
+\eb
+if the referenced
 entry is a \DWTAGsubprogram, the context is omitted and the
 name to be used is the ABI-specific name of the subprogram
 (for example, the mangled linker name).
@@ -4383,8 +4406,7 @@ name to be used is the ABI-specific name of the subprogram
 \DWTAGptrtomembertype, or
 \DWTAGfriend, but has
 a \DWATtype{} attribute, or if the referenced type (via
-the \DWATtype{} or
-\DWATfriend{} attribute) does not have a
+the \DWATfriend{} or \DWATtype{} attribute) does not have a
 \DWATname{} attribute, the attribute is processed according to
 the method in Step 4 for an attribute that refers to another
 type entry.
