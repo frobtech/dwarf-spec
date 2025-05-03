@@ -1545,18 +1545,30 @@ Finally, the child encoding is followed by a series of
 attribute specifications. Each attribute specification
 consists of two parts
 \bb
-(except for \DWFORMimplicitconst{}, \DWFORMaddrxoffset{}
+(except for \DWFORMaddrxoffset{}, \DWFORMimplicitconst{} 
 and \DWFORMindirect{}, see below).
 \eb
 The first part is an
 unsigned LEB128\addtoindexx{LEB128!unsigned}
-number representing the attribute\textquoteright s name.
+number representing the attribute\textquoteright{s} name.
 The second part is an
 unsigned LEB128\addtoindexx{LEB128!unsigned}
-number representing the attribute\textquoteright s form.
+number representing the attribute\textquoteright{s} form.
 The series of attribute specifications ends with an
 entry containing 0 for the name and 0 for the form.
 
+\bb
+For attributes with the form \DWFORMaddrxoffsetTARG{},
+the attribute specification contains
+two unsigned LEB128 numbers, each representing a form. The first
+form must be of class address and the second of class constant.
+Using this form in an attribute of a debugging information entry
+results in two values: a value for the first
+form and a value for the second form. The total value of the
+attribute is the sum of those two values.
+\eb
+
+\needlines{6}
 \bb
 For attributes with the form \DWFORMimplicitconstTARG{},
 in addition to the attribute name and form values,
@@ -1567,41 +1579,34 @@ number.
 \label{datarep:attributeencodingsimplicitconst}
 The value of this number is used as the value of the
 attribute.
+\bb
+This form is only used in an abbreviation section (\dotdebugabbrev{}
+or \dotdebugabbrevdwo).
+\eb
 
 \bb
-For attributes with the form \DWFORMaddrxoffsetTARG{}, following the
-attribute name, the attribute specification contains
-two unsigned LEB128 numbers, each representing a form. The first
-form must be of class address and the second of class constant. Values
-using this form in the \dotdebuginfo{} section contain a value for the first
-form followed by a value for the second form. The total value of the
-\DWFORMaddrxoffsetNAME{} is then computed by adding those two values together
-(if the first value is an indirect address, that is resolved first
-before adding it to the second value).
+\textit{This form saves space by avoiding repetition of the same 
+attribute value in multiple places in a \dotdebuginfo{} or
+\dotdebuginfodwo{} section.}
 \eb
 
 \needlines{5}
 \bb
 For attributes with the form \DWFORMindirectTARG{},
-the actual attribute form value itself is in the \dotdebuginfo{}
-section which begins with an unsigned LEB128 number that
+the actual attribute form value itself is in the
+debugging information entry section
+(\dotdebuginfo{} or \dotdebuginfodwo{}),
+which begins with an unsigned LEB128 number that
 specifies the actual form, followed by the value according to
 that form.
+This form is only used in an abbreviation section (\dotdebugabbrev{}
+or \dotdebugabbrevdwo).
 \eb
-This allows producers to choose forms for particular attributes
-\addtoindexx{abbreviations table!dynamic forms in} dynamically,
-without having to add a new entry to the abbreviations table.
 
 \bb
-If the actual attribute form is \DWFORMimplicitconst, the form is
-(still) followed by a signed LEB128 number.
-
-\needlines{4}
-If the actual attribute form is itself \DWFORMindirect, the indirection
-repeats. There may be one or more occurrences of \DWFORMindirect{} in
-sequence until a non-\DWFORMindirect{} form is reached. The sequence of
-\DWFORMindirect{} forms does not have any effect other than to use up
-space.
+\textit{This form allows producers to choose forms for particular attributes
+\addtoindexx{abbreviations table!dynamic forms in} dynamically,
+without having to add a new entry to the abbreviations table.}
 \eb
 
 The abbreviations for a given compilation unit end with an
