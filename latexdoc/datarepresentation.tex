@@ -1545,7 +1545,7 @@ Finally, the child encoding is followed by a series of
 attribute specifications. Each attribute specification
 consists of two parts
 \bb
-(except for \DWFORMaddrxoffset{}, \DWFORMimplicitconst{} 
+(except for \DWFORMaddroffset{}, \DWFORMimplicitconst{} 
 and \DWFORMindirect{}, see below).
 \eb
 The first part is an
@@ -1558,9 +1558,10 @@ The series of attribute specifications ends with an
 entry containing 0 for the name and 0 for the form.
 
 \bb
-For attributes with the form \DWFORMaddrxoffsetTARG{},
-the attribute specification contains
-two unsigned LEB128 numbers, each representing a form. The first
+For attributes with the form \DWFORMaddroffsetTARG{},
+in addition to the attribute name and form values,
+the attribute specification contains a third and fourth part, 
+each an unsigned LEB128 number representing a form. The first
 form must be of class address and the second of class constant.
 Using this form in an attribute of a debugging information entry
 results in two values: a value for the first
@@ -2111,7 +2112,7 @@ The index is relative to the value of the \DWATaddrbase{} attribute
 of the associated compilation unit.
 
 \bb
-\item A sum (\DWFORMaddrxoffset) of an address, using one of 
+\item A sum (\DWFORMaddroffset) of an address, using one of 
 the above forms, and an offset, using one of the constant forms.
 \eb
 
@@ -2633,9 +2634,9 @@ Table \referfol{tab:attributeformencodings}.
 \DWFORMaddrxtwo{}    	&0x2a &\CLASSaddress \\
 \DWFORMaddrxthree{}  	&0x2b &\CLASSaddress \\
 \DWFORMaddrxfour{}   	&0x2c &\CLASSaddress \\
-\bbeb \DWFORMstrpeight   ~\ddag&0x2d &\CLASSstring \\
-\bbeb \DWFORMstrpsupeight~\ddag&0x2e &\CLASSstring \\
-\bbeb \DWFORMaddrxoffset ~\ddag &0x2f &\CLASSaddress \\
+\bbeb \DWFORMstrpeight~\ddag    &0x2d &\CLASSstring \\
+\bbeb \DWFORMstrpsupeight~\ddag &0x2e &\CLASSstring \\
+\bbeb \DWFORMaddroffset~\ddag   &0x2f &\CLASSaddress \\
 
 \end{longtable}
 \end{centering}

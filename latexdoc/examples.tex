@@ -659,6 +659,16 @@ in Figure \refersec{fig:fortranarrayexampledwarfdescription}.
             !                 offset(dims\_str, [lower|upper]\_bound)
             !  That is, the expression does not get longer for each successive
             !  dimension (other than to express the larger offsets involved).
+\end{alltt}
+\end{dwflisting}
+\caption{Fortran array example: DWARF description}
+\label{fig:fortranarrayexampledwarfdescription}
+\end{figure}
+
+\begin{figure}
+\figurepart{2}{2}
+\begin{dwflisting}
+\begin{alltt}
 3\$: \DWTAGstructuretype
         \DWATname("array\_ptr")
         \DWATbytesize(constant sizeof(REAL) + sizeof(desc<1>))
