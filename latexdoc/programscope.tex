@@ -1,4 +1,4 @@
-F\chapter{Program Scope Entries}
+\chapter{Program Scope Entries}
 \label{chap:programscopeentries}
 This section describes debugging information entries that
 relate to different levels of program scope: compilation,
@@ -1991,6 +1991,13 @@ describe the coordinates of the subroutine declaration that
 was inlined, rather they describe the coordinates of the call.
 }
 
+\bb
+An inlined subroutine entry may also have a \DWATalloctype{}
+attribute referencing a debugging information entry for a type,
+which is interpreted in the same way as for a \DWTAGcallsite{}
+entry.
+\eb
+
 An inlined subroutine entry may have
 a\hypertarget{chap:DWATconstexprcompiletimeconstantfunction}{}
 \DWATconstexprDEFN{} attribute,\addtoindexx{constant expression attribute}
@@ -2480,6 +2487,20 @@ line, and declaration column attributes, respectively
 \textit{The call file, call line and call column coordinates do
 not describe the coordinates of the subroutine declaration that
 was called, rather they describe the coordinates of the call.}
+
+\bb
+The call site may have a \DWATalloctypeDEFN{}
+\livetargi{chap:DWATalloctype}{}{allocated type attribute!of call site entry}
+attribute referencing a debugging information entry for the type
+that the type-agnostic callee operates on when called from this call site. 
+In particular, if the callee's primary purpose is to allocate memory,
+it refers to the type of the allocated object. The referenced type
+may be a reasonable guess if no reliable type information is available.
+
+\textit{This attribute should only be used when either the callee is a
+memory allocation subroutine or the programmer has requested its use
+at a specific call site or for calls to a specific subroutine.}
+\eb
 
 \needlines{5}
 \subsection{Call Site Parameters}
