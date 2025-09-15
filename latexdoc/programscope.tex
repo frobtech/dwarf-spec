@@ -1795,6 +1795,23 @@ types and values. The exceptions are:
 Section \refersec{chap:templateparameters}.
 
 \needlines{4}
+\bb
+\item Each function parameter pack declaration appearing in the
+template definition is represented by a debugging information
+entry with the tag \DWTAGformalparameterpackTARG. Each such entry
+may have a \DWATname{} attribute, whose value is a null-terminated
+string containing the name of the function parameter pack as it
+appears in the source program.
+
+Each element of the function parameter pack is represented by a
+debugging information entry with the tag \DWTAGformalparameter.
+These entries are children of the debugging information entry
+with the tag \DWTAGformalparameterpack. Each such entry does not
+have a \DWATname{} attribute. Each such entry has a \DWATtype{}
+attribute describing the type of the formal parameter in this
+instantiation.
+\eb
+
 \item If the compiler has generated a separate compilation unit
 to hold the template instantiation and that compilation unit
 has a different name from the compilation unit containing

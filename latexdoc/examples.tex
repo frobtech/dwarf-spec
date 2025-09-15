@@ -4884,3 +4884,198 @@ Figure \referfol{fig:propertyexampledwarfencoding}.
 Figure~\ref{fig:propertyexampledwarfencoding}: Property Example: DWARF Encoding \textit{(concluded)}
 \end{center}
 \end{figure}
+
+\clearpage
+
+\needlines{10}
+\section{Variadic Template Example}
+\label{app:variadictemplateexample}
+\bb
+Consider the \Cplusplus{} example of variadic template parameters and
+formal parameters in Figure \referfol{fig:variadictemplateexampleCplusplussource}.
+It defines a type-safe version of the classic \Cplusplus{} \texttt{printf()}
+function which uses no auxillary macros.
+\eb
+
+\begin{figure}[ht]
+\begin{nlnlisting}
+
+/*   Base function for printf() with only a control string parameter */
+/**/
+void printf(const char* s) {
+  while (*s) {
+    std::cout << *s++;
+  }
+}
+
+/*   General template for variable number of parameters */
+/**/
+template<typename T, typename... PackTypes>				/* a template parameter pack */
+void printf(const char* s, T value, PackTypes... args) {/* a formal parameter pack   */
+  while (*s) {
+    if (*s == '%' && *++s != '%') {
+      std::cout << value;
+      return printf (++s, args...);						/* note recursion */
+    }
+    std::cout << *s++;
+  }
+}
+
+/*   Instantiate and use printf() for the specific types   */
+/*   in the control string                                 */
+/**/ 
+int x;
+printf<int, char, int> ("%c %d", x, 'x', 3);
+
+\end{nlnlisting}
+\caption{Variadic Template Example: \Cplusplus Source}
+\label{fig:variadictemplateexampleCplusplussource}
+\end{figure}
+
+\needlines{9}
+\bb
+The instiatiation of \texttt{printf<int, char, int> ("\%c \%d", x, 'x', 3);}
+will typically result in three instantiations due to the recursive
+instantiation of \texttt{printf()} within itself. Successive instantiations
+have one fewer types in its formal parameter pack, as in
+\begin{alltt}\small
+    printf<int,char,int> (const char* s, int value, char, int);
+                                                       // args => char, int
+    printf<char,int>     (const char* s, char value, int);  // args => int
+    printf<int>          (const char* s, int value);   // args => (empty)
+\end{alltt}
+\eb
+
+\bb
+The base case for \texttt{printf()}, when \texttt{args} is empty,
+is not the result of instantiation--it must be provided explicitly. 
+The top-level DWARF for this, omitting the body, is shown in 
+Figure \referfol{fig:basepartofvariadictemplateexampledwarfencoding}.
+\eb
+
+\begin{figure}[ht]
+\begin{dwflisting}
+\begin{alltt}
+! printf (const char* s);
+!
+1\$:   \DWTAGsubprogram
+          \DWATname("printf")
+2\$:       \DWTAGformalparameter
+              \DWATname("s")
+              \DWATtype(reference to type "const char*")
+
+\end{alltt}
+\end{dwflisting}
+\caption{Base Part of Variadic Template Example: DWARF Encoding}
+\label{fig:basepartofvariadictemplateexampledwarfencoding}
+\end{figure}
+
+\bb
+The top level DWARF, omitting the body, for each of the successive
+instantiations, is show in Figure
+\referfol{fig:recursivepartofvariadictemplateexampledwarfencoding}.
+\eb
+
+\begin{figure}[ht]
+\figurepart{1}{3}
+\begin{dwflisting}
+\begin{alltt}
+
+! 1) printf<int,char,int> (const char* s, int value, char, int);
+!                                                             // args => char, int
+10\$:  \DWTAGsubprogram
+          \DWATname("printf")
+11\$:      \DWTAGtemplatetypeparameter
+              \DWATname("T")
+              \DWATtype(reference to base type "int")
+12\$:      \DWTAGtemplateparameterpack
+              \DWATname("PackTypes")
+13\$:          \DWTAGtemplatetypeparameter
+                  ! no DW_AT_name attribute
+                  \DWATtype(reference to base type "char")
+14\$:          \DWTAGtemplatetypeparameter
+                  ! no DW_AT_name attribute
+                  \DWATtype(reference to base type "int")
+15\$:      \DWTAGformalparameter
+              \DWATname("s")
+              \DWATtype(reference to type "const char*")
+16\$:      \DWTAGformalparameter
+              \DWATname("value")
+              \DWATtype(reference to base type "int")
+17\$:      \DWTAGformalparameterpack
+              \DWATname("args")
+18\$:          \DWTAGformalparameter
+                  ! no DW_AT_name attribute
+                  \DWATtype(reference to base type "char")
+19\$:          \DWTAGformalparameter
+                  ! no DW_AT_name attribute
+                  \DWATtype(reference to base type "int")
+\end{alltt}
+\end{dwflisting}
+\caption{Recursive Part of Variadic Template Example: DWARF Encoding}
+\label{fig:recursivepartofvariadictemplateexampledwarfencoding}
+\end{figure}
+
+\begin{figure}[ht]
+\figurepart{2}{3}
+\begin{dwflisting}
+\begin{alltt}
+
+! 2) printf<char,int> (int value, char, int);  // args => int
+!
+20\$:  \DWTAGsubprogram
+          \DWATname("printf")
+21\$:      \DWTAGtemplatetypeparameter
+              \DWATname("T")
+              \DWATtype(reference to base type "int")
+22\$:      \DWTAGtemplateparameterpack
+              \DWATname("PackTypes")
+23\$:          \DWTAGtemplatetypeparameter
+                  ! no DW_AT_name attribute
+                  \DWATtype(reference to base type "int")
+24\$:      \DWTAGformalparameter
+              \DWATname("s")
+              \DWATtype(reference to type "const char*")
+25\$:      \DWTAGformalparameter
+              \DWATname("value")
+              \DWATtype(reference to base type "char")
+26\$:      \DWTAGformalparameterpack
+              \DWATname("args")
+27\$:          \DWTAGformalparameter
+                  ! no DW_AT_name attribute
+                  \DWATtype(reference to base type "int")
+\end{alltt}
+\end{dwflisting}
+Figure~\ref{fig:recursivepartofvariadictemplateexampledwarfencoding}:
+    Recursive Part of Variadic Template Example: DWARF Encoding \textit{(continued)}
+\label{fig:recursivepartofvariadictemplateexampledwarfencoding}
+\end{figure}
+
+\begin{figure}[ht]
+\figurepart{3}{3}
+\begin{dwflisting}
+\begin{alltt}
+
+! 3) printf<int> (char, int);  // args => (empty)
+!
+30\$:  \DWTAGsubprogram
+          \DWATname("printf")
+31\$:      \DWTAGtemplatetypeparameter
+              \DWATname("T")
+              \DWATtype(reference to base type "int")
+32\$:      \DWTAGtemplateparameterpack
+              \DWATname("PackTypes")
+33\$:      \DWTAGformalparameter
+              \DWATname("s")
+              \DWATtype(reference to type "const char*")
+34\$:      \DWTAGformalparameter
+              \DWATname("value")
+              \DWATtype(reference to base type "int")
+35\$:      \DWTAGformalparameterpack
+              \DWATname("args")
+\end{alltt}
+\end{dwflisting}
+Figure~\ref{fig:recursivepartofvariadictemplateexampledwarfencoding}:
+    Recursive Part of Variadic Template Example: DWARF Encoding \textit{(concluded)}
+\label{fig:recursivepartofvariadictemplateexampledwarfencoding}
+\end{figure}

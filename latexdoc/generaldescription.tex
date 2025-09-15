@@ -49,6 +49,7 @@ described in Chapters 3, 4 and 5.
 \DWTAGenumerator,
 \DWTAGfiletype,
 \DWTAGformalparameter,
+\bbeb \DWTAGformalparameterpack,
 \DWTAGfriend,
 \DWTAGgenericsubrange,
 \DWTAGimmutabletype,
@@ -85,6 +86,7 @@ described in Chapters 3, 4 and 5.
 \DWTAGsubrangetype,
 \DWTAGsubroutinetype,
 \DWTAGtemplatealias,
+\bbeb \DWTAGtemplateparameterpack,
 \DWTAGtemplatetypeparameter,
 \DWTAGtemplatevalueparameter,
 \DWTAGthrowntype,
@@ -2055,7 +2057,7 @@ subprogram entry point.}
 The \DWOPextendedNAME{} opcode encodes an extension operation. It has
 at least one operand: a ULEB128 constant identifying the extension operation.
 The remaining operands are defined by the extension opcode, which are named
-using a prefix of \DWOPEXT.
+using a prefix of \DWOPEXTMARK.
 The extension opcode 0 is reserved.
 \eb
 
@@ -3476,16 +3478,38 @@ A template value parameter is represented by a debugging information
 entry with the tag
 \addtoindexx{template value parameter entry}
 \DWTAGtemplatevalueparameterTARG.
+\bb
+A template parameter pack is represented by a debugging information
+entry with the tag \DWTAGtemplateparameterpackTARG.
+\eb
 The actual template parameter entries appear in the same order as the
 corresponding template formal parameter declarations in the
 source program.
 
 \needlines{4}
-A type or value parameter entry may have a \DWATname{} attribute,
+\bb
+Each element of a parameter pack is represented by a debugging information
+entry for a type or value parameter. These entries are children of the
+debugging information entry with the tag \DWTAGtemplateparameterpack.
+Each such entry does not have a \DWATname{} attribute.
+\eb
+
+\bb
+Except as noted above, abbreviationstables
+\eb
+type or value parameter 
+\bb
+or parameter pack
+\eb
+entry may have a \DWATname{} attribute,
 \addtoindexx{name attribute}
 whose value is a
 null-terminated string containing the name of the corresponding
-formal parameter. The entry may also have a
+formal parameter.
+\bb
+A type or value parameter
+\eb
+entry may also have a
 \DWATdefaultvalue{} attribute, which is a flag indicating
 that the value corresponds to the default argument for the
 template parameter.
