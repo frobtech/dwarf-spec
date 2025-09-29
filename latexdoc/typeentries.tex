@@ -1386,16 +1386,16 @@ function, then that entry has a
 \DWATexplicitDEFN{} attribute.
 
 \needlines{6}
-An\hypertarget{chap:DWATvtableelemlocationvirtualfunctiontablevtableslot}{}
+An\hypertarget{chap:DWATvtableelemindexvirtualfunctiontablevtableslotindex}{}
 entry for a virtual function also has a
-\DWATvtableelemlocationDEFN{}
-\addtoindexi{attribute}{vtable element location attribute} whose value contains
-a \addtoindex{location description}
-yielding the address of the slot
-for the function within the virtual function table for the
-enclosing class. The address of an object of the enclosing
-type is pushed onto the expression stack before the location
-description is evaluated.
+\DWATvtableelemindexDEFN{}
+\addtoindexi{attribute}{vtable element index attribute} whose value contains
+\bb
+a constant, which is the zero-based index of the slot 
+\eb
+for the function within the virtual table for the enclosing class.
+\eb
+\db
 
 \needlines{8}
 If\hypertarget{chap:DWATobjectpointerobjectthisselfpointerofmemberfunction}{}

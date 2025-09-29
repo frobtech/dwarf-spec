@@ -751,8 +751,8 @@ The attributes are listed in Table \referfol{tab:attributenames}.
            {string length of string type!size of} \\
 \bb
 \DWATstroffsetsTARG\footnote{
-	DW\_FORM\_str\_offsets is new in \DWARFVersionVI. It replaces
-	DW\_AT\_str\_offsets\_base\addtoindexx{DW\_AT\_str\_offsets\_base (deprecated)}
+	\texttt{DW\_AT\_str\_offsets} is new in \DWARFVersionVI. It replaces
+	\texttt{DW\_AT\_str\_offsets\_base}\addtoindexx{DW\_AT\_str\_offsets\_base (deprecated)}
 	which is deprecated.}
 &\livelinki{chap:DWATstroffsetforindirectstringsection}
         {String offsets information for unit}
@@ -809,10 +809,17 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 &\livelinki{chap:DWATvisibilityvisibilityofdeclaration}
         {Visibility of declaration}
         {visibility of declaration} \\*
-\DWATvtableelemlocationTARG
-&\livelinki{chap:DWATvtableelemlocationvirtualfunctiontablevtableslot}
-        {Virtual function vtable slot}
-        {virtual function vtable slot} \\
+\bb
+\DWATvtableelemindexTARG
+\footnote{\DWATvtableelemindex{} is new in DWARF Version 6. It replaces
+	\texttt{DW\_AT\_vtable\_elem\_location}
+		\addtoindexx{DW\_AT\_vtable\_elem\_location (deprecated)}
+	which is deprecated.}
+&\livelinki{chap:DWATvtableelemindexvirtualfunctiontablevtableslotindex}
+        {Virtual function vtable slot index}
+        {virtual function vtable slot index} 
+\eb
+\\
 \end{longtable}
 
 \addtoindexx{address|see {\textit{also} address class}}

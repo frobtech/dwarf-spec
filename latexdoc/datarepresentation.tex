@@ -1846,11 +1846,13 @@ Table \referfol{tab:attributeencodings}.
 \DWATvirtuality		&0x4c	&\CLASSconstant
 								\addtoindexx{virtuality attribute}  \\
 \bbeb
-\DWATvtableelemlocation
-					&0x4d	&\CLASSlocdesc,
-							\CLASSloclist
-								\addtoindexx{vtable element location attribute}  \\
-\bbeb
+\bb
+\textit{Reserved} 	&0x4d\footnote{Code 0x4d is reserved to allow backward
+								compatible support of the DW\_AT\_vtable\_elem\_location
+								\mbox{attribute} which was defined in
+								\DWARFVersionV{} and earlier.}
+							&\textit{not applicable}
+\eb \\\bbeb
 \DWATallocated		&0x4e	&\CLASSconstant,
 							\CLASSexprval,
 							\CLASSreference
@@ -2037,6 +2039,9 @@ Table \referfol{tab:attributeencodings}.
 					&0x95&	\CLASSreference \\
 \bbeb
 \DWATalloctype~\ddag&0x96&	\CLASSreference \\
+\bbeb
+\DWATvtableelemindex~\ddag
+					&0x97&	\CLASSconstant \\
 \DWATlouser			& 0x2000 & --- \addtoindexx{low user attribute encoding}  \\
 \DWAThiuser			&\xiiifff& --- \addtoindexx{high user attribute encoding} \\
 
@@ -4331,7 +4336,7 @@ code, and the attribute value.
 \DWATvariableparameter,
 \DWATvirtuality,
 \DWATvisibility,
-\DWATvtableelemlocation
+\bbeb \DWATvtableelemindex
 }
 \end{center}
 \simplerule[\textwidth]
