@@ -230,7 +230,10 @@ and applicable versions may be found at}
 \DWLNAMECsharpTARG 			& \Csharp 		& \\
 \DWLNAMEDTARG{}		 		& \D 			& \\
 \DWLNAMEDylanTARG	 		& \Dylan 		& \\
+\DWLNAMEElixirTARG			& \Elixir		& \LVESVVMMPP \\
+\DWLNAMEErlangTARG			& \Erlang		& \LVESVVMMPP \\
 \DWLNAMEFortranTARG 		& ISO \Fortran 	& \LVESYYYY \\
+\DWLNAMEGleamTARG			& \Gleam		& \LVESVVMMPP \\
 \DWLNAMEGoTARG{}	 		& \Go 			& \\
 \DWLNAMEGLSLTARG{}		 	& \GLSL			& \LVESVVMMPP \\
 \DWLNAMEGLSLESTARG{}	 	& \GLSLES		& \LVESVVMMPP \\
@@ -274,9 +277,14 @@ and applicable versions may be found at}
 \needlines{6}
 \bb
 \item \hypertarget{chap:DWATlanguageprogramlanguageversion}
-A \DWATlanguageversion{} attribute may be specified whose constant value is
-an integer value that indicates the version of the source language. This value
-is encoded using one of several schemes as shown in Table
+A \DWATlanguageversion{} attribute may be specified whose constant
+value is an integer value that indicates the version of the source
+language.\footnote{The language version must not be confused with
+a compiler or other implementation-related version code associated
+with a language. The language version is specified by the individual,
+committee or other authority that develops and maintains the language
+definition as such (independent of any implementation).}
+This value is encoded using one of several schemes as shown in Table
 \vref{tab:versionencodingschemes}. A value of zero is equivalent to omitting
 this attribute.
 
@@ -333,6 +341,7 @@ Scheme & Encoding \\
 \end{table*}
 \eb
 
+\needlines{7}
 \item \hypertarget{chap:DWATstmtlistlinenumberinformationforunit}{}
 A \DWATstmtlistDEFN{}\addtoindexx{statement list attribute}
 attribute whose value is a
