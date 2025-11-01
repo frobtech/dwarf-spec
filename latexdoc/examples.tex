@@ -263,10 +263,15 @@ examples illustrate their behavior graphically.}
 2& 1000 & &  2 & 17 \\
 \end{longtable}
 
-\subsection{DWARF Location Description Examples}
+\bb
+\subsection{DWARF Location Expression Examples}
+\eb
 \label{app:dwarflocationdescriptionexamples}
 
-Following are examples of DWARF operations used to form location descriptions:
+Following are examples of DWARF operations used to form location
+\bb
+expressions:
+\eb
 \vspace{3mm}
 
 % Local helper command used only in this section
@@ -329,15 +334,17 @@ beginning 32 bytes from where register 54 points.}
 
 \bb
 \begin{alltt}
-\DWOPplusuconst (4)
+\DWOPlitfour
+\DWOPoffset
 \end{alltt}
-\eb
 \itemtext{A structure member is four bytes from the start of the structure
-instance. The base address is assumed to be already on the stack.}
+instance. The base location is assumed to be already on the stack.}
+\eb
 
 \needlines{8}
 \bb
 \begin{alltt}
+\DWOPcomposite
 \DWOPregthree{}
 \DWOPpiece (4)
 \DWOPregten{}
@@ -350,6 +357,7 @@ two bytes reside in register 10.}
 \needlines{8}
 \bb
 \begin{alltt}
+\DWOPcomposite
 \DWOPregzero{}
 \DWOPpiece{} (4)
 \DWOPpiece{} (4)
@@ -376,6 +384,7 @@ base.}
 \needlines{12}
 \bb
 \begin{alltt}
+\DWOPcomposite
 \DWOPlitone{}
 \DWOPstackvalue{}
 \DWOPpiece{} (4)
@@ -413,7 +422,7 @@ the current subprogram.
 \eb
 \itemtext{Same as the previous example but
 \bb
-uses the more compact register location description as an operand.
+uses the more compact register location expression as an operand.
 \eb
 }
 
@@ -439,7 +448,11 @@ This value is the
 \eb
 \itemtext{Same as the previous example,
 \db
-but uses the more compact register location description.}
+but uses the more compact register location
+\bb
+expression.
+\eb
+}
 
 \needlines{6}
 \bb
@@ -455,7 +468,8 @@ This value is the \doublequote{contents} of an otherwise anonymous location.}
 \bb
 \begin{alltt}
 \DWOPentryvalue (1, \DWOPregfive)
-\DWOPplusuconst (16)
+\DWOPlitsixteen
+\DWOPoffset
 \end{alltt}
 \eb
 \itemtext{The address of the memory location is calculated by adding 16 to the value
@@ -467,6 +481,7 @@ contained in register 5 upon entering the current subprogram.}
 \needlines{8}
 \bbeb
 \begin{alltt}
+\DWOPcomposite{}
 \DWOPregzero{}
 \DWOPbitpiece{} (1, 31)
 \DWOPbitpiece{} (7, 0)
@@ -624,14 +639,14 @@ in Figure \refersec{fig:fortranarrayexampledwarfdescription}.
         ! No name, default (Fortran) ordering, default stride
         \DWATtype(reference to REAL)
         \DWATassociated(expression=    ! Test 'ptr\_assoc' \nolink{flag}
-            \DWOPpushobjectaddress
+            \DWOPpushobjectlocation
             \DWOPlitn                ! where n == offset(ptr\_assoc)
-            \DWOPplus
+            \DWOPoffset
             \DWOPderef
             \DWOPlitone                  ! mask for 'ptr\_assoc' \nolink{flag}
             \DWOPand)
         \DWATdatalocation(expression= ! Get raw data address
-            \DWOPpushobjectaddress
+            \DWOPpushobjectlocation
             \DWOPlitn                ! where n == offset(base)
             \DWOPplus
             \DWOPderef)                ! Type of index of array 'ap'
@@ -639,18 +654,18 @@ in Figure \refersec{fig:fortranarrayexampledwarfdescription}.
             ! No name, default stride
             \DWATtype(reference to INTEGER)
             \DWATlowerbound(expression=
-                \DWOPpushobjectaddress
+                \DWOPpushobjectlocation
                 \DWOPlitn             ! where n ==
                                          !   offset(desc, dims) +
                                          !   offset(dims\_str, lower\_bound)
-                \DWOPplus
+                \DWOPoffset
                 \DWOPderef)
             \DWATupperbound(expression=
-                \DWOPpushobjectaddress
-                \DWOPlitn            ! where n ==
-                                        !   offset(desc, dims) +
-                                        !   offset(dims\_str, upper\_bound)
-                \DWOPplus
+                \DWOPpushobjectlocation
+                \DWOPlitn             ! where n ==
+                                         !   offset(desc, dims) +
+                                         !   offset(dims\_str, upper\_bound)
+                \DWOPoffset
                 \DWOPderef)
             !  Note: for the m'th dimension, the second operator becomes
             !  \DWOPlitn where
@@ -684,29 +699,29 @@ in Figure \refersec{fig:fortranarrayexampledwarfdescription}.
         ! No name, default (Fortran) ordering, default stride
         \DWATtype(reference to 3\$)
         \DWATallocated(expression=       ! Test 'ptr\_alloc' \nolink{flag}
-            \DWOPpushobjectaddress
+            \DWOPpushobjectlocation
             \DWOPlitn                  ! where n == offset(ptr\_alloc)
-            \DWOPplus
+            \DWOPoffset
             \DWOPderef
             \DWOPlittwo                    ! Mask for 'ptr\_alloc' \nolink{flag}
             \DWOPand)
         \DWATdatalocation(expression=   ! Get raw data address
-            \DWOPpushobjectaddress
+            \DWOPpushobjectlocation
             \DWOPlitn                  ! where n == offset(base)
-            \DWOPplus
+            \DWOPoffset
             \DWOPderef)
 7\$:     \DWTAGsubrangetype
             ! No name, default stride
             \DWATtype(reference to INTEGER)
             \DWATlowerbound(expression=
-                \DWOPpushobjectaddress
+                \DWOPpushobjectlocation
                 \DWOPlitn              ! where n == ...
-                \DWOPplus
+                \DWOPoffset
                 \DWOPderef)
             \DWATupperbound(expression=
-                \DWOPpushobjectaddress
+                \DWOPpushobjectlocation
                 \DWOPlitn              ! where n == ...
-                \DWOPplus
+                \DWOPoffset
                 \DWOPderef)
 8\$: \DWTAGvariable
         \DWATname("arrayvar")
@@ -768,7 +783,11 @@ be the same as the address from step 1.)
 For b), for each dimension of the array (only one
 in this case), go interpret the usual lower bound
 attribute. Again this is an expression, which again begins
-with \DWOPpushobjectaddress. This object is
+with 
+\bb
+\DWOPpushobjectlocation.
+\eb
+This object is
 \textbf{still} \texttt{arrayvar},
 from step 1, because we have not begun to actually perform
 any indexing yet.
@@ -816,7 +835,10 @@ This is just like step 2), so the details are omitted. Recall
 that because the DWARF type 1\$ has a \DWATdatalocation,
 the address that results from step 4) is that of a
 descriptor, and that address is the address pushed by the
-\DWOPpushobjectaddress{} operations in 1\$ and 2\$.
+\bb
+\DWOPpushobjectlocation{}
+\eb
+operations in 1\$ and 2\$.
 
 Note: we happen to be accessing a pointer array here instead
 of an allocatable array; but because there is a common
@@ -968,9 +990,9 @@ supplement~29113:\footnote{Technical Specification ISO/IEC TS
 \label{fig:assumedrankdecl}
 \end{figure}
 
-Let's assume the Fortran compiler used an array descriptor that
+Assume the Fortran compiler used an array descriptor that
 (in \addtoindex{C}) looks
-like the one shown in Figure~\ref{fig:arraydesc}.
+like that shown in Figure~\ref{fig:arraydesc}.
 
 \begin{figure}[!ht]
 \begin{nlnlisting}
@@ -1000,14 +1022,14 @@ Figure~\refersec{fig:assumedrankdwarf}.
 10\$:  \DWTAGarraytype
           \DWATtype(reference to real)
           \DWATrank(expression=
-              \DWOPpushobjectaddress
+              \DWOPpushobjectlocation
               \DWOPlitn                        ! offset of rank in descriptor
-              \DWOPplus
+              \DWOPoffset
               \DWOPderef)
           \DWATdatalocation(expression=
-              \DWOPpushobjectaddress
+              \DWOPpushobjectlocation
               \DWOPlitn                        ! offset of data in descriptor
-              \DWOPplus
+              \DWOPoffset
               \DWOPderef)
 11\$:     \DWTAGgenericsubrange
               \DWATtype(reference to integer)
@@ -1019,8 +1041,8 @@ Figure~\refersec{fig:assumedrankdwarf}.
                   \DWOPmul                       ! dim[i]
                   \DWOPlitn                    ! dim[i] offsetof(dim)
                   \DWOPplus                      ! dim[i]+offset
-                  \DWOPpushobjectaddress       ! dim[i]+offsetof(dim) objptr
-                  \DWOPplus                      ! objptr.dim[i]
+                  \DWOPpushobjectlocation      ! dim[i]+offsetof(dim) objptr
+                  \DWOPoffset                    ! objptr.dim[i]
                   \DWOPlitn                    ! objptr.dim[i] offsetof(lb)
                   \DWOPplus                      ! objptr.dim[i].lowerbound
                   \DWOPderef)                    ! *objptr.dim[i].lowerbound
@@ -1030,8 +1052,8 @@ Figure~\refersec{fig:assumedrankdwarf}.
                   \DWOPmul
                   \DWOPlitn                    ! offsetof(dim)
                   \DWOPplus
-                  \DWOPpushobjectaddress
-                  \DWOPplus
+                  \DWOPpushobjectlocation
+                  \DWOPoffset
                   \DWOPlitn                    ! offset of upperbound in dim
                   \DWOPplus
                   \DWOPderef)
@@ -4054,7 +4076,11 @@ might look like the following
 (where the notation \doublequote{\textit{Range} [\texttt{m .. n)}}
 specifies the range of addresses from \texttt{m} through but not
 including \texttt{n} over which the following
-location description applies):
+location
+\bb
+expression
+\eb
+applies):
 
 \nolinenumbers
 \begin{dwflisting}
@@ -4268,7 +4294,11 @@ L10:
 \label{fig:callsiteexample2code}
 \end{figure}
 
-The location description for variable \texttt{x} in function
+The location
+\bb
+expression
+\eb
+for variable \texttt{x} in function
 \texttt{fn4} might be:
 \par % Needed to end paragraph before listing so that it gets a line number
 \vspace{3mm}

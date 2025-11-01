@@ -448,7 +448,7 @@ In addition, the \HFNdebugabbrevoffset{} and \HFNaddresssize{} fields are reorde
 \DWFORMaddrxoneNAME, \DWFORMaddrxtwoNAME, \DWFORMaddrxthreeNAME, \DWFORMaddrxfourNAME,
 \DWFORMdatasixteenNAME, \DWFORMimplicitconstNAME,
 \DWFORMlinestrpNAME,
-\DWFORMloclistxNAME, \DWFORMrnglistxNAME,
+\DWFORMlistxNAME, \DWFORMrnglistxNAME,
 \DWFORMrefsupfourNAME, \DWFORMrefsupeightNAME,
 \DWFORMstrpsupNAME, \DWFORMstrxNAME,
 \DWFORMstrxoneNAME, \DWFORMstrxtwoNAME, \DWFORMstrxthreeNAME{} and \DWFORMstrxfourNAME.
@@ -497,7 +497,9 @@ DWARF Debugging Information Format since Version 3 was
 published. The list is not meant to be exhaustive.
 \begin{itemize}
 \item Reformulate
-Section 2.6 (Location Descriptions)
+Section 2.6 (Location Descriptions)\footnote{In Version 6,
+this was revised again and merged
+into new Chapter 3 (DWARF Expressions).}
 to better distinguish DWARF location descriptions, which
 compute the location where a value is found (such as an
 address in memory or a register name) from DWARF expressions,

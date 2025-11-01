@@ -143,7 +143,11 @@ subject to the following rules:
 
 \item \DWTAGvariable{} debugging information entries
       with a \DWATlocation{} attribute that includes a
-      \DWOPaddr{} or \DWOPformtlsaddress{} operator are
+      \DWOPaddr{} or
+	  \bb
+	  \DWOPformtlslocation{}
+	  \eb
+	  operator are
       included; otherwise, they are excluded.
 
 \item If a subprogram or inlined subroutine is included, and has a
@@ -2918,8 +2922,12 @@ register(R)
 in another register numbered R.\\
 
 expression(E)
-&The previous value of this register is located at the address produced by
-executing the DWARF expression E (see Section \refersec{chap:dwarfexpressions}).\\
+&The previous value of this register is located at the
+\bb
+location
+\eb
+produced by
+executing the DWARF expression E (see Chapter \refersec{chap:dwarfexpressions}).\\
 
 val\_expression(E)
 &The previous value of this register is the value produced by executing the
@@ -3119,7 +3127,10 @@ to those operations that do not require a current compilation unit
 \needlines{8}
 Some call frame instructions have operands that are encoded
 as DWARF expressions
-(see Section \refersec{chap:generaloperations}).
+\bb
+(see Chapter \refersec{chap:dwarfexpressions}).
+\eb
+
 The following DWARF
 operators cannot be used in such operands:
 
@@ -3134,9 +3145,12 @@ the call frame information must not depend on other
 debug sections.
 
 \needlines{5}
-\item \DWOPpushobjectaddress{} is not meaningful in an operand
+\item 
+\bb
+\DWOPpushobjectlocation{} is not meaningful in an operand
 of these instructions because there is no object context to
-provide a value to push.
+provide a location to push.
+\eb
 
 \item \DWOPcallframecfa{} is not meaningful in an operand of
 these instructions because its use would be circular.

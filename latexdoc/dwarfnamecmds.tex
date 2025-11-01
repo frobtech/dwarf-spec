@@ -316,15 +316,15 @@
 \newdwfnamecommands{DWFORMdataeight}{DW\_FORM\_data8}
 \newdwfnamecommands{DWFORMdatasixteen}{DW\_FORM\_data16}
 \newdwfnamecommands{DWFORMdatan}{DW\_FORM\_data<n>}
-\newdwfnamecommands{DWFORMexprloc}{DW\_FORM\_exprloc}
-\newdwfnamecommands{DWFORMexprval}{DW\_FORM\_exprval}
+\newdwfnamecommands{DWFORMexpr}{DW\_FORM\_expression}
+%newdwfnamecommands{DWFORMexprloc}{DW\_FORM\_exprloc}		% Pre-V6
+%newdwfnamecommands{DWFORMexprval}{DW\_FORM\_exprval}		% Pre-V6
 \newdwfnamecommands{DWFORMflag}{DW\_FORM\_flag}
 \newdwfnamecommands{DWFORMflagpresent}{DW\_FORM\_flag\_present}
 \newdwfnamecommands{DWFORMimplicitconst}{DW\_FORM\_implicit\_const}
 \newdwfnamecommands{DWFORMindirect}{DW\_FORM\_indirect}
 \newdwfnamecommands{DWFORMlinestrp}{DW\_FORM\_line\_strp}
-\newdwfnamecommands{DWFORMlocdesc}{DW\_FORM\_locdesc}
-\newdwfnamecommands{DWFORMloclistx}{DW\_FORM\_loclistx}
+\newdwfnamecommands{DWFORMlistx}{DW\_FORM\_loclistx}		% Changed in V6
 \newdwfnamecommands{DWFORMrnglistx}{DW\_FORM\_rnglistx}
 \newdwfnamecommands{DWFORMrefn}{DW\_FORM\_ref<n>}			% Generic DW_FORM_ref[1248] name
 \newdwfnamecommands{DWFORMrefone}{DW\_FORM\_ref1}
@@ -599,6 +599,7 @@
 \newdwfnamecommands{DWOPaddr}{DW\_OP\_addr}
 \newdwfnamecommands{DWOPaddrx}{DW\_OP\_addrx}
 \newdwfnamecommands{DWOPand}{DW\_OP\_and}
+\newdwfnamecommands{DWOPbitoffset}{DW\_OP\_bit\_offset}
 \newdwfnamecommands{DWOPbitpiece}{DW\_OP\_bit\_piece}
 \newdwfnamecommands{DWOPbra}{DW\_OP\_bra}
 \newdwfnamecommands{DWOPbregn}{DW\_OP\_breg<n>}						% Generic DW_OP_breg[0..31] name
@@ -617,6 +618,7 @@
 \newdwfnamecommands{DWOPcalln}{DW\_OP\_call<n>}
 \newdwfnamecommands{DWOPcallframecfa}{DW\_OP\_call\_frame\_cfa}
 \newdwfnamecommands{DWOPcallref}{DW\_OP\_call\_ref}
+\newdwfnamecommands{DWOPcomposite}{DW\_OP\_composite}
 \newdwfnamecommands{DWOPconstnx}{DW\_OP\_const<n><x>}			% Generic const[1248][su] operator name
 \newdwfnamecommands{DWOPconstns}{DW\_OP\_const<n>s}				% Generic const[1248]s operator name
 \newdwfnamecommands{DWOPconstnu}{DW\_OP\_const<n>u}				% Generic const[1248]u operator name
@@ -643,7 +645,9 @@
 \newdwfnamecommands{DWOPeq}{DW\_OP\_eq}
 \newdwfnamecommands{DWOPextended}{DW\_OP\_extended}
 \newdwfnamecommands{DWOPfbreg}{DW\_OP\_fbreg}
+% The following line is temporary -- delete when 230524.1 is completed
 \newdwfnamecommands{DWOPformtlsaddress}{DW\_OP\_form\_tls\_address}
+\newdwfnamecommands{DWOPformtlslocation}{DW\_OP\_form\_tls\_location}
 \newdwfnamecommands{DWOPge}{DW\_OP\_ge}
 \newdwfnamecommands{DWOPgt}{DW\_OP\_gt}
 \newdwfnamecommands{DWOPhiuser}{DW\_OP\_hi\_user}
@@ -658,6 +662,8 @@
     \newcommand{\DWOPlitfour}{\hyperlink{chap:DWOPlitn}{DW\_OP\_lit4}}		% Link, don't index...
     \newcommand{\DWOPlitfive}{\hyperlink{chap:DWOPlitn}{DW\_OP\_lit5}}		% Link, don't index...
 	\newcommand{\DWOPliteight}{\hyperlink{chap:DWOPlitn}{DW\_OP\_lit8}}		% Link, don't index...
+	\newcommand{\DWOPlitsixteen}{\hyperlink{chap:DWOPlitn}{DW\_OP\_lit16}}	% Link, don't index...
+
 \newdwfnamecommands{DWOPlitthirtyone}{DW\_OP\_lit31}
 \newdwfnamecommands{DWOPlouser}{DW\_OP\_lo\_user}
 \newdwfnamecommands{DWOPlt}{DW\_OP\_lt}
@@ -668,6 +674,7 @@
 \newdwfnamecommands{DWOPneg}{DW\_OP\_neg}
 \newdwfnamecommands{DWOPnop}{DW\_OP\_nop}
 \newdwfnamecommands{DWOPnot}{DW\_OP\_not}
+\newdwfnamecommands{DWOPoffset}{DW\_OP\_offset}
 \newdwfnamecommands{DWOPor}{DW\_OP\_or}
 \newdwfnamecommands{DWOPover}{DW\_OP\_over}
 \newdwfnamecommands{DWOPpick}{DW\_OP\_pick}
@@ -675,7 +682,9 @@
 \newdwfnamecommands{DWOPplus}{DW\_OP\_plus}
 \newdwfnamecommands{DWOPplusuconst}{DW\_OP\_plus\_uconst}
 \newdwfnamecommands{DWOPpushlane}{DW\_OP\_push\_lane}
+% The following line is temporary -- delete when 230524.1 is completed
 \newdwfnamecommands{DWOPpushobjectaddress}{DW\_OP\_push\_object\_address}
+\newdwfnamecommands{DWOPpushobjectlocation}{DW\_OP\_push\_object\_location}
 \newdwfnamecommands{DWOPregn}{DW\_OP\_reg<n>}								% Generic DW_OP_reg[0..31] name
 \newdwfnamecommands{DWOPregzero}{DW\_OP\_reg0}
 \newdwfnamecommands{DWOPregone}{DW\_OP\_reg1}
@@ -698,6 +707,7 @@
 \newdwfnamecommands{DWOPskip}{DW\_OP\_skip}
 \newdwfnamecommands{DWOPstackvalue}{DW\_OP\_stack\_value}
 \newdwfnamecommands{DWOPswap}{DW\_OP\_swap}
+\newdwfnamecommands{DWOPundefined}{DW\_OP\_undefined}
 \newdwfnamecommands{DWOPuserextended}{DW\_OP\_user\_extended}
 \newdwfnamecommands{DWOPxderef}{DW\_OP\_xderef}
 \newdwfnamecommands{DWOPxdereftype}{DW\_OP\_xderef\_type}
@@ -706,7 +716,7 @@
 %
 % DW_OP_EXT
 %
-\newdwfnamecommands{DWOPEXT}{DW\_OP\_EXT}						% Extended OP prefix
+\newdwfnamecommands{DWOPEXT}{DW\_OP\_EXT\_}						% Extended OP prefix
 \newdwfnamecommands{DWOPEXTreserved}{DW\_OP\_EXT\_reserved}
 %
 % DW_ORD
@@ -935,10 +945,10 @@
 \newcommand{\CLASSaddrptr}      {\livelinki{chap:classaddrptr}{addrptr}{addrptr class}}
 \newcommand{\CLASSblock}        {\livelinki{chap:classblock}{block}{block class}}
 \newcommand{\CLASSconstant}     {\livelinki{chap:classconstant}{constant}{constant class}}
+\newcommand{\CLASSexprloc}		{\livelinki{chap:classexprloc}{exprloc}{exprloc class}}
 \newcommand{\CLASSexprval}      {\livelinki{chap:classexprval}{exprval}{exprval class}}
 \newcommand{\CLASSflag}         {\livelinki{chap:classflag}{flag}{flag class}}
 \newcommand{\CLASSlineptr}      {\livelinki{chap:classlineptr}{lineptr}{lineptr class}}
-\newcommand{\CLASSlocdesc}		{\livelinki{chap:classlocdesc}{locdesc}{locdesc class}}
 \newcommand{\CLASSloclistsptr}  {\livelinki{chap:classloclistsptr}{loclistsptr}{loclistsptr class}}
 \newcommand{\CLASSloclist}      {\livelinki{chap:classloclist}{loclist}{loclist class}}
 \newcommand{\CLASSmacptr}       {\livelinki{chap:classmacptr}{macptr}{macptr class}}
@@ -1069,8 +1079,8 @@
 \newcommand{\TUsignature}{\addtoindex{type unit signature}}
 \newcommand{\chkmk}{{\footnotesize$\surd$}}             % Check mark
 
-\newcommand{\LEB}{LEB128\addtoindexx{LEB}}
-\newcommand{\SLEB}{signed LEB128\addtoindex{LEB!signed}}
+\newcommand{\LEB}{LEB128\addtoindexx{LEB128}}
+\newcommand{\SLEB}{signed LEB128\addtoindexx{LEB128!signed}}
 \newcommand{\ULEB}{unsigned LEB128\addtoindexx{LEB128!unsigned}}
 
 %

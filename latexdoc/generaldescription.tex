@@ -922,11 +922,23 @@ encoded in the variable length format known as LEB128
 \\
 
 \bb
+\hypertarget{chap:classexprloc}{}
+\livelinki{datarep:classexprloc}{exprloc}{exprloc class}
+&A DWARF expression yielding a location (see Section
+\refersec{chap:valuesandlocations}). A leading \ULEB{}
+integer value (see Section
+\refersec{datarep:variablelengthdata})
+specifies the number of bytes in the location expression.
+\eb
+\\
+
+
+\bb
 \hypertarget{chap:classexprval}{}
 \livelinki{datarep:classexprval}{exprval}{exprval class}
 &A DWARF expression yielding a value (see Section
-\refersec{chap:dwarfexpressions}). A leading unsigned
-ULEB128 value (see Section \refersec{datarep:variablelengthdata})
+\refersec{chap:valuesandlocations}). A leading \ULEB{}
+integer value (see Section \refersec{datarep:variablelengthdata})
 specifies the number of bytes in the expression.
 \eb
 \\
@@ -941,16 +953,6 @@ of an attribute.
 \livelinki{datarep:classlineptr}{lineptr}{lineptr class}
 &Specifies a location in the DWARF section that holds line
 number information.
-\\
-
-\bb
-\hypertarget{chap:classlocdesc}{}
-\livelinki{datarep:classlocdesc}{locdesc}{locdesc class}
-&A DWARF location description (see Section
-\refersec{chap:locationdescriptions}). A leading unsigned
-ULEB128 value (see Section \refersec{datarep:variablelengthdata})
-specifies the number of bytes in the location description.
-\eb
 \\
 
 \bb
@@ -1144,1578 +1146,141 @@ construct that contains the address of that entity, the processing
 step may simply update the address value to the reserved value.}
 \eb
 
-\needlines{6}
-\section{DWARF Expressions}
-\label{chap:dwarfexpressions}
-DWARF expressions describe how to compute a value or
-specify a location. They are expressed in
-terms of DWARF operations that operate on a stack of values.
-
-A DWARF expression is encoded as a stream of operations,
-each consisting of an opcode followed by zero or more literal
-operands. The number of operands is implied by the opcode.
-
-In addition to the
-general operations that are defined here, operations that are
-specific to location descriptions are defined in
-Section \refersec{chap:locationdescriptions}.
-
 \bb
-\subsection{DWARF Expression Evaluation Context}
-\label{chap:dwarfexpressionevaluationcontext}
-DWARF expressions and location descriptions (see Section
-\refersec{chap:locationdescriptions}) are evaluated within a
-context provided by the debugger or other DWARF consumer. 
-The context includes the following elements:
-\begin{enumerate}[1. ]
-\itembfnl{Required result kind}
-
-The kind of result required -- either a location or a value -- is 
-determined by the DWARF construct where the expression is found.
-
-\textit{For example, DWARF attributes with \CLASSexprval{} class
-require a value, and attributes with \CLASSlocdesc{} class require 
-a location description (see Section \refersec{datarep:classesandforms}).}
-
-\itembfnl{Initial stack}
-
-In most cases, the DWARF expression stack is empty at the start
-of expression evaluation. In certain circumstances, however, one
-or more values are pushed implicitly onto the stack before evaluation
-of the expression starts (e.g., \DWATdatamemberlocation).
-
-\itembfnl{Current compilation unit}
-
-The current compilation unit is the compilation unit debugging
-information entry that contains the DWARF expression being evaluated.
-
-A current compilation unit is required for operations that reference
-debug information associated with the same compilation unit, including
-indicating if such references use the 32-bit or 64-bit DWARF format.
- 
-\textit{For example, the \DWOPconstx{} and \DWOPaddrx{} operations
-require the address size, which is a property of the compilation unit.}
-
-\textit{Note that this compilation unit might not be the same as the
-compilation unit determined from the loaded code object corresponding
-to the current program location. For example, the evaluation of the
-expression E associated with a \DWATlocation{} attribute of the debug
-information entry operand of the \DWOPcalln{} operations is evaluated
-with the compilation unit that contains E and not the one that contains
-the \DWOPcalln{} operation expression.}
-
-\itembfnl{Target architecture}
-
-The target architecture is typically provided by the object file
-containing the DWARF information. It may also be refined by instruction
-set identifiers in the line number table.
-
-The target architecture is required for operations that specify
-architecture-specific entities.
-
-\textit{Architecture-specific entities include DWARF register identifiers,
-DWARF address space identifiers, the default address space, and the
-address space address sizes.}
-
-\itembfnl{Current thread}
-
-\textit{Many programming environments support the concept of independent
-threads of execution, where the process and its address space are shared
-among the threads, but each thread has its own stack, program counter,
-and possibly its own block of memory for thread-local storage (TLS). 
-These threads may be implemented in user-space or with kernel threads,
-or by a combination of the two.}
-
-The current thread identifies a current thread of execution. When
-debugging a multi-threaded program, the current thread may be selected
-by a user command that focuses on a specific thread, or it may be selected
-automatically when the running thread stops at a breakpoint.
-
-\textit{If there is no current process (or an image of a process, as from
-a core file), there is no current thread.}
-
-A current thread is required for the \DWOPformtlsaddress{} operation 
-(see Section \refersec{chap:stackoperations}) which provides access to 
-thread-local storage.
-
-\itembfnl{Current call frame}
-
-The current call frame identifies an active invocation of a subprogram.
-It is identified by its address on the call stack (see Section 
-\refersec{chap:framebase}). The address is referred to as the frame base
-or the call frame address (CFA). The call frame information is used to
-determine the base addresses for the call frames of the current thread’s
-call stack (see Section \refersec{chap:callframeinformation}).
-
-\textit{When debugging a running program or examining a core file,
-the current frame may be the topmost (most recently activated) frame 
-(e.g., where a breakpoint has triggered), or may be selected by a user
-command to focus the view on a frame further down the call stack.
-The current frame provides a view of the state of the running process
-at a particular point in time.}
-
-The current call frame (if there is one) must be an active call frame
-in the current call stack.
-
-A current call frame is required for operations that use the contents
-of registers (e.g., \DWOPregn) or frame-local storage (e.g., \DWOPfbreg)
-so that the debugger can retrieve values from the selected view of the
-process state.
-
-\itembfnl{Current lane}
-
-\textit{On SIMD (Single-Instruction Multiple-Data Stream) and SIMT
-(Single-Instruction Multiple-Thread) architectures, fine-grained parallel
-execution can be achieved by dispatching a single instruction across
-multiple data streams (e.g., a vector or array). Some parallel programming
-models allow for the vectorization of loops using SIMD instructions.
-These parallel streams can be considered fine-grain threads of execution,
-or lanes, where all lanes typically share a common stack, program counter,
-and register file.}
-
-\textit{In SIMT architectures, control flow may diverge through the use of
-predication, where each instruction executes only in certain lanes. Some
-SIMT architectures, however, provide separate stacks and register files
-for each lane, and the parallel streams of execution may instead be
-represented as threads (above).}
-
-The current lane is a SIMD/SIMT lane identifier. This applies to source
-languages with scalar code that is vectorized by the compiler using a
-SIMD/SIMT execution model. These implementations map vectorized operations
-to SIMD/SIMT lanes of execution (see Section \refersec{chap:lanesinsimdvectorization}).
-When debugging a SIMD/SIMT program, the current lane is typically selected
-by a user command that focuses on a specific lane.
-
-The current lane number must be consistent with the value of the \DWATnumlanes{}
-attribute of the subprogram corresponding to the current frame and program 
-location. It is consistent if the lane number is greater than or equal to 0 and 
-less than the, possibly default, value of the \DWATnumlanes{} attribute.
-
-If the current program is not using a SIMD/SIMT execution model, the current
-lane is always 0.
-
-A current lane is required for the \DWOPpushlane{} operation (see Section 
-\refersec{chap:stackoperations}), which pushes the value of the current lane.
-
-\itembfnl{Current program counter (PC)}
-
-The current program counter (PC) identifies the current point of execution
-in the current call frame.
-
-The PC in each call frame is the address of the next instruction to be
-executed in that frame. For the top (most recent) frame on the call stack,
-this is where execution would resume; for frames lower on the stack, it
-is where the callee will return. The call frame information is used to
-obtain the value of the return address register to determine the PC of
-the other call frames (see Section \refersec{chap:callframeinformation}).
-
-If there is no current frame, there is no current PC.
-
-The current PC is used during the evaluation of value lists and location 
-lists to select from among multiple program location ranges.
-
-\textit{When evaluating value lists and location lists when no current PC
-is available, only default location descriptions may be used.}
-
-\itembfnl{Current object}
-
-The current object is a data object described by a data object entry 
-(see Section \refersec{chap:dataobjectentries}) that is being inspected. 
-When evaluating expressions that provide attribute values of a data object,
-the containing debugging information entry is the current object. When 
-evaluating expressions that provide attribute values for a type (e.g.,
-\DWATdatalocation{} for a \DWTAGmember), the current object is the data
-object entry (if there is one) that referred to the type entry (e.g., 
-via \DWATtype).
-
-A current object is required for the \DWOPpushobjectaddress{} (see
-Section \refersec{chap:stackoperations}) operation and by some attributes
-(e.g., \DWATdatamemberlocation{} and \DWATuselocation{}) where the object's
-location is provided as part of the initial stack.
-
-\end{enumerate}
-
-\textit{A DWARF expression for a location description may be able to be
-evaluated without a thread, call frame, lane, program counter, or architecture
-context element. For example, the location of a global variable may be able
-to be evaluated without such context, while the location of local variables
-in a stack frame cannot be evaluated without additional context.}
-\eb
-
-\needlines{6}
-\subsection{General Operations}
-\label{chap:generaloperations}
-Each general operation represents a postfix operation on
-a simple stack machine.
-Each element of the stack has a type and a value, and can represent
-a value of any supported base type of the target machine.  Instead of
-a base type, elements can have a
-\definitionx{generic type}\livetarg{chap:generictype}{},
-which is an integral type that has the
-\addtoindex{size of an address} on the target machine and
-unspecified signedness. The value on the top of the stack after
-\doublequote{executing} the
-\addtoindex{DWARF expression}
-is
-\addtoindexx{DWARF expression|see{\textit{also} location description}}
-taken to be the result (the address of the object, the
-value of the array bound, the length of a dynamic string,
-the desired value itself, and so on).
-
-\textit{The
-\generictype{} is the same as the unspecified type used for stack operations
-defined in \DWARFVersionIV{} and before.
-}
-
-\needlines{6}
-\subsubsection{Literal Encodings}
-\label{chap:literalencodings}
-The
-\addtoindexx{DWARF expression!literal encodings}
-following operations all push a value onto the DWARF
-stack.
-\addtoindexx{DWARF expression!stack operations}
-Operations other than \DWOPconsttype{} push a value with the
-\generictype, and if the value of a constant in one of these
-operations is larger than can be stored in a single stack element,
-the value is truncated to the element size and the low-order bits
-are pushed on the stack.
-
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPlitzeroTARG, \DWOPlitoneTARG, \dots, \DWOPlitthirtyoneTARG}
-The \DWOPlitnTARG{} operations encode the unsigned literal values
-from 0 through 31, inclusive.
-
-\itembfnl{\DWOPaddrTARG}
-The \DWOPaddrNAME{} operation has a single operand that encodes
-a machine address and whose size is the \addtoindex{size of an address}
-on the target machine.
-
-\itembfnl{\DWOPconstoneuTARG, \DWOPconsttwouTARG, \DWOPconstfouruTARG, \DWOPconsteightuTARG}
-\DWOPconstnxMARK{}
-The single operand of a \DWOPconstnuNAME{} operation provides a 1,
-2, 4, or 8-byte unsigned integer constant, respectively.
-
-\itembfnl{\DWOPconstonesTARG, \DWOPconsttwosTARG, \DWOPconstfoursTARG, \DWOPconsteightsTARG}
-The single operand of a \DWOPconstnsNAME{} operation provides a 1,
-2, 4, or 8-byte signed integer constant, respectively.
+\section{Values and Locations}
+\label{chap:valuesandlocations}
+As described in Section \refersec{chap:attributetypes}, DWARF attributes 
+may have different classes of values. In many cases, attribute values
+directly provide the numeric value of a property such as bounds of an
+array, the size of a type, the value of a named constant in the program,
+or a string value such as the name of a variable or type. In other cases,
+they provide the location of a data object, such as the address of a
+variable or common block (see Section \refersec{chap:dataobjectentries}),
+instead of directly providing the value of the object.
 
 \needlines{4}
-\itembfnl{\DWOPconstuTARG}
-The single operand of the \DWOPconstuNAME{} operation provides
-an unsigned LEB128\addtoindexx{LEB128!unsigned} integer constant.
+The attribute value classes \CLASSconstant{} and \CLASSstring{} are used
+to provide static values for properties, but often the values need to be
+computed dynamically. The classes \CLASSexprval{} and \CLASSvallist{}
+indicate that the attribute value is to be computed by evaluating a DWARF
+expression (described in Chapter \refersec{chap:dwarfexpressions}).
 
-\itembfnl{\DWOPconstsTARG}
-The single operand of the \DWOPconstsNAME{} operation provides
-a signed LEB128\addtoindexx{LEB128!unsigned} integer constant.
+A DWARF expression of class \CLASSexprval{} can be used to compute a value
+that cannot be given statically, such as the upper bound of a dynamic array.
 
-\needlines{4}
-\itembfnl{\DWOPaddrxTARG}
-The \DWOPaddrxNAME{} operation has a single operand that
-encodes an unsigned LEB128\addtoindexx{LEB128!unsigned} value,
-which is a zero-based index into the \dotdebugaddr{} section,
-where a machine address is stored.
-This index is relative to the value of the
-\DWATaddrbase{} attribute of the associated compilation unit.
+Sometimes, an attribute value may depend on the program counter, such as the
+loop vectorization factor. A value list (see Section \refersec{chap:valuelists}),
+encoded using class \CLASSvallist{}, can be used in this case. A value list
+is a list of DWARF expressions, each associated with a range of program counter
+values.
 
-\itembfnl{\DWOPconstxTARG}
-The \DWOPconstxNAME{} operation has a single operand that
-encodes an unsigned LEB128\addtoindexx{LEB128!unsigned} value,
-which is a zero-based
-index into the \dotdebugaddr{} section, where a constant, the
-size of a machine address, is stored.
-This index is relative to the value of the
-\DWATaddrbase{} attribute of the associated compilation unit.
+The class \CLASSaddress{} is used to provide a static memory address
+for an object located in memory, and the classes \CLASSexprloc{} and
+\CLASSloclist{} indicate that the location of an object is to be computed
+by evaluating a DWARF expression.
+In these cases, where the DWARF expression is expected to produce a
+location, the expression is called a “location expression.”
 
-\needlines{3}
-\textit{The \DWOPconstxNAME{} operation is provided for constants that
-require link-time relocation but should not be
-interpreted by the consumer as a relocatable address
-(for example, offsets to thread-local storage).}
+\textit{In \DWARFVersionV, the term “location description” was used
+to refer both to a sequence of DWARF operations that evaluates to a
+location, and to the result of that evaluation. For \DWARFVersionVI,
+the term “location expression” is used for the expression and
+“location” for the result of evaluating the expression.}
 
-\needlines{8}
-\itembfnl{\DWOPconsttypeTARG}
-The \DWOPconsttypeNAME{} operation takes three operands. The first operand
-is an unsigned LEB128 integer that represents the offset of a debugging
-information entry in the current compilation unit, which must be a
-\DWTAGbasetype{} entry that provides the type of the constant provided. The
-second operand is 1-byte unsigned integer that specifies the size of the
-constant value, which is the same as the size of the base type referenced
-by the first operand. The third operand is a
-sequence of bytes of the given size that is
-interpreted as a value of the referenced type.
+The class \CLASSexprloc{} is used to provide a location expression
+that yields a single location. This is sufficient to describe the
+location of an object whose lifetime is either static or the same
+as the lexical block that owns it (excluding any prologue or epilogue
+ranges), and that does not move during its lifetime.
 
-\needlines{6}
-\textit{While the size of the constant can be inferred from the base type
-definition, it is encoded explicitly into the operation so that the
-operation can be parsed easily without reference to the \dotdebuginfo{}
-section.}
+A location list (see Section \refersec{chap:locationlists}), encoded
+using class \CLASSloclist{}, describes objects that have a limited
+lifetime or that change their location during their lifetime.
+A location list is a list of location expressions, each associated with
+a range of program counter values.
 
-\end{enumerate}
+A location list may have overlapping PC ranges, and thus may yield
+multiple locations at a given PC. In this case, the consumer may assume
+that the object value stored is the same in all locations, excluding
+bits of the object that serve as padding. Non-padding bits that are
+undefined (for example, as a result of optimization) must be undefined
+in all the locations.
 
-\needlines{10}
-\subsubsection{Register Values}
-\label{chap:registervalues}
-The following operations push a value onto the stack that is either
-\bb
-part or all of
-\eb
-the contents of a register or the result of adding the contents of a
-register to a given signed offset.
-\addtoindexx{DWARF expression!register based addressing}
-\DWOPregvaltype{} pushes the contents of
-\bb
-a
-\eb
-register together with the given base type.
-\bb
-\DWOPregvalbits{} pushes the partial contents of
-a register together with the generic type.
-\eb
-The other operations
-push the result of adding the contents of a register to a given
-signed offset together with the \generictype.
+\textit{A location list that yields multiple locations can be used to 
+describe objects that reside in more than one piece of storage at the
+same time. An object may have more than one location as a result of
+optimization. For example, a value that is only read may be promoted
+from memory to a register for some region of code, but later code may
+revert to reading the value from memory as the register may be used
+for other purposes.}
 
-\needlines{8}
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPfbregTARG}
-The \DWOPfbregNAME{} operation provides a
-signed LEB128\addtoindexx{LEB128!signed} offset
-from the address specified by the location description in the
-\DWATframebase{} attribute of the current function
-\bb
-(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
-\eb
+DWARF can describe the location of program objects in several kinds of
+storage, such as a memory address space or a register. Each kind of
+storage is treated as a linear stream of bits of finite size, organized
+into bytes and/or words. The ordering of bits uses the bit numbering
+and direction conventions that are appropriate to the target architecture
+and its ABI.
 
-\textit{This is typically a stack pointer register plus or minus some offset.}
+\textit{For example, on a little-endian architecture, bits are numbered
+within bytes and words from least-significant to most-significant
+(right-to-left), while on a big-endian architecture, bits are numbered
+left-to-right.}
 
-\itembfnl{\DWOPbregzeroTARG, \DWOPbregoneTARG, \dots, \DWOPbregthirtyoneTARG}
-The single operand of the \DWOPbregnTARG{}
-operations provides
-a signed LEB128\addtoindexx{LEB128!signed} offset from
-the contents of the specified register.
+A location names a block of storage and a (non-negative, zero-based)
+bit offset relative to the start of that storage. It gives the location
+of the program object, which occupies a sequence of contiguous bits
+starting at that location. The bit offset of a location must be less
+than the size of the named block of storage (for a zero-length block
+of storage, the offset must be 0).
 
-\itembfnl{\DWOPbregxTARG}
-The \DWOPbregxNAME{} operation provides the sum of two values specified
-by its two operands. The first operand is a register number
-which is specified by an unsigned LEB128\addtoindexx{LEB128!unsigned}
-number. The second operand is a signed LEB128\addtoindexx{LEB128!signed} offset.
-
-\needlines{8}
-\itembfnl{\DWOPregvaltypeTARG}
-The \DWOPregvaltypeNAME{} operation
-\bb
-pushes
-\eb
-the contents of
-a given register interpreted as a value of a given type. The first
-operand is an \ULEB{} number,
-which identifies a register whose contents is to
-be pushed onto the stack. The second operand is an \ULEB{} number
-that represents the offset of a debugging information entry in the current
-compilation unit, which must be a \DWTAGbasetype{} entry that provides the
-type of the value contained in the specified register.
-
-\needlines{8}
-\bb
-\itembfnl{\DWOPregvalbitsTARG}
-The \DWOPregvalbitsNAME{} operation takes a single \ULEB{}
-integer operand, which gives the number of bits to read. This number must
-be smaller or equal to the bit size of the generic type.  It pops
-the top two stack elements and interprets the top element as an
-unsigned bit offset from the least significant bit end and the
-other as a register number identifying the register from which to
-extract the value.  If the extracted value is smaller than the size
-of the generic type, it is zero extended.
-\eb
-
-\end{enumerate}
-
-\needlines{6}
-\subsubsection{Stack Operations}
-\label{chap:stackoperations}
-The following
-\addtoindexx{DWARF expression!stack operations}
-operations manipulate the DWARF stack. Operations
-that index the stack assume that the top of the stack (most
-recently added entry) has index 0.
-
-Each entry on the stack has an associated type.
-
-\needlines{4}
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPdupTARG}
-The \DWOPdupNAME{} operation duplicates the value (including its
-type identifier) at the top of the stack.
-
-\itembfnl{\DWOPdropTARG}
-The \DWOPdropNAME{} operation pops the value (including its type
-identifier) at the top of the stack.
-
-\itembfnl{\DWOPpickTARG}
-The single operand of the \DWOPpickNAME{} operation provides a
-1-byte index. A copy of the stack entry (including its
-type identifier) with the specified
-index (0 through 255, inclusive) is pushed onto the stack.
-
-\itembfnl{\DWOPoverTARG}
-The \DWOPoverNAME{} operation duplicates the entry currently second
-in the stack at the top of the stack.
-This is equivalent to a
-\DWOPpick{} operation, with index 1.
-
-\needlines{4}
-\itembfnl{\DWOPswapTARG}
-The \DWOPswapNAME{} operation swaps the top two stack entries.
-The entry at the top of the stack (including its type identifier)
-becomes the second stack entry, and the second entry (including
-its type identifier) becomes the top of the stack.
-
-\itembfnl{\DWOProtTARG}
-The \DWOProtNAME{} operation rotates the first three stack
-entries. The entry at the top of the stack (including its
-type identifier) becomes the third stack entry, the second
-entry (including its type identifier) becomes the top of
-the stack, and the third entry (including its type identifier)
-becomes the second entry.
-
-\itembfnl{\DWOPderefTARG}
-The \DWOPderefNAME{} operation pops the top stack entry and
-treats it as an address. The popped value must have an integral type.
-The value retrieved from that address is pushed,
-and has the \generictype{}.
-The size of the data retrieved from the
-\addtoindexi{dereferenced}{address!dereference operator}
-address is the \addtoindex{size of an address} on the target machine.
-
-\needlines{6}
-\itembfnl{\DWOPderefsizeTARG}
-The \DWOPderefsizeNAME{} operation behaves like the
-\DWOPderef{}
-operation: it pops the top stack entry and treats it as an
-address. The popped value must have an integral type.
-The value retrieved from that address is pushed,
-and has the \generictype{}.
-In the \DWOPderefsizeNAME{} operation, however, the size in bytes
-of the data retrieved from the dereferenced address is
-specified by the single operand. This operand is a 1-byte
-unsigned integral constant whose value may not be larger
-than the size of the \generictype. The data
-retrieved is zero extended to the size of an address on the
-target machine before being pushed onto the expression stack.
-
-\itembfnl{\DWOPdereftypeTARG}
-The \DWOPdereftypeNAME{} operation behaves like the \DWOPderefsize{} operation:
-it pops the top stack entry and treats it as an address.
-The popped value must have an integral type.
-The value retrieved from that address is pushed together with a type identifier.
-In the \DWOPdereftypeNAME{} operation, the size in
-bytes of the data retrieved from the dereferenced address is specified by
-the first operand. This operand is a 1-byte unsigned integral constant whose
-value which is the same as the size of the base type referenced
-by the second operand.
-The second operand is an unsigned LEB128 integer that
-represents the offset of a debugging information entry in the current
-compilation unit, which must be a \DWTAGbasetype{} entry that provides the
-type of the data pushed.
-
-\needlines{6}
-\textit{While the size of the pushed value could be inferred from the base
-type definition, it is encoded explicitly into the operation so that the
-operation can be parsed easily without reference to the \dotdebuginfo{}
-section.}
-
-\needlines{7}
-\itembfnl{\DWOPxderefTARG}
-The \DWOPxderefNAME{} operation provides an extended dereference
-mechanism. The entry at the top of the stack is treated as an
-address. The second stack entry is treated as an \doublequote{address
-space identifier} for those architectures that support
-\addtoindexi{multiple}{address space!multiple}
-address spaces.
-Both of these entries must have integral type identifiers.
-The top two stack elements are popped,
-and a data item is retrieved through an implementation-defined
-address calculation and pushed as the new stack top together with the
-\generictype{} identifier.
-The size of the data retrieved from the
-\addtoindexi{dereferenced}{address!dereference operator}
-address is the size of the \generictype.
-
-\needlines{4}
-\itembfnl{\DWOPxderefsizeTARG}
-The \DWOPxderefsizeNAME{} operation behaves like the
-\DWOPxderef{} operation. The entry at the top of the stack is
-treated as an address. The second stack entry is treated as
-an \doublequote{address space identifier} for those architectures
-that support
-\addtoindexi{multiple}{address space!multiple}
-address spaces.
-Both of these entries must have integral type identifiers.
-The top two stack
-elements are popped, and a data item is retrieved through an
-implementation\dash defined address calculation and pushed as the
-new stack top. In the \DWOPxderefsizeNAME{} operation, however,
-the size in bytes of the data retrieved from the
-\addtoindexi{dereferenced}{address!dereference operator}
-address is specified by the single operand. This operand is a
-1-byte unsigned integral constant whose value may not be larger
-than the \addtoindex{size of an address} on the target machine. The data
-retrieved is zero extended to the \addtoindex{size of an address} on the
-target machine before being pushed onto the expression stack together
-with the \generictype{} identifier.
-
-\itembfnl{\DWOPxdereftypeTARG}
-The \DWOPxdereftypeNAME{} operation behaves like the \DWOPxderefsize{}
-operation: it pops the top two stack entries, treats them as an address and
-an address space identifier, and pushes the value retrieved. In the
-\DWOPxdereftypeNAME{} operation, the size in bytes of the data retrieved from
-the dereferenced address is specified by the first operand. This operand is
-a 1-byte unsigned integral constant whose value
-value which is the same as the size of the base type referenced
-by the second operand. The second
-operand is an unsigned LEB128 integer that represents the offset of a
-debugging information entry in the current compilation unit, which must be a
-\DWTAGbasetype{} entry that provides the type of the data pushed.
-
-\needlines{6}
-\itembfnl{\DWOPpushobjectaddressTARG}
-The \DWOPpushobjectaddressNAME{}
-operation pushes the address
-of the object currently being evaluated as part of evaluation
-of a user presented expression
-\bb
-(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
-\eb
-This object may correspond
-to an independent variable described by its own debugging
-information entry or it may be a component of an array,
-structure, or class whose address has been dynamically
-determined by an earlier step during user expression
-evaluation.
-
-\textit{This operator provides explicit functionality
-(especially for arrays involving descriptors) that is analogous
-to the implicit push of the base
-\addtoindexi{address}{address!implicit push of base}
-of a structure prior to evaluation of a
-\DWATdatamemberlocation{}
-to access a data member of a structure. For an example, see
-Appendix \refersec{app:aggregateexamples}.}
-
-\needlines{4}
-\itembfnl{\DWOPformtlsaddressTARG}
-The \DWOPformtlsaddressNAME{}
-operation pops a value from the stack, which must have an
-integral type identifier, translates this value into an 
-address in the \addtoindex{thread-local storage} for
-\bb
-the current thread (see Section 
-\refersec{chap:dwarfexpressionevaluationcontext}),
-\eb
-and pushes the address
-onto the stack together with the \generictype{} identifier.
-The meaning of the value on the top of the stack prior to this
-operation is defined by the run-time environment.  If the run-time
-environment supports multiple thread-local storage
-\nolink{blocks} for a single thread, then the \nolink{block}
-corresponding to the executable or shared
-library containing this DWARF expression is used.
-
-\textit{Some implementations of
-\addtoindex{C}, \addtoindex{C++}, \addtoindex{Fortran}, and other
-languages, support a
-thread-local storage class. Variables with this storage class
-have distinct values and addresses in distinct threads, much
-as automatic variables have distinct values and addresses in
-each function invocation. Typically, there is a single \nolink{block}
-of storage containing all thread\dash local variables declared in
-the main executable, and a separate \nolink{block} for the variables
-declared in each shared library. Each
-thread\dash local variable can then be accessed in its block using an
-identifier. This identifier is typically an offset into the block and
-pushed onto the DWARF stack by one of the
-\DWOPconstnx{} operations prior to the
-\DWOPformtlsaddress{} operation.
-Computing the address of
-the appropriate \nolink{block} can be complex (in some cases, the
-compiler emits a function call to do it), and difficult
-to describe using ordinary DWARF location descriptions.
-Instead of    forcing complex thread-local storage calculations into
-the DWARF expressions, the \DWOPformtlsaddress{} allows the consumer
-to perform the computation based on the run-time environment.}
-
-\needlines{6}
-\itembfnl{\DWOPcallframecfaTARG}
-The \DWOPcallframecfaNAME{} operation pushes the value of the
-\bb
-current call frame address (CFA), 
-\eb
-obtained from the Call Frame Information
-\bb
-(see Section \refersec{chap:dwarfexpressionevaluationcontext} and 
-\eb
-Section \refersec{chap:callframeinformation}).
-
-\textit{Although the value of \DWATframebase{}
-can be computed using other DWARF expression operators,
-in some cases this would require an extensive location list
-because the values of the registers used in computing the
-CFA change during a subroutine. If the
-Call Frame Information
-is present, then it already encodes such changes, and it is
-space efficient to reference that.}
-
-\needlines{6}
-\bb
-\itembfnl{\DWOPpushlaneTARG}
-The \DWOPpushlaneNAME{} operation pushes a lane index value
-of the generic type, which provides the context of the lane in
-which the expression is being evaluated (see 
-Section \refersec{chap:dwarfexpressionevaluationcontext} and 
-Section \refersec{chap:lowlevelinformation}).
-\eb\db
-\end{enumerate}
-
-\textit{Examples illustrating many of these stack operations are
-found in Appendix \refersec{app:dwarfstackoperationexamples}.}
-
-\needlines{4}
-\subsubsection{Arithmetic and Logical Operations}
-\addtoindexx{DWARF expression!arithmetic operations}
-\addtoindexx{DWARF expression!logical operations}
-The following provide arithmetic and logical operations.
-Operands of an operation with two operands
-must have the same type,
-either the same base type or the \generictype.
-The result of the operation which is pushed back has the same type
-as the type of the operand(s).
-
-If the type of the operands is the \generictype,
-except as otherwise specified, the arithmetic operations
-perform addressing arithmetic, that is, unsigned arithmetic that is performed
-modulo one plus the largest representable address.
-
-Operations other than \DWOPabs{},
-\DWOPdiv{}, \DWOPminus{}, \DWOPmul{}, \DWOPneg{} and \DWOPplus{}
-require integral types of the operand (either integral base type
-or the \generictype).  Operations do not cause an exception
-on overflow.
-
-\needlines{4}
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPabsTARG}
-The \DWOPabsNAME{} operation pops the top stack entry, interprets
-it as a signed value and pushes its absolute value. If the
-absolute value cannot be represented, the result is undefined.
-
-\needlines{4}
-\itembfnl{\DWOPandTARG}
-The \DWOPandNAME{} operation pops the top two stack values, performs
-a bitwise and operation on the two, and pushes the result.
-
-\itembfnl{\DWOPdivTARG}
-The \DWOPdivNAME{} operation pops the top two stack values, divides the former second entry by
-the former top of the stack using signed division, and pushes the result.
-
-\itembfnl{\DWOPminusTARG}
-The \DWOPminusNAME{} operation pops the top two stack values, subtracts the former top of the
-stack from the former second entry, and pushes the result.
-
-\itembfnl{\DWOPmodTARG}
-The \DWOPmodNAME{} operation pops the top two stack values and pushes the result of the
-calculation: former second stack entry modulo the former top of the stack.
-
-\needlines{4}
-\itembfnl{\DWOPmulTARG}
-The \DWOPmulNAME{} operation pops the top two stack entries, multiplies them together, and
-pushes the result.
-
-\needlines{4}
-\itembfnl{\DWOPnegTARG}
-The \DWOPnegNAME{} operation pops the top stack entry, interprets
-it as a signed value and pushes its negation. If the negation
-cannot be represented, the result is undefined.
-
-\itembfnl{\DWOPnotTARG}
-The \DWOPnotNAME{} operation pops the top stack entry, and pushes
-its bitwise complement.
-
-\itembfnl{\DWOPorTARG}
-The \DWOPorNAME{} operation pops the top two stack entries, performs
-a bitwise or operation on the two, and pushes the result.
-
-\itembfnl{\DWOPplusTARG}
-The \DWOPplusNAME{} operation pops the top two stack entries,
-adds them together, and pushes the result.
-
-\needlines{6}
-\itembfnl{\DWOPplusuconstTARG}
-The \DWOPplusuconstNAME{} operation pops the top stack entry,
-adds it to the unsigned LEB128\addtoindexx{LEB128!unsigned}
-constant operand
-interpreted as the same type as the operand popped from the
-top of the stack and pushes the result.
-
-\textit{This operation is supplied specifically to be
-able to encode more field offsets in two bytes than can be
-done with
-\doublequote{\DWOPlitn~\DWOPplus.}}
-
-\needlines{3}
-\itembfnl{\DWOPshlTARG}
-The \DWOPshlNAME{} operation pops the top two stack entries,
-shifts the former second entry left (filling with zero bits)
-by the number of bits specified by the former top of the stack,
-and pushes the result.
-
-\itembfnl{\DWOPshrTARG}
-The \DWOPshrNAME{} operation pops the top two stack entries,
-shifts the former second entry right logically (filling with
-zero bits) by the number of bits specified by the former top
-of the stack, and pushes the result.
-
-\needlines{3}
-\itembfnl{\DWOPshraTARG}
-The \DWOPshraNAME{} operation pops the top two stack entries,
-shifts the former second entry right arithmetically (divide
-the magnitude by 2, keep the same sign for the result) by
-the number of bits specified by the former top of the stack,
-and pushes the result.
-
-\itembfnl{\DWOPxorTARG}
-The \DWOPxorNAME{} operation pops the top two stack entries,
-performs a bitwise exclusive\dash or operation on the two, and
-pushes the result.
-
-\end{enumerate}
-
-\subsubsection{Control Flow Operations}
-\label{chap:controlflowoperations}
-The
-\addtoindexx{DWARF expression!control flow operations}
-following operations provide simple control of the flow of a DWARF expression.
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPleTARG, \DWOPgeTARG, \DWOPeqTARG, \DWOPltTARG, \DWOPgtTARG, \DWOPneTARG}
-The six relational operators each:
+DWARF can describe locations in six kinds of storage:
 \begin{itemize}
-\item pop the top two stack values, which have the same type,
-either the same base type or the \generictype,
-
-\item compare the operands:
-\linebreak
-\textless~former second entry~\textgreater  \textless~relational operator~\textgreater \textless~former top entry~\textgreater
-
-\item push the constant value 1 onto the stack
-if the result of the operation is true or the
-constant value 0 if the result of the operation is false.
-The pushed value has the \generictype.
-\end{itemize}
-
-If the operands have the \generictype, the comparisons
-are performed as signed operations.
-
-\needlines{6}
-\itembfnl{\DWOPskipTARG}
-\DWOPskipNAME{} is an unconditional branch. Its single operand
-is a 2-byte signed integer constant. The 2-byte constant is
-the number of bytes of the DWARF expression to skip forward
-or backward from the current operation, beginning after the
-2-byte constant.
-
-\itembfnl{\DWOPbraTARG}
-\DWOPbraNAME{} is a conditional branch. Its single operand is a
-2-byte signed integer constant.  This operation pops the
-top of stack. If the value popped is not the constant 0,
-the 2-byte constant operand is the number of bytes of the
-DWARF expression to skip forward or backward from the current
-operation, beginning after the 2-byte constant.
-
-% The following item does not correctly hyphenate leading
-% to an overfull hbox and a visible artifact.
-% So we use \- to suggest hyphenation in this rare situation.
-\itembfnl{\DWOPcalltwoTARG, \DWOPcallfourTARG, \DWOPcallrefTARG}
-\DWOPcalltwoNAME,
-\DWOPcallfourNAME,
-and \DWOPcallrefNAME{} perform
-DWARF procedure calls during evaluation of a DWARF expression or
-location description.
-For \DWOPcalltwoNAME{} and \DWOPcallfourNAME{},
-the operand is the 2\dash~ or 4-byte unsigned offset, respectively,
-of a debugging information entry in the current compilation
-unit. The \DWOPcallrefNAME{} operator has a single operand. In the
-\thirtytwobitdwarfformat,
-the operand is a 4-byte unsigned value;
-in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
-(see Section
-\bb
-\refersec{datarep:32bitand64bitdwarfformats}).
-\eb
-The operand is used as the offset of a
-debugging information entry in
-\bb
-the \dotdebuginfo{} section of the current executable or shared object file.
-\eb
-
-
-\textit{Operand interpretation of
-\DWOPcalltwo, \DWOPcallfour{} and \DWOPcallref{} is exactly like
-that for \DWFORMreftwo, \DWFORMreffour{} and \DWFORMrefaddr,
-respectively
-(see Section  \refersec{datarep:attributeencodings}).}
-
-These operations transfer control of DWARF expression evaluation to
-\addtoindexx{location attribute}
-the
-\DWATlocation{}
-attribute of the referenced debugging information entry. If
-there is no such attribute, then there is no effect. Execution
-of the DWARF expression of
-\addtoindexx{location attribute}
-a
-\DWATlocation{} attribute may add
-to and/or remove from values on the stack. Execution returns
-to the point following the call when the end of the attribute
-is reached. Values on the stack at the time of the call may be
-used as parameters by the called expression and values left on
-the stack by the called expression may be used as return values
-by prior agreement between the calling and called expressions.
-\end{enumerate}
-
-\needlines{8}
-\subsubsection{Type Conversions}
-\label{chap:typeconversions}
-The following operations provide for explicit type conversion.
-
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPconvertTARG}
-The \DWOPconvertNAME{} operation pops the top stack entry, converts it to a
-different type, then pushes the result. It takes one operand, which is an
-unsigned LEB128 integer that represents the offset of a debugging
-information entry in the current compilation unit, or value 0 which
-represents the \generictype. If the operand is non-zero, the
-referenced entry must be a \DWTAGbasetype{} entry that provides the type
-to which the value is converted.
-
-\itembfnl{\DWOPreinterpretTARG}
-The \DWOPreinterpretNAME{} operation pops the top stack entry, reinterprets
-the bits in its value as a value of a different type, then pushes the
-result. It takes one operand, which is an unsigned LEB128 integer that
-represents the offset of a debugging information entry in the current
-compilation unit, or value 0 which represents the \generictype.
-If the operand is non-zero, the referenced entry must be a
-\DWTAGbasetype{} entry that provides the type to which the value is converted.
-The type of the operand and result type must have the same size in bits.
-
-\end{enumerate}
-
-\needlines{7}
-\subsubsection{Special Operations}
-\label{chap:specialoperations}
-There
-\addtoindexx{DWARF expression!special operations}
-are these special operations currently defined:
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPnopTARG}
-The \DWOPnopNAME{} operation is a place holder. It has no effect
-on the location stack or any of its values.
-
-\itembfnl{\DWOPentryvalueTARG}
-The \DWOPentryvalueNAME{} operation pushes
-the value that
-\bb
-an expression would have had, or a register location would have held,
-\eb
-upon entering the current subprogram.  It has two operands: an
-unsigned LEB128\addtoindexx{LEB128!unsigned} length, followed by
-a block containing a DWARF expression or a register location description
-(see Section \refersec{chap:registerlocationdescriptions}).
-The length operand specifies the length in bytes of the block.
-If the block contains a DWARF expression,
-the DWARF expression is evaluated as if it had been evaluated upon entering
-the current subprogram.  The DWARF expression
-assumes no values are present on the DWARF stack initially and results
-in exactly one value being pushed on the DWARF stack when completed.
-If the block contains a register location
-description, \DWOPentryvalueNAME{} pushes the value that register
-\bb
-held
-\eb
-upon entering the current subprogram.
-
-\DWOPpushobjectaddress{} is not meaningful inside of this DWARF operation.
-
-\textit{The register location description provides a more compact form for the
-case where the value was in a register on entry to the subprogram.}
-
-\textit{The values needed to evaluate \DWOPentryvalueNAME{} could be obtained in
-several ways. The consumer could suspend execution on entry to the
-subprogram, record values needed by \DWOPentryvalueNAME{} expressions within
-the subprogram, and then continue; when evaluating \DWOPentryvalueNAME{},
-the consumer would use these recorded values rather than the current
-values.  Or, when evaluating \DWOPentryvalueNAME{}, the consumer could
-virtually unwind using the Call Frame Information
-(see Section \refersec{chap:callframeinformation})
-to recover register values that might have been clobbered since the
-subprogram entry point.}
-
-\bb
-\itembfnl{\DWOPextendedTARG}
-The \DWOPextendedNAME{} opcode encodes an extension operation. It has
-at least one operand: a ULEB128 constant identifying the extension operation.
-The remaining operands are defined by the extension opcode, which are named
-using a prefix of \DWOPEXTMARK.
-The extension opcode 0 is reserved.
-\eb
-
-\bb
-\itembfnl{\DWOPuserextendedTARG}
-The \DWOPuserextendedNAME{} opcode encodes a
-\bb
-producer
-\eb
-extension operation.
-It has at least one operand: a ULEB128 constant identifying a
-\bb
-producer
-\eb
-extension operation. The remaining operands are defined by the
-\bb
-producer
-\eb
-extension. The
-\bb
-producer
-\eb
-extension opcode 0 is reserved and cannot be used by any
-\bb
-producer
-\eb
-extension.
-
-\textit{The \DWOPuserextended{} encoding space can be understood to supplement
-the space defined by \DWOPlouser{} and \DWOPhiuser{} that is allocated by
-the standard for the same purpose.}
-\eb
-
-\end{enumerate}
-
-\bb
-\subsection{Value Lists}
-\label{chap:valuelists}
-Value lists\addtoindexx{value lists} are used in place of
-DWARF expressions whenever the value of an object's attribute
-can change during the lifetime of that object.
-
-Value lists are contained in a separate object file section,
-along with location lists (see \refersec{chap:locationlists}).
-
-A value list is indicated by an attribute whose value is of class
-\label{chap:classvallist}\CLASSvallist{} (see Section \refersec{datarep:classesandforms}).
-
-\needlines{6}
-A value list consists of a series of value list entries.
-The representation of a value list is the same as for a
-location list (see \refersec{chap:locationlists}), except
-that bounded location description and default location description
-entries are understood to provide DWARF expressions that produce
-values rather than location descriptions.
-
-\textit{The DWARF expressions in value list entries, being
-expressions and not location descriptions, may not contain
-any of the DWARF operations described in Section
-\refersec{chap:locationdescriptions}.}
-
-The address ranges defined by the bounded expressions of a
-value list may overlap. When they do, the meaning is undefined
-if the overlapping expressions do not produce the same value.
-\eb
-
-\needlines{8}
-\section{Location Descriptions}
-\label{chap:locationdescriptions}
-\textit{Debugging information
-\addtoindexx{location description}
-must
-\addtoindexx{location description|see{\textit{also} DWARF expression}}
-provide consumers a way to find
-the location of program variables, determine the bounds
-of dynamic arrays and strings, and possibly to find the
-base address of a subroutine\textquoteright s stack frame or the return
-address of a subroutine. Furthermore, to meet the needs of
-recent computer architectures and optimization techniques,
-debugging information must be able to describe the location of
-an object whose location changes over the object\textquoteright s lifetime.}
-
-\needlines{8}
-Information about the location of program objects is provided
-by location descriptions. Location descriptions can be either
-of two forms:
-\begin{enumerate}[1. ]
-\item \textit{Single location descriptions},
-which
-\addtoindexx{location description!single}
-are
-\addtoindexx{single location description}
-a language independent representation of
-addressing rules of arbitrary complexity built from
-DWARF expressions (See Section \refersec{chap:dwarfexpressions})
-and/or other
-DWARF operations specific to describing locations. They are
-sufficient for describing the location of any object as long
-as its lifetime is either static or the same as the
-\livelink{chap:lexicalblock}{lexical block} that owns it,
-\bb
-excluding any prologue or epilogue ranges,
-\eb
-and it does not move during its lifetime.
-
-\needlines{4}
-\item \textit{Location lists},
-\addtoindexx{location list}
-\addtoindexx{location description!use in location list}
-which are used to describe
-objects that have a limited lifetime or change their location
-during their lifetime. Location lists are described in
-Section \refersec{chap:locationlists} below.
-
-\end{enumerate}
-
-Location descriptions are distinguished in a context sensitive
-manner. As the value of an attribute, a
-\bb
-single
-\eb
-location description is encoded using class
-\bb
-\CLASSlocdesc{}
-\eb
-and a \addtoindex{location list} is encoded
-using class \CLASSloclist{} (which serves as an
-index into a separate section containing location lists).
-
-\needlines{8}
-\subsection{Single Location Descriptions}
-\label{chap:singlelocationdescriptions}
-A single location description is either:
-\begin{enumerate}[1. ]
-\item A simple location description, representing an object
-\addtoindexx{location description!simple}
-which
-\addtoindexx{simple location description}
-exists in one contiguous piece at the given location, or
-\item A composite location description consisting of one or more
-\addtoindexx{location description!composite}
-simple location descriptions, each of which is followed by
-one composition operation. Each simple location description
-describes the location of one piece of the object; each
-composition operation describes which part of the object is
-located there. Each simple location description that is a
-DWARF expression is evaluated independently of any others.
-\end{enumerate}
-
-
-\subsubsection{Simple Location Descriptions}
-\label{chap:simplelocationdesriptions}
-A \addtoindexx{location description!simple}
-simple location description
-\bb
-represents
-\eb
-one contiguous piece or all of an object or value.
-
-\needlines{4}
-\subsubsubsection{Empty Location Descriptions}
-\label{chap:emptylocationdescriptions}
-An \addtoindex{empty location description}
-consists of a DWARF expression
-\addtoindexx{location description!empty}
-containing no operations. It represents a piece or all of an
-object that is present in the source but not in the object code
-(perhaps due to optimization).
-
-\subsubsubsection{Memory Location Descriptions}
-\label{chap:memorylocationdescriptions}
-A \addtoindexx{location description!memory}
-memory location description
-\addtoindexx{memory location description}
-consists of a non-empty DWARF
-expression (see
-Section \refersec{chap:dwarfexpressions}),
-whose value is the address of
-a piece or all of an object or other entity in memory.
-
-\subsubsubsection{Register Location Descriptions}
-\label{chap:registerlocationdescriptions}
-A register location description consists of a register name
-operation, which represents a piece or all of an object
-located in a given register.
-
-\textit{Register location descriptions describe an object
-(or a piece of an object) that resides in a register, while
-the opcodes listed in
-Section \refersec{chap:registervalues}
-are used to describe an object (or a piece of
-an object) that is located in memory at an address that is
-contained in a register (possibly offset by some constant). A
-register location description must stand alone as the entire
-description of an object or a piece of an object.
-}
-
-\needlines{4}
-The following DWARF operations can be used to
-specify a register location.
-
-\textit{Note that the register number represents a DWARF specific
-mapping of numbers onto the actual registers of a given
-architecture. The mapping should be chosen to gain optimal
-density and should be shared by all users of a given
-architecture. It is recommended that this mapping be defined
-by the ABI authoring committee for each architecture.
-}
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPregzeroTARG, \DWOPregoneTARG, ..., \DWOPregthirtyoneTARG}
-The \DWOPregnTARG{} operations encode the names of up to 32
-registers, numbered from 0 through 31, inclusive. The object
-addressed is in register \textit{n}.
-
-\needlines{4}
-\itembfnl{\DWOPregxTARG}
-The \DWOPregxNAME{} operation has a single
-unsigned LEB128\addtoindexx{LEB128!unsigned} literal
-operand that encodes the name of a register.
-
-\end{enumerate}
-
-\textit{These operations name a register location. To
-fetch the contents of a register, it is necessary to use
-one of the register based addressing operations, such as
-\DWOPbregx{}
-(Section \refersec{chap:registervalues})}.
-
-\subsubsubsection{Implicit Location Descriptions}
-\label{chap:implicitlocationdescriptions}
-An \addtoindex{implicit location description}
-represents a piece or all
-\addtoindexx{location description!implicit}
-of an object which has no actual location but whose contents
-are nonetheless either known or known to be undefined.
-
-The following DWARF operations may be used to specify a value
-that has no location in the program but is a known constant
-or is computed from other locations and values in the program.
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPimplicitvalueTARG}
-The \DWOPimplicitvalueNAME{} operation specifies an immediate value
-using two operands: an unsigned LEB128\addtoindexx{LEB128!unsigned}
-length, followed by a
-sequence of bytes of the given length that contain the value.
-
-\itembfnl{\DWOPstackvalueTARG}
-The \DWOPstackvalueNAME{}
-operation specifies that the object
-does not exist in memory but its value is nonetheless known
-and is at the top of the DWARF expression stack. In this form
-of location description, the DWARF expression represents the
-actual value of the object, rather than its location. The
-\DWOPstackvalueNAME{} operation terminates the expression.
-
-\needlines{4}
-\itembfnl{\DWOPimplicitpointerTARG}
-\textit{An optimizing compiler may eliminate a pointer, while
-still retaining the value that the pointer addressed.
-\DWOPimplicitpointerNAME{} allows a producer to describe this value.}
-
-The \DWOPimplicitpointerNAME{} operation specifies that the object
-is a pointer that cannot be represented as a real pointer,
-even though the value it would point to can be described. In
-this form of location description, the DWARF expression refers
-to a debugging information entry that represents the actual
-value of the object to which the pointer would point. Thus, a
-consumer of the debug information would be able to show the
-value of the dereferenced pointer, even when it cannot show
-the value of the pointer itself.
-
-\needlines{5}
-The \DWOPimplicitpointerNAME{} operation has two operands: a
-reference to a debugging information entry that describes
-the dereferenced object's value, and a signed number that
-is treated as a byte offset from the start of that value.
-The first operand is a 4-byte unsigned value in the 32-bit
-DWARF format, or an 8-byte unsigned value in the 64-bit
-DWARF format (see Section
-\refersec{datarep:32bitand64bitdwarfformats})
-\bb
-that is used as the offset of a debugging information entry
-in the \dotdebuginfo{} section of the current executable
-or shared object file.
-\eb
-The second operand is a
-signed LEB128\addtoindexx{LEB128!signed} number.
-\db
-
-\textit{The debugging information entry referenced by a
-\DWOPimplicitpointerNAME{} operation is typically a
-\DWTAGvariable{} or \DWTAGformalparameter{} entry whose
-\DWATlocation{} attribute gives a second DWARF expression or a
-location list that describes the value of the object, but the
-referenced entry may be any entry that contains a \DWATlocation{}
-or \DWATconstvalue{} attribute (for example, \DWTAGdwarfprocedure).
-By using the second DWARF expression, a consumer can
-reconstruct the value of the object when asked to dereference
-the pointer described by the original DWARF expression
-containing the \DWOPimplicitpointer{} operation.}
-
-\end{enumerate}
-
-\textit{DWARF location descriptions
-are intended to yield the \textbf{location}
-of a value rather than the value itself. An optimizing compiler
-may perform a number of code transformations where it becomes
-impossible to give a location for a value, but it remains possible
-to describe the value itself.
-Section \refersec{chap:registerlocationdescriptions}
-describes operators that can be used to
-describe the location of a value when that value exists in a
-register but not in memory. The operations in this section are
-used to describe values that exist neither in memory nor in a
-single register.}
-
-
-\needlines{6}
-\subsubsection{Composite Location Descriptions}
-\label{chap:compositelocationdescriptions}
-A composite location description describes an object or
-value which may be contained in part of a register or stored
-in more than one location. Each piece is described by a
-composition operation, which does not compute a value nor
-store any result on the DWARF stack. There may be one or
-more composition operations in a single composite location
-description. A series of such operations describes the parts
-of a value in memory address order.
-
-Each composition operation is immediately preceded by a simple
-location description which describes the location where part
-of the resultant value is contained.
-\begin{enumerate}[1. ]
-\itembfnl{\DWOPpieceTARG}
-The \DWOPpieceNAME{} operation takes a
-single operand, which is an
-unsigned LEB128\addtoindexx{LEB128!unsigned} number.
-The number describes the size in bytes
-of the piece of the object referenced by the preceding simple
-location description. If the piece is located in a register,
-but does not occupy the entire register, the placement of
-the piece within that register is defined by the ABI.
-
-\textit{Many compilers store a single variable in sets of registers,
-or store a variable partially in memory and partially in
-registers. \DWOPpieceNAME{} provides a way of describing how large
-a part of a variable a particular DWARF location description
-refers to.}
-
-\needlines{4}
-\itembfnl{\DWOPbitpieceTARG}
-The \DWOPbitpieceNAME{} operation takes two operands.
-The first is an unsigned LEB128\addtoindexx{LEB128!unsigned}
-number that gives the size in bits
-of the piece. The second is an
-unsigned LEB128\addtoindexx{LEB128!unsigned} number that
-gives the offset in bits from the location defined by the
-preceding DWARF location description.
-
-Interpretation of the offset depends on the location description.
-If the location description is
-\bb
-empty (see Section \refersec{chap:emptylocationdescriptions}),
-the \DWOPbitpieceNAME{} operation
-describes a piece consisting of the given number of bits whose values
-are undefined, and the offset is ignored.
-\eb
-\db
-If the location is a memory
-\bb
-address (see Section \refersec{chap:memorylocationdescriptions}),
-\eb
-the \DWOPbitpieceNAME{} operation describes a
-sequence of bits relative to the location whose address is
-on the top of the DWARF stack using the bit numbering and
-direction conventions that are appropriate to the current
-language on the target system.
-\bb
-In all other cases, the source of the piece is given by either a
-register location (see Section \refersec{chap:registerlocationdescriptions}) or an
-implicit value description
-(see Section \refersec{chap:implicitlocationdescriptions});
-the offset is from the least significant bit of the source value.
-\eb
-\end{enumerate}
-
-\bb
-A composition operation that follows an empty location description indicates
-that the piece is undefined, for example because it has been optimized away.
-\eb
-
-\needlines{4}
-\textit{\DWOPbitpieceNAME{} is
-used instead of \DWOPpieceNAME{} when
-the piece to be assembled into a value or assigned to is not
-byte-sized or is not at the start of a register or addressable
-unit of memory.}
-
-\bb
-\textit{Whether or not a \DWOPpiece{} operation is equivalent to any
-\DWOPbitpiece{} operation with an offset of 0 is ABI dependent.}
-\eb
-
-\needlines{6}
-\subsection{Location Lists}
-\label{chap:locationlists}
-Location lists are used in place of location descriptions whenever
-the object whose location is being described can change location
-during its lifetime. Location lists are contained in a separate
-object file section called \dotdebugloclists{} or \dotdebugloclistsdwo{}
-(for split DWARF object files).
-
-A location list is indicated by a location or other attribute
-whose value is of class \CLASSloclist{}
-(see Section \refersec{datarep:classesandforms}).
-
-\textit{This location list representation, the \CLASSloclist{} class, and the
-related \DWATloclistsbase{} attribute are new in \DWARFVersionV.
-Together they eliminate most or all of the object language relocations
-previously needed for location lists.}
-
-A location list consists of a series of location list entries.
-Each location list entry is one of the following kinds:
-\begin{itemize}
-\item \definition{\livetargi{text:bndlocdesc}{Bounded location description}{bounded location description}}.
-\label{text:bndlocdesc}
-\bbeb
-This kind of entry provides a
-location description that specifies the location of
-an object that is valid over a lifetime bounded
-by a starting and ending address. The starting address is the
-lowest address of the address range over which the location
-is valid. The ending address is the address of the first
-location past the highest address of the address range.
-When the current PC is within the given range, the location
-description may be used to locate the specified object.
-\bb
-The location description is valid even if the address range
-includes addresses within a prologue or epilogue range.
-\eb
-
-There are several kinds of bounded location description
-entries which differ in the way that they specify the
-starting and ending addresses.
-
-\needlines{7}
-The address ranges defined by the bounded location descriptions
-of a location list may overlap. When they do, they describe a
-situation in which an object exists simultaneously in more than
-one place. If all of the address ranges in a given location
-list do not collectively cover the entire range over which the
-object in question is defined, and there is no following default
-location description, it is assumed that the object is not
-available for the portion of the range that is not covered.
-
-\bb
-\needlines{5}
-In the case of a bounded location description where the range is defined
-by a starting address and either an ending address or a length, a
-starting address consisting of the reserved address value (see Section
-\refersec{chap:reservedtargetaddress}) indicates a non-existent range,
-which is equivalent to omitting the description.
-\eb
-
-\item \definition{Default location description}.
-\addtoindexx{default location description}
-This kind of entry provides a
-location description that specifies the location of
-an object that is valid when no bounded location description
-applies.
-\bb
-As with simple location descriptions, the lifetime of a default
-location excludes any prologue or epilogue ranges.
-\eb
-
-\needlines{6}
-\item \definition{Base address}.
-\addtoindexx{base address!of location list}
-This kind of entry provides an address to be
-used as the base address for beginning and ending address
-offsets given in certain kinds of bounded location description.
-The applicable base address of a bounded location description
-entry is the address specified by the closest preceding base
-address entry in the same location list. If there is no
-preceding base address entry, then the applicable base address
-defaults to the base address of the compilation unit (see
-Section \refersec{chap:fullandpartialcompilationunitentries}).
-
-In the case of a compilation unit where all of the machine
-code is contained in a single contiguous section, no base
-address entry is needed.
-
-\bb
-If the base address is the reserved target address, either explicitly
-or by default, then the range of any bounded location description
-defined relative to that base address is non-existent, which is
-equivalent to omitting the description.
-\eb
-
-\item  \definition{End-of-list}.
-\addtoindexx{end-of-list!of location list}
-This kind of entry marks the end of the location list.
+\item
+Memory. Corresponds to the target architecture memory address spaces.
+There is always a default address space, and the target architecture
+may define additional address spaces. Each memory storage block is the
+size of the corresponding address space.
+
+\textit{The offset can be thought of as a byte or word address combined
+with a bit offset within the byte or word.}
+
+\item
+Registers. Corresponds to the target architecture registers. Each register
+storage block is the size of the corresponding register.
+
+\item
+Undefined storage. Indicates no value is available, as when a variable
+has been optimized out. The location names a block of imaginary storage
+that cannot be read. Writing to undefined storage has no effect. The
+size of an undefined storage block is the same as that of the largest
+memory address space or register.
+
+\item
+Implicit storage. Corresponds to fixed values that can only be read, 
+as when a variable has been optimized out but can nevertheless be
+rematerialized from program context. The location names a block of
+imaginary storage, whose size is the same as the fixed value that it
+holds.
+
+\item
+Implicit pointer storage. A special form of implicit storage, created
+by the \DWOPimplicitpointer{} operator
+(see Section \refersec{chap:implicitpointerlocations}).
+The location names a block of imaginary storage that holds a secondary
+location. Its size is the size of the pointer that was optimized away,
+but no physical pointer is available.
+
+\item
+Composite storage. A hybrid form of storage where different pieces of
+a program object map to different locations, as when a field of a
+structure or a slice of an array is promoted to a register while the
+rest remains in memory. Composite storage consists of a (possibly empty)
+series of contiguous pieces, and its size is the sum of the sizes of the
+pieces. The maximum size of a block of composite storage is the size of
+the largest address space or register.
 
 \end{itemize}
-
-A location list consists of a sequence of zero or more bounded
-location description or base address entries, optionally followed
-by a default location entry, and terminated by an end-of-list
-entry.
-
-\bb
-If there is no current PC (see Section 
-\refersec{chap:dwarfexpressionevaluationcontext}), only the
-default location list entry is used.
 \eb
-
-Each location list entry begins with a single byte identifying
-the kind of that entry, followed by zero or more operands depending
-on the kind.
-
-\needlines{5}
-In the descriptions that follow, these terms are used for operands:
-
-\begin{itemize}
-\item A \definitionx{counted location description} operand consists of
-an unsigned ULEB integer giving the length of the location
-description (see Section \refersec{chap:singlelocationdescriptions})
-that immediately follows.
-
-\needlines{4}
-\item An \definitionx{address index} operand is the index of an address
-in the \dotdebugaddr{} section. This index is relative to the
-value of the \DWATaddrbase{} attribute of the associated
-compilation unit. The address given by this kind
-of operand is not relative to the compilation unit base address.
-
-\item A \definition{target address} operand is an address on the target
-machine. (Its size is the same as used for attribute values of
-class \CLASSaddress, specifically, \DWFORMaddr.)
-
-\end{itemize}
-
-The following entry kinds are defined for use in both
-split or non-split units:
-
-\begin{enumerate}[1. ]
-\itembfnl{\DWLLEendoflistTARG}
-An end-of-list entry contains no further data.
-
-\textit{A series of this kind of entry may be used for padding or
-alignment purposes.}
-
-
-\itembfnl{\DWLLEbaseaddressxTARG}
-This is a form of base address entry that has one unsigned
-LEB128 operand. The operand value is an address index (into the
-\dotdebugaddr{} section) that indicates the applicable base address
-used by subsequent \DWLLEoffsetpair{} entries.
-
-\itembfnl{\DWLLEstartxendxTARG}
-This is a form of \livelink{text:bndlocdesc}{bounded location description} entry
-\bb
-(see page \pageref{text:bndlocdesc})
-\eb
-that has two unsigned LEB128 operands. The operand values are
-address indices (into the \dotdebugaddr{} section). These indicate the
-starting and ending addresses, respectively, that define
-the address range for which this location is valid.
-These operands are followed by a counted location description.
-
-\itembfnl{\DWLLEstartxlengthTARG}
-This is a form of \livelink{text:bndlocdesc}{bounded location description} entry
-\bb
-(see page \pageref{text:bndlocdesc})
-\eb
-that has two unsigned LEB128 operands. The first value is an address index
-(into the \dotdebugaddr{} section)
-that indicates the beginning of the address range over
-which the location is valid.
-The second value is the length of the range.
-These operands are followed by a counted location description.
-
-\itembfnl{\DWLLEoffsetpairTARG}
-This is a form of \livelink{text:bndlocdesc}{bounded location description} entry
-\bb
-(see page \pageref{text:bndlocdesc})
-\eb
-that has two unsigned LEB128 operands. The values of these
-operands are the starting and ending offsets, respectively,
-relative to the applicable base address, that define the
-address range for which this location is valid.
-These operands are followed by a counted location description.
-
-\itembfnl{\DWLLEdefaultlocationTARG}
-The operand is a counted location description which defines
-where an object is located if no prior location description
-is valid.
-
-\bb
-\itembfnl{\DWLLEincludeloclistxTARG}
-This is a form of list inclusion, that has one unsigned LEB128
-operand.  The value is an index into the \dotdebugloclists{} section,
-interpreted the same way as the operand of \DWFORMloclistx{} to find
-a target list of entries, which will be regarded as part of the
-current location list, up to the \DWLLEendoflist{} entry.
-\eb
-
-\end{enumerate}
-
-The following kinds of location list entries are defined for
-use only in non-split DWARF units:
-
-\begin{enumerate}[1. ]
-\addtocounter{enumi}{6}
-\itembfnl{\DWLLEbaseaddressTARG}
-A base address entry has one target address operand.
-This address is used as the base address when interpreting
-offsets in subsequent location list entries of kind
-\DWLLEoffsetpair.
-
-\itembfnl{\DWLLEstartendTARG}
-This is a form of \livelink{text:bndlocdesc}{bounded location description} entry
-\bb
-(see page \pageref{text:bndlocdesc})
-\eb
-that has two target address operands. These indicate the
-starting and ending addresses, respectively, that define
-the address range for which the location is valid.
-These operands are followed by a counted location description.
-
-\itembfnl{\DWLLEstartlengthTARG}
-This is a form of \livelink{text:bndlocdesc}{bounded location description} entry
-\bb
-(see page \pageref{text:bndlocdesc})
-\eb
-that has one target address operand value and an unsigned LEB128
-integer operand value. The address is the beginning address
-of the range over which the location description is valid, and
-the length is the number of bytes in that range.
-These operands are followed by a counted location description.
-
-\bb
-\itembfnl{\DWLLEincludeloclistTARG}
-This is a form of list inclusion, that has one offset operand.  The
-value is an offset into the \dotdebugloclists{} section, like the
-operand of \DWFORMsecoffset{}.  The offset identifies the
-first entry of a location list whose entries are to be regarded as part of
-the current location  list, up to the \DWLLEendoflist{} entry.
-\eb
-
-\end{enumerate}
 
 \needlines{10}
 \section{Types of Program Entities}
@@ -3020,8 +1585,11 @@ includes variables and parameters) or
 \livelink{chap:commonblockentry}{common blocks}
 may have a \DWATlocationDEFN{} attribute,
 \addtoindexx{location attribute}
-whose value is a location description
-(see Section \refersec{chap:locationdescriptions}).
+whose value is a location
+\bb
+expresion
+\eb
+(see Section \refersec{chap:valuesandlocations}).
 
 \needlines{4}
 A \addtoindex{DWARF procedure} is represented by any
@@ -3284,7 +1852,11 @@ This is a form of \livelink{text:bndrng}{bounded range}
 \eb
 entry that has one target address operand value and an unsigned LEB128
 integer length operand value. The address is the beginning address
-of the range over which the location description is valid, and
+of the range over which the location
+\bb
+expression
+\eb
+is valid, and
 the length is the number of bytes in that range.
 
 \bb
@@ -3382,7 +1954,7 @@ the expression yields the value of the attribute.
 (see Section \refersec{chap:datalocationsanddwarfprocedures})
 that is not a data object or common block was allowed. This type of
 reference was removed in DWARF Version 6. Instead, a producer may use a form
-of class \CLASSexprval{} or \CLASSlocdesc{} with a \DWOPcallref{}
+of class \CLASSexprval{} or \CLASSexprloc{} with a \DWOPcallref{}
 operator to call the DWARF procedure.}
 \eb
 
@@ -3538,7 +2110,11 @@ This can be a
 whose value is the compile-time constant value
 as represented on the target architecture, or a
 \DWATlocation{} attribute, whose value is a
-single location description for the run-time constant address.
+single location
+\bb
+expression
+\eb
+for the run-time constant address.
 
 \needlines{8}
 \section{Alignment}

@@ -4,7 +4,6 @@ This section presents the debugging information entries
 that describe program types: base types, modified types and
 user-defined types.
 
-
 \section{Base Type Entries}
 \label{chap:basetypeentries}
 
@@ -986,7 +985,11 @@ owned by the body of the structure, union or class entry and
 representing a non-defining declaration of the data, function
 or type member. The referenced entry will not have information
 about the location of that member (low and high PC attributes
-for function members, location descriptions for data members)
+for function members, location
+\bb
+expressions
+\eb
+for data members)
 and will have a \DWATdeclaration{} attribute.
 
 \needlines{5}
@@ -1115,7 +1118,10 @@ in bytes from the beginning of the class to the beginning of
 the instance of the inherited type. Otherwise, the value must be a location
 description. In this latter case, the beginning address of
 the instance of the derived class is pushed on the expression stack before
-the \addtoindex{location description}
+the location
+\bb
+expression
+\eb
 is evaluated and the result of the
 evaluation is the location of the instance of the inherited type.
 
@@ -1141,8 +1147,11 @@ attribute.
 
 \textit{For a \addtoindex{C++} virtual base, the
 \addtoindex{data member location attribute}
-will usually consist of a non-trivial
-\addtoindex{location description}.}
+will usually consist of a non-trivial location
+\bb
+expression.
+\eb
+}
 
 \subsection{Access Declarations}
 \label{chap:accessdeclarations}
@@ -1255,41 +1264,56 @@ For a \DWATdatamemberlocation{} attribute
 \addtoindexx{data member location attribute}
 there are two cases:
 \begin{enumerate}[1. ]
-\item If the value is an
-\livelink{chap:classconstant}{integer constant},
+\item If the value is an integer \CLASSconstant{},
 it is the offset
 in bytes from the beginning of the containing entity. If
 the beginning of the containing entity has a non-zero bit
 offset then the beginning of the member entry has that same
 bit offset as well.
 
-\item Otherwise, the value must be a \addtoindex{location description}.
-In this case, the beginning of the containing entity must be byte
-aligned. The beginning address is pushed on the DWARF stack
-before the \addtoindex{location} description is evaluated; the result of
-the evaluation is the base address of the member entry
+\item Otherwise, the value must be a location 
+\bb
+expression. The location
+\eb
+of the containing entity
+\db
+is pushed on the DWARF stack
+before the location 
+\bb
+expression
+\eb
+is evaluated; the result of
+the evaluation is the
+\bb
+location
+\eb
+of the member entry
 \bb
 (see Section \refersec{chap:dwarfexpressionevaluationcontext}).
 \eb
 
-\textit{The push on the DWARF expression stack of the base address of
-the containing construct is equivalent to execution of the
-\DWOPpushobjectaddress{} operation
-(see Section \refersec{chap:stackoperations});
-\DWOPpushobjectaddress{} therefore
-is not needed at the
-beginning of a \addtoindex{location description} for a data member.
-The
-result of the evaluation is a location---either an address or
-the name of a register, not an offset to the member.}
-
-\textit{A \DWATdatamemberlocation{}
-attribute
-\addtoindexx{data member location attribute}
-that has the form of a
-\addtoindex{location description} is not valid for a data member contained
-in an entity that is not byte aligned because DWARF operations
-do not allow for manipulating or computing bit offsets.}
+\textit{The push on the DWARF expression stack of the
+\bb
+location
+\eb
+of the containing construct is equivalent to execution of the
+\bb
+\DWOPpushobjectlocation{}
+\eb
+operation (see Section 
+\bb
+\refersec{chap:contextqueryoperations});
+\DWOPpushobjectlocation{}
+\eb
+therefore is not needed at the beginning of a location
+\bb
+expression
+\eb
+for a data member.
+The result of the evaluation is a location,
+\db
+not an offset to the member.}
+\db
 
 \end{enumerate}
 
@@ -1348,11 +1372,9 @@ is assumed for an entry of a structure, union or interface.
 \needlines{6}
 \subsection{Member Function Entries}
 \label{chap:memberfunctionentries}
-
 A member function is represented by a
 \addtoindexx{member function entry}
-debugging information entry
-with the
+debugging information entry with the
 \addtoindexx{subprogram entry!as member function}
 tag \DWTAGsubprogram.
 The member function entry
@@ -1392,7 +1414,6 @@ entry for a virtual function also has a
 \addtoindexi{attribute}{vtable element index attribute} whose value contains
 \bb
 a constant, which is the zero-based index of the slot 
-\eb
 for the function within the virtual table for the enclosing class.
 \eb
 \db
@@ -1982,9 +2003,9 @@ value of
 \eb
 the length of the
 \bb
-string, or (b)
+string, or (b) a location expression
 \eb
-a \addtoindex{location description} yielding the location
+yielding the location
 where the length of the string is stored in the program.
 If the \DWATstringlengthNAME{} attribute is not present, the size
 of the string is assumed to be the amount of storage that is
@@ -2202,8 +2223,11 @@ The\hypertarget{chap:DWATuselocationmemberlocationforpointertomembertype}{}
 \addtoindex{pointer to member entry} has a
 \DWATuselocationDEFN{} attribute
 \addtoindexx{use location attribute}
-whose value is a
-\addtoindex{location description} that computes the
+whose value is a location
+\bb
+expression
+\eb
+that computes the
 address of the member of the class to which the pointer to
 member entry points.
 
@@ -2214,25 +2238,47 @@ or structure and to any instance of the pointer or member
 type. The method is thus associated with the type entry,
 rather than with each instance of the type.}
 
-The \DWATuselocation{} description is used in conjunction
-with the location descriptions for a particular object of the
+The \DWATuselocation{}
+\bb
+expression
+\eb
+is used in conjunction
+with the location
+\bb
+expressions
+\eb
+for a particular object of the
 given \addtoindex{pointer to member type} and for a particular structure or
 class instance. The \DWATuselocation{}
-attribute expects two values to be
-\addtoindexi{pushed}{address!implicit push for member operator}
+attribute expects two
+\bb
+elements
+\eb
+to be
+\addtoindexi{pushed}{location!implicit push for member operator}
 onto the DWARF expression stack before
 the \DWATuselocation{} description is evaluated
 \bb
 (see Section \refersec{chap:dwarfexpressionevaluationcontext}).
+The first element
 \eb
-The first value
-\addtoindexi{pushed}{address!implicit push for member operator}
+\addtoindexi{pushed}{location!implicit push for member operator}
 is the value of the \addtoindex{pointer to member} object
-itself. The second value
+itself. The second
+\bb
+element
+\eb
 \addtoindexi{pushed}{address!implicit push for member operator}
-is the base address of the
-entire structure or union instance containing the member
-whose address is being calculated.
+is the
+\bb
+location
+\eb
+of the
+entire structure or union instance containing the member whose
+\bb
+location
+\eb
+is being calculated.
 
 \needlines{6}
 \textit{For an expression such as}
@@ -2353,15 +2399,20 @@ may be used with any type that provides one or more levels of
 \addtoindexx{hidden indirection|see{data location attribute}}
 hidden indirection
 and/or run-time parameters in its representation. Its value
-is a \addtoindex{location description}.
+is a location
+\bb
+expression.
+\eb
 The result of evaluating this
 description yields the location of the data for an object.
 When this attribute is omitted, the address of the data is
 the same as the address of the object.
 
 \needlines{5}
-\textit{This location description will typically begin with
-\DWOPpushobjectaddress{}
+\textit{This location
+\bb
+expression will typically begin with \DWOPpushobjectlocation{}
+\eb
 which loads the address of the
 object which can then serve as a descriptor in subsequent
 calculation. For an example using
@@ -2512,8 +2563,8 @@ Property accessors may also have any other attributes allowed in a
 \DWTAGsubprogram{} entry. If the value of a property can be derived
 by evaluating a DWARF expression, the \DWTAGpropertygetter{} may have
 a \DWATlocation{} holding a DWARF expression that uses
-\DWOPpushobjectaddress{} to inquire of the address of the property's
-parent entity.
+\DWOPpushobjectlocation{} to inquire of the location
+of the property's parent entity.
 
 To change the accessibility of a property in an inherited class, an 
 access declaration (see Section \refersec{chap:accessdeclarations})

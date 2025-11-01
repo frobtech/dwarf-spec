@@ -579,7 +579,7 @@ contribution to the \dotdebugloclists{} section. References to
 \bb
 value lists and
 \eb
-location lists (using \DWFORMloclistx) within the compilation
+location lists (using \DWFORMlistx) within the compilation
 unit are interpreted relative to this base.
 \end{enumerate}
 
@@ -1628,7 +1628,11 @@ A\hypertarget{chap:DWATreturnaddrsubroutinereturnaddresssavelocation}{}
 subroutine or entry point entry may have a
 \addtoindexx{return address attribute}
 \DWATreturnaddrDEFN{}
-attribute, whose value is a location description. The location
+attribute, whose value is a location
+\bb
+expression.
+\eb
+The location
 specified is the place where the return address for the
 subroutine or entry point is stored.
 
@@ -1640,13 +1644,26 @@ subroutine or entry point entry may also have a
 \addtoindexx{frame base attribute}
 \DWATframebaseDEFN{} attribute, whose value is a location
 description that describes the \doublequote{frame base} for the
-subroutine or entry point. If the location description is
-a simple register location description, the given register
-contains the frame base address. If the location description is
-a DWARF expression, the result of evaluating that expression
+subroutine or entry point. If the location
+\bb
+expression
+\eb
+is a simple register location
+\bb
+expression,
+\eb
+the given register
+contains the frame base address. If the location
+\bb
+expression
+\eb
+is a DWARF expression, the result of evaluating that expression
 is the frame base address. Finally, for a
 \addtoindex{location list},
-this interpretation applies to each location description
+this interpretation applies to each location
+\bb
+expression
+\eb
 contained in the list of \addtoindex{location list} entries.
 
 \textit{The use of one of the \DWOPregn{}
@@ -1664,8 +1681,11 @@ can be used in several ways:}
 \addtoindexx{location list}
 location lists to locate local
 variables, the \DWATframebase{} can hold the needed location
-list, while all variables\textquoteright\  location descriptions can be
-simpler ones involving the frame base.}
+list, while all variables\textquoteright\  location
+\bb
+expression
+\eb
+can be simpler ones involving the frame base.}
 
 \item \textit{It can be used in resolving \doublequote{up\dash level} addressing
 within nested routines.
@@ -2342,7 +2362,11 @@ the call so that they may be more easily accessed by a debugger. When
 used together with call frame information
 (see Section \refersec{chap:callframeinformation}),
 call site entries can be useful for computing the value of an actual parameter
-passed by a caller, even when the location description for the callee's
+passed by a caller, even when the location
+\bb
+expression
+\eb
+for the callee's
 corresponding formal parameter does not provide a current location for
 the formal parameter.}
 
@@ -2538,7 +2562,9 @@ to the call.
 Call site parameter entries occur in the same order as the
 corresponding parameters in the source.
 Each such entry has a \DWATlocation{} attribute which is a location
-description. This location description
+\bb
+expression. This location expression
+\eb
 describes where the parameter is passed
 (usually either some register, or a memory location expressible as
 the contents of the stack register plus some offset).
@@ -2564,13 +2590,19 @@ a location which contains the parameter, or for reference type parameters,
 the \DWTAGcallsiteparameter{} entry may also have a
 \DWATcalldatalocationDEFN{}\addtoindexx{call data location attribute}
 \livetargi{chap:DWATcalldatalocationofcallparameter}{attribute}{call data location attribute}
-whose value is a location description and a
-\DWATcalldatavalueDEFN{}\addtoindexx{call data value attribute}
+whose value is a location
+\bb
+expression
+\eb
+and a \DWATcalldatavalueDEFN{}\addtoindexx{call data value attribute}
 \livetargi{chap:DWATcalldatavalueofcallparameter}{attribute}{call data value attribute}
 whose value is a DWARF expression.  The \DWATcalldatalocationNAME{} attribute
 \addtoindexx{call data location attribute}
 describes where the referenced value lives during the call.  If it is just
-\DWOPpushobjectaddress{}, it may be left out.  The
+\bb
+\DWOPpushobjectlocation{},
+\eb
+it may be left out.  The
 \DWATcalldatavalueNAME{} attribute describes the value in that location.
 The expression should not use registers or memory
 locations that might be clobbered by the call, as it might be evaluated after
