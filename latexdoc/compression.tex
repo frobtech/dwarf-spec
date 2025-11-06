@@ -1283,9 +1283,9 @@ child
     : 'S' tag-code string
     : signature
 tag-code
-    : <ULEB128>
+    : <\ULEB>
 at-code
-    : <ULEB128>
+    : <\ULEB>
 form-encoded-value
     : \DWFORMsdata value \addtoindexx{constant class}
     : \DWFORMflag value \addtoindexx{flag class}
@@ -1300,11 +1300,11 @@ form-encoded-value
 \DWFORMsdata \addtoindexx{constant class}
     : '\textbackslash{}x0d'
 value
-    : <SLEB128>
+    : <\SLEB>
 \nolink{block}
-    : <ULEB128> <fixed-length-block> // The ULEB128 gives the length of the \nolink{block}
+    : <\ULEB> <fixed-length-block> // The ULEB128 gives the length of the \nolink{block}
 back-ref
-    : <ULEB128>
+    : <\ULEB>
 string
     : <null-terminated-string>
 empty

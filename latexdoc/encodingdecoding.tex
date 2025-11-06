@@ -30,7 +30,7 @@ do
 } while (value != 0);
 \end{nlnlisting}
 \caption{Algorithm to encode an unsigned integer}
-\addtoindexx{LEB128!unsigned, encoding as}
+\addtoindexx{LEB128!unsigned, encoding}
 \end{figure}
 
 \begin{figure}[ht]
@@ -59,7 +59,7 @@ while(more)
 }
 \end{nlnlisting}
 \caption{Algorithm to encode a signed integer}
-\addtoindexx{LEB128!signed, encoding as}
+\addtoindexx{LEB128!signed, encoding}
 \end{figure}
 
 \begin{figure}[ht]
@@ -76,7 +76,7 @@ while(true)
 }
 \end{nlnlisting}
 \caption{Algorithm to decode an unsigned LEB128 integer}
-\addtoindexx{LEB128!unsigned, decoding of}
+\addtoindexx{LEB128!unsigned, decoding}
 \end{figure}
 
 \begin{figure}[ht]
@@ -98,5 +98,5 @@ if ((shift <size) && (sign bit of byte is set))
     result |= - (1 << shift);
 \end{nlnlisting}
 \caption{Algorithm to decode a signed LEB128 integer}
-\addtoindexx{LEB128!signed, decoding of}
+\addtoindexx{LEB128!signed, decoding}
 \end{figure}

@@ -796,7 +796,7 @@ If \HFNissupplementary{} is 1, then \HFNsupfilename{}
 is not needed and must be an empty string (a single null byte).
 
 \needlines{4}
-\item \HFNsupchecksumlen{} (unsigned LEB128) \\
+\item \HFNsupchecksumlen{} (\ULEB{}) \\
 Length of the following \HFNsupchecksum{} field;
 this value can be 0 if no checksum is provided.
 
@@ -1367,8 +1367,7 @@ this is an 8-byte unsigned length
 
 \subsection{Debugging Information Entry}
 \label{datarep:debugginginformationentry}
-Each debugging information entry begins with an
-unsigned LEB128\addtoindexx{LEB128!unsigned}
+Each debugging information entry begins with an \ULEB{}
 number containing the abbreviation code for the entry. This
 code represents an entry within the abbreviations table
 associated with the compilation unit containing this entry. The
@@ -1394,14 +1393,13 @@ The abbreviations table for a single compilation unit consists
 of a series of abbreviation declarations. Each declaration
 specifies the tag and attributes for a particular form of
 debugging information entry. Each declaration begins with
-an unsigned LEB128\addtoindexx{LEB128!unsigned}
-number representing the abbreviation
+an \ULEB{} number representing the abbreviation
 code itself. It is this code that appears at the beginning
 of a debugging information entry in the
 \dotdebuginfo{}
 section. As described above, the abbreviation
 code 0 is reserved for null debugging information entries. The
-abbreviation code is followed by another unsigned LEB128\addtoindexx{LEB128!unsigned}
+abbreviation code is followed by another \ULEB{}
 number that encodes the entry\textquoteright s tag. The encodings for the
 tag names are given in Table \refersec{tab:tagencodings}.
 
@@ -1561,11 +1559,9 @@ consists of two parts
 (except for \DWFORMaddroffset{}, \DWFORMimplicitconst{} 
 and \DWFORMindirect{}, see below).
 \eb
-The first part is an
-unsigned LEB128\addtoindexx{LEB128!unsigned}
+The first part is an \ULEB{}
 number representing the attribute\textquoteright{s} name.
-The second part is an
-unsigned LEB128\addtoindexx{LEB128!unsigned}
+The second part is an \ULEB{}
 number representing the attribute\textquoteright{s} form.
 The series of attribute specifications ends with an
 entry containing 0 for the name and 0 for the form.
@@ -1574,7 +1570,7 @@ entry containing 0 for the name and 0 for the form.
 For attributes with the form \DWFORMaddroffsetTARG{},
 in addition to the attribute name and form values,
 the attribute specification contains a third and fourth part, 
-each an unsigned LEB128 number representing a form. The first
+each an \ULEB{} number representing a form. The first
 form must be of class address and the second of class constant.
 Using this form in an attribute of a debugging information entry
 results in two values: a value for the first
@@ -1587,9 +1583,8 @@ attribute is the sum of those two values.
 For attributes with the form \DWFORMimplicitconstTARG{},
 in addition to the attribute name and form values,
 \eb
-the attribute specification contains
-a third part, which is a signed LEB128\addtoindexx{LEB128!signed}
-number.
+the attribute specification contains a third part,
+which is a \SLEB{} number.
 \label{datarep:attributeencodingsimplicitconst}
 The value of this number is used as the value of the
 attribute.
@@ -1610,11 +1605,10 @@ For attributes with the form \DWFORMindirectTARG{},
 the actual attribute form value itself is in the
 debugging information entry section
 (\dotdebuginfo{} or \dotdebuginfodwo{}),
-which begins with an unsigned LEB128 number that
-specifies the actual form, followed by the value according to
-that form.
-This form is only used in an abbreviation section (\dotdebugabbrev{}
-or \dotdebugabbrevdwo).
+which begins with an \ULEB{} number that specifies the
+actual form, followed by the value according to that form.
+This form is only used in an abbreviation section
+(\dotdebugabbrev{} or \dotdebugabbrevdwo).
 \eb
 
 \bb
@@ -2122,8 +2116,8 @@ is relocated in an executable file or shared object file.
 described in the previous bullet) in the \dotdebugaddr{} section
 (\DWFORMaddrxTARG, \DWFORMaddrxoneTARG, \DWFORMaddrxtwoTARG,
 \DWFORMaddrxthreeTARG{} and \DWFORMaddrxfourTARG).
-The representation of a \DWFORMaddrxNAME{} value is an unsigned
-\addtoindex{LEB128} value, which is interpreted as a zero-based
+The representation of a \DWFORMaddrxNAME{} value is an \ULEB{}
+value, which is interpreted as a zero-based
 index into an array of addresses in the \dotdebugaddr{} section.
 The representation of a \DWFORMaddrxoneNAME, \DWFORMaddrxtwoNAME,
 \DWFORMaddrxthreeNAME{} or \DWFORMaddrxfourNAME{} value is a
@@ -2170,8 +2164,7 @@ A 4-byte length followed by 0 to 4,294,967,295 contiguous
 information bytes (\DWFORMblockfourTARG).
 
 \item
-An unsigned LEB128\addtoindexx{LEB128!unsigned}
-length followed by the number of bytes
+An \ULEB{} length followed by the number of bytes
 specified by the length (\DWFORMblockTARG).
 \end{itemize}
 
@@ -2190,10 +2183,9 @@ constant data forms for one-, two-, four-, eight- and sixteen-byte values
 \DWFORMdatafourTARG,
 \DWFORMdataeightTARG{} and
 \DWFORMdatasixteenTARG).
-There are variable length constant
-data forms encoded using
-signed LEB128 numbers (\DWFORMsdataTARG) and unsigned
-LEB128 numbers (\DWFORMudataTARG).
+There are variable length constant data forms encoded using
+\SLEB{} numbers (\DWFORMsdataTARG) and
+\ULEB{} numbers (\DWFORMudataTARG).
 There is also an implicit constant (\DWFORMimplicitconst,
 \bb
 see Section \refersec{datarep:attributeencodingsimplicitconst}),
@@ -2407,8 +2399,7 @@ length forms for one, two, four and eight byte offsets
 \DWFORMreffourTARG,
 and \DWFORMrefeightTARG).
 There is also an unsigned variable
-length offset encoded form that uses
-unsigned LEB128\addtoindexx{LEB128!unsigned} numbers
+length offset encoded form that uses \ULEB{} numbers
 (\DWFORMrefudataTARG).
 Because this type of reference is within
 the containing compilation unit, no relocation of the value
@@ -2520,8 +2511,8 @@ index into a table of offsets contained in the
 \dotdebugstroffsets{} section of the object file
 (\DWFORMstrxTARG, \DWFORMstrxoneTARG, \DWFORMstrxtwoTARG,
 \DWFORMstrxthreeTARG{} and \DWFORMstrxfourTARG).
-The representation of a \DWFORMstrxNAME{} value is an unsigned
-\addtoindex{LEB128} value, which is interpreted as a zero-based
+The representation of a \DWFORMstrxNAME{} value is an \ULEB{}
+value, which is interpreted as a zero-based
 index into an array of offsets in the \dotdebugstroffsets{} section.
 The representation of a \DWFORMstrxoneNAME, \DWFORMstrxtwoNAME,
 \DWFORMstrxthreeNAME{} or \DWFORMstrxfourNAME{} value is a
@@ -2691,9 +2682,14 @@ unsigned integer, when the big end is all zeroes or sign
 extension bits.}
 
 \needlines{4}
-Unsigned LEB128\addtoindexx{LEB128!unsigned} (\addtoindex{ULEB128})
+\bb
+Unsigned, two\textquoteright{s} complement, \LEB{}
+(denoted as \index{ULEB|definition}{\definition{ULEB}})
+\addtoindexx{ULEB|see {\textit{also} LEB128, unsigned}}
+\addtoindexx{unsigned LEB128|see{LEB128, unsigned}}
+\eb
 numbers are encoded as follows:
-\addtoindexx{LEB128!unsigned, encoding as}
+\addtoindexx{LEB128!unsigned, encoding}
 start at the low order end of an unsigned integer and chop
 it into 7-bit chunks. Place each chunk into the low order 7
 bits of a byte. Typically, several of the high order bytes
@@ -2711,14 +2707,17 @@ The integer zero is a special case, consisting of a single
 zero byte.
 
 Table \refersec{tab:examplesofunsignedleb128encodings}
-gives some examples of unsigned LEB128\addtoindexx{LEB128!unsigned}
-numbers. The
+gives some examples of \ULEB{} numbers. The
 0x80 in each case is the high order bit of the byte, indicating
 that an additional byte follows.
 
-
-The encoding for signed, two\textquoteright{s} complement LEB128
-(\addtoindex{SLEB128}) \addtoindexx{LEB128!signed, encoding as}
+\bb
+The encoding for signed, two\textquoteright{s} complement, \LEB{}
+(denoted as \index{SLEB|definition}{\definition{SLEB}})
+\addtoindexx{SLEB|see {\textit{also} LEB128, signed}}
+\addtoindexx{signed LEB128|see{LEB128, signed}}
+\eb
+\addtoindexx{LEB128!signed, encoding}
 numbers is similar, except that the criterion for discarding
 high order bytes is not whether they are zero, but whether
 they consist entirely of sign extension bits. Consider the
@@ -2730,10 +2729,9 @@ that there is nothing within the LEB128 representation that
 indicates whether an encoded number is signed or unsigned. The
 decoder must know what type of number to expect.
 Table \refersec{tab:examplesofunsignedleb128encodings}
-gives some examples of unsigned LEB128\addtoindexx{LEB128!unsigned}
+gives some examples of \ULEB{}
 numbers and Table \refersec{tab:examplesofsignedleb128encodings}
-gives some examples of signed LEB128\addtoindexx{LEB128!signed}
-numbers.
+gives some examples of \SLEB{} numbers.
 
 \textit{Some
 \bb
@@ -2752,7 +2750,8 @@ gives algorithms for encoding and decoding these forms.}
 \begin{longtable}{c|c|c}
   \caption{Examples of unsigned LEB128 encodings}
   \label{tab:examplesofunsignedleb128encodings}
-  \addtoindexx{LEB128 encoding!examples}\addtoindexx{LEB128!unsigned} \\
+  \addtoindexx{LEB128 encoding!examples} 
+  \addtoindexx{LEB128!unsigned} \\
   \hline \bfseries Number&\bfseries First byte &\bfseries Second byte \\ \hline
 \endfirsthead
   \bfseries Number&\bfseries First Byte &\bfseries Second byte\\ \hline
@@ -2833,129 +2832,129 @@ Table \refersec{tab:dwarfoperationencodings}.
   \multicolumn{2}{l}{\dag~TOS indicates parameter on top of stack}
 \endlastfoot
 
-\textit{Reserved}	&0x01&-& \\
-\textit{Reserved}	&0x02&-& \\
-\DWOPaddr			&0x03&1 & constant address  \\
-					& & &(size is target specific) \\
-\textit{Reserved}	&0x04&-& \\
-\textit{Reserved}	&0x05&-& \\
-\DWOPderef			&0x06&0 & \\
-\textit{Reserved}	&0x07&-& \\
-\DWOPconstoneu		&0x08&1&1-byte constant  \\
-\DWOPconstones		&0x09&1&1-byte constant   \\
-\DWOPconsttwou		&0x0a&1&2-byte constant   \\
-\DWOPconsttwos		&0x0b&1&2-byte constant   \\
-\DWOPconstfouru		&0x0c&1&4-byte constant    \\
-\DWOPconstfours		&0x0d&1&4-byte constant   \\
-\DWOPconsteightu	&0x0e&1&8-byte constant   \\
-\DWOPconsteights	&0x0f&1&8-byte constant   \\
-\DWOPconstu			&0x10&1&ULEB128 constant   \\
-\DWOPconsts			&0x11&1&SLEB128 constant   \\
-\DWOPdup			&0x12&0 &   \\
-\DWOPdrop			&0x13&0 &   \\
-\DWOPover			&0x14&0 &   \\
-\DWOPpick			&0x15&1&1-byte stack index   \\
-\DWOPswap			&0x16&0 &   \\
-\DWOProt			&0x17&0 &   \\
-\DWOPxderef			&0x18&0 &   \\
-\DWOPabs			&0x19&0 &   \\
-\DWOPand			&0x1a&0 &   \\
-\DWOPdiv			&0x1b&0 &   \\
-\DWOPminus			&0x1c&0 & \\
-\DWOPmod			&0x1d&0 & \\
-\DWOPmul			&0x1e&0 & \\
-\DWOPneg			&0x1f&0 & \\
-\DWOPnot			&0x20&0 & \\
-\DWOPor				&0x21&0 & \\
-\DWOPplus			&0x22&0 & \\
-\DWOPplusuconst		&0x23&1&ULEB128 addend \\
-\DWOPshl			&0x24&0 & \\
-\DWOPshr			&0x25&0 & \\
-\DWOPshra			&0x26&0 & \\
-\DWOPxor			&0x27&0 & \\
-\DWOPbra			&0x28&1 & signed 2-byte constant \\
-\DWOPeq				&0x29&0 & \\
-\DWOPge				&0x2a&0 & \\
-\DWOPgt				&0x2b&0 & \\
-\DWOPle				&0x2c&0 & \\
-\DWOPlt				&0x2d&0 & \\
-\DWOPne				&0x2e&0 & \\
-\DWOPskip			&0x2f&1&signed 2-byte constant \\ \hline
+\textit{Reserved}	&0x01& - & \\
+\textit{Reserved}	&0x02& - & \\
+\DWOPaddr			&0x03& 1 & constant address  \\
+					&    &   & (size is target specific) \\
+\textit{Reserved}	&0x04& - & \\
+\textit{Reserved}	&0x05& - & \\
+\DWOPderef			&0x06& 0 & \\
+\textit{Reserved}	&0x07& - & \\
+\DWOPconstoneu		&0x08& 1 & 1-byte constant  \\
+\DWOPconstones		&0x09& 1 & 1-byte constant   \\
+\DWOPconsttwou		&0x0a& 1 & 2-byte constant   \\
+\DWOPconsttwos		&0x0b& 1 & 2-byte constant   \\
+\DWOPconstfouru		&0x0c& 1 & 4-byte constant    \\
+\DWOPconstfours		&0x0d& 1 & 4-byte constant   \\
+\DWOPconsteightu	&0x0e& 1 & 8-byte constant   \\
+\DWOPconsteights	&0x0f& 1 & 8-byte constant   \\
+\DWOPconstu			&0x10& 1 & \ULEB{} constant   \\
+\DWOPconsts			&0x11& 1 & \SLEB{} constant   \\
+\DWOPdup			&0x12& 0 &   \\
+\DWOPdrop			&0x13& 0 &   \\
+\DWOPover			&0x14& 0 &   \\
+\DWOPpick			&0x15& 1 & 1-byte stack index   \\
+\DWOPswap			&0x16& 0 &   \\
+\DWOProt			&0x17& 0 &   \\
+\DWOPxderef			&0x18& 0 &   \\
+\DWOPabs			&0x19& 0 &   \\
+\DWOPand			&0x1a& 0 &   \\
+\DWOPdiv			&0x1b& 0 &   \\
+\DWOPminus			&0x1c& 0 & \\
+\DWOPmod			&0x1d& 0 & \\
+\DWOPmul			&0x1e& 0 & \\
+\DWOPneg			&0x1f& 0 & \\
+\DWOPnot			&0x20& 0 & \\
+\DWOPor				&0x21& 0 & \\
+\DWOPplus			&0x22& 0 & \\
+\DWOPplusuconst		&0x23& 1 & \ULEB{} addend \\
+\DWOPshl			&0x24& 0 & \\
+\DWOPshr			&0x25& 0 & \\
+\DWOPshra			&0x26& 0 & \\
+\DWOPxor			&0x27& 0 & \\
+\DWOPbra			&0x28& 1 & signed 2-byte constant \\
+\DWOPeq				&0x29& 0 & \\
+\DWOPge				&0x2a& 0 & \\
+\DWOPgt				&0x2b& 0 & \\
+\DWOPle				&0x2c& 0 & \\
+\DWOPlt				&0x2d& 0 & \\
+\DWOPne				&0x2e& 0 & \\
+\DWOPskip			&0x2f& 1 & signed 2-byte constant \\ \hline
 
 \DWOPlitzero 		& 0x30 & 0 & \\
-\DWOPlitone  		& 0x31 & 0& literals 0 .. 31 = \\
-\ldots 				& 	   & &\hspace{0.3cm}(\DWOPlitzero{} + literal) \\
+\DWOPlitone  		& 0x31 & 0 & literals 0 .. 31 = \\
+\ldots 				& 	   &   &\hspace{0.3cm}(\DWOPlitzero{} + literal) \\
 \DWOPlitthirtyone 	& 0x4f & 0 & \\ \hline
 
 \DWOPregzero 		& 0x50 & 0 & \\*
-\DWOPregone  		& 0x51 & 0&reg 0 .. 31 = \\*
-\ldots 				& 	   & &\hspace{0.3cm}(\DWOPregzero{} + regnum) \\*
+\DWOPregone  		& 0x51 & 0 & reg 0 .. 31 = \\*
+\ldots 				& 	   &   &\hspace{0.3cm}(\DWOPregzero{} + regnum) \\*
 \DWOPregthirtyone 	& 0x6f & 0 & \\ \hline
 
-\DWOPbregzero 		& 0x70 &1 & SLEB128 offset \\*
-\DWOPbregone  		& 0x71 & 1 &base register 0 .. 31 = \\*
+\DWOPbregzero 		& 0x70 & 1 & \SLEB{} offset \\*
+\DWOPbregone  		& 0x71 & 1 & base register 0 .. 31 = \\*
 ... 				& &        &\hspace{0.3cm}(\DWOPbregzero{} + regnum) \\*
 \DWOPbregthirtyone 	& 0x8f & 1 & \\ \hline
 
-\DWOPregx{} 		& 0x90 &1 &ULEB128 register \\
-\DWOPfbreg{} 		& 0x91 &1 &SLEB128 offset \\
-\DWOPbregx{} 		& 0x92 &2 &ULEB128 register, \\*
-					&      &  &SLEB128 offset \\
-\DWOPpiece{} 		& 0x93 &1 &ULEB128 size of piece \\
-\DWOPderefsize{} 	& 0x94 &1 &1-byte size of data retrieved \\
-\DWOPxderefsize{} 	& 0x95 &1 &1-byte size of data retrieved \\
-\DWOPnop{} 			& 0x96 &0 & \\
+\DWOPregx{} 		& 0x90 & 1 & \ULEB{} register \\
+\DWOPfbreg{} 		& 0x91 & 1 & \SLEB{} offset \\
+\DWOPbregx{} 		& 0x92 & 2 & \ULEB{} register, \\*
+					&      &   & \SLEB{} offset \\
+\DWOPpiece{} 		& 0x93 & 1 & \ULEB{} size of piece \\
+\DWOPderefsize{} 	& 0x94 & 1 & 1-byte size of data retrieved \\
+\DWOPxderefsize{} 	& 0x95 & 1 & 1-byte size of data retrieved \\
+\DWOPnop{} 			& 0x96 & 0 & \\
 \bb
 \DWOPpushobjectlocation\footnote{\DWOPpushobjectlocation{} is a new name in
 \DWARFVersionVI{} that replaces \DWOPpushobjectaddressDEFN. The new name
 reflects the more general nature of locations compared to addresses in
 Version 6. The two names can generally be considered synonyms and thus
 share the same encoding.} 
-					& 0x97 &0 &
+					& 0x97 & 0 &
 \eb
 \\
-\DWOPcalltwo		& 0x98 &1 &2-byte offset of DIE \\
-\DWOPcallfour		& 0x99 &1 &4-byte offset of DIE \\
-\DWOPcallref		& 0x9a &1 &4\dash\ or 8-byte offset of DIE \\
+\DWOPcalltwo		& 0x98 & 1 & 2-byte offset of DIE \\
+\DWOPcallfour		& 0x99 & 1 & 4-byte offset of DIE \\
+\DWOPcallref		& 0x9a & 1 & 4\dash\ or 8-byte offset of DIE \\
 \bb
 \DWOPformtlslocation\footnote{\DWOPformtlslocation{} is a new name in
 \DWARFVersionVI{} that replaces \DWOPformtlsaddressDEFN. The new name
 reflects the more general nature of locations compared to addresses in
 Version 6. The two names can generally be considered synonyms and thus
 share the same encoding.}	
-					& 0x9b &0 &
+					& 0x9b & 0 &
 \eb
 \\
-\DWOPcallframecfa{} & 0x9c &0 & \\
-\DWOPbitpiece		& 0x9d &2 &ULEB128 size, \\*
-					&      &  &ULEB128 offset\\
-\DWOPimplicitvalue	& 0x9e &2 &ULEB128 size, \\*
+\DWOPcallframecfa{} & 0x9c & 0 & \\
+\DWOPbitpiece		& 0x9d & 2 & \ULEB{} size, \\*
+					&      &   & \ULEB{} offset\\
+\DWOPimplicitvalue	& 0x9e & 2 & \ULEB{} size, \\*
+                    &      &   &\nolink{block} of that size\\
+\DWOPstackvalue		& 0x9f & 0 & \\
+\DWOPimplicitpointer& 0xa0 &   & 4- or 8-byte offset of DIE, \\*
+                    &      &   & \SLEB{} constant offset \\
+\DWOPaddrx			& 0xa1 & 1 & \ULEB{} indirect address \\
+\DWOPconstx			& 0xa2 & 1 & \ULEB{} indirect constant   \\
+\DWOPentryvalue		& 0xa3 & 2 & \ULEB{} size, \\*
                     &      &  &\nolink{block} of that size\\
-\DWOPstackvalue		& 0x9f &0 & \\
-\DWOPimplicitpointer& 0xa0 &  &4- or 8-byte offset of DIE, \\*
-                    &      &  &SLEB128 constant offset \\
-\DWOPaddrx			& 0xa1 &1 &ULEB128 indirect address \\
-\DWOPconstx			& 0xa2 &1 &ULEB128 indirect constant   \\
-\DWOPentryvalue		& 0xa3 &2 &ULEB128 size, \\*
-                    &      &  &\nolink{block} of that size\\
-\DWOPconsttype		& 0xa4 &3 &ULEB128 type entry offset,\\*
-                    &      &  &1-byte size, \\*
-                    &      &  &constant value \\
-\DWOPregvaltype		& 0xa5 &2 &ULEB128 register number, \\*
-                    &      &  &ULEB128 constant offset \\
-\DWOPdereftype    	& 0xa6 &2 &1-byte size, \\*
-                    &      &  &ULEB128 type entry offset \\
-\DWOPxdereftype     & 0xa7 &2 &1-byte size, \\*
-                    &      &  &ULEB128 type entry offset \\
-\DWOPconvert		& 0xa8 &1 &ULEB128 type entry offset \\
-\DWOPreinterpret	& 0xa9 &1 &ULEB128 type entry offset \\
+\DWOPconsttype		& 0xa4 & 3 & \ULEB{} type entry offset,\\*
+                    &      &   & 1-byte size, \\*
+                    &      &   & constant value \\
+\DWOPregvaltype		& 0xa5 & 2 & \ULEB{} register number, \\*
+                    &      &   & \ULEB{} constant offset \\
+\DWOPdereftype    	& 0xa6 & 2 & 1-byte size, \\*
+                    &      &   & \ULEB{} type entry offset \\
+\DWOPxdereftype     & 0xa7 & 2 & 1-byte size, \\*
+                    &      &   & \ULEB{} type entry offset \\
+\DWOPconvert		& 0xa8 & 1 & \ULEB{} type entry offset \\
+\DWOPreinterpret	& 0xa9 & 1 & \ULEB{} type entry offset \\
 \bb
-\DWOPregvalbits~\ddag&0xaa &1 &ULEB128 field size, \\*
+\DWOPregvalbits~\ddag&0xaa & 1 & \ULEB{} field size, \\*
 					&   &TOS~\dag  &integer bit offset, \\*
 \eb
 					&	&TOS~-~1   &integer register number \\
 \bbeb
-\DWOPpushlane~\ddag	& 0xab & 0	& \\
+\DWOPpushlane~\ddag	& 0xab & 0 & \\
 \bbeb
 \DWOPoffset~\ddag	& 0xac & 0 & \\
 \bbeb
@@ -3024,7 +3023,7 @@ Table \referfol{tab:locationlistentryencodingvalues}.
 \bb
 If a producer defines a producer-specific kind of location
 list entry, the kind code must be immediately followed by an
-unsigned LEB128 value that specifies the length of all
+\ULEB{} value that specifies the length of all
 remaining bytes (not including either the kind or the length
 itself) for that entry.
 \eb
@@ -3700,7 +3699,7 @@ in the macro information header is \versiondotdebugmacro{}.
 
 The source line numbers and source file indices encoded in the
 macro information section are represented as
-unsigned LEB128\addtoindexx{LEB128!unsigned} numbers.
+\ULEB{} numbers.
 
 \needlines{4}
 The macro information entry type is encoded as a single unsigned byte.
@@ -3800,33 +3799,33 @@ Table \refersec{tab:callframeinstructionencodings}.
 \endlastfoot
 
 \DWCFAadvanceloc			&0x1 &delta		& \\
-\DWCFAoffset				&0x2 &register  &ULEB128 offset \\
+\DWCFAoffset				&0x2 &register  &\ULEB{} offset \\
 \DWCFArestore				&0x3 &register  & \\
 \DWCFAnop					&0   &0 		& \\
 \DWCFAsetloc				&0   &0x01		&address \\
 \DWCFAadvancelocone			&0   &0x02		&1-byte delta \\
 \DWCFAadvanceloctwo			&0   &0x03		&2-byte delta \\
 \DWCFAadvancelocfour		&0   &0x04		&4-byte delta \\
-\DWCFAoffsetextended		&0   &0x05		&ULEB128 register, \newline ULEB128 offset \\
-\DWCFArestoreextended		&0   &0x06		&ULEB128 register \\
-\DWCFAundefined				&0   &0x07		&ULEB128 register \\
-\DWCFAsamevalue				&0   &0x08		&ULEB128 register \\
-\DWCFAregister				&0   &0x09		&ULEB128 register, \newline ULEB128 offset \\
+\DWCFAoffsetextended		&0   &0x05		&\ULEB{} register, \newline \ULEB{} offset \\
+\DWCFArestoreextended		&0   &0x06		&\ULEB{} register \\
+\DWCFAundefined				&0   &0x07		&\ULEB{} register \\
+\DWCFAsamevalue				&0   &0x08		&\ULEB{} register \\
+\DWCFAregister				&0   &0x09		&\ULEB{} register, \newline \ULEB{} offset \\
 \DWCFArememberstate			&0   &0x0a		& \\
 \DWCFArestorestate			&0   &0x0b		& \\
-\DWCFAdefcfa				&0   &0x0c 		&ULEB128 register, \newline ULEB128 offset \\
-\DWCFAdefcfaregister		&0   &0x0d 		&ULEB128 register \\
-\DWCFAdefcfaoffset			&0   &0x0e 		&ULEB128 offset \\
+\DWCFAdefcfa				&0   &0x0c 		&\ULEB{} register, \newline \ULEB{} offset \\
+\DWCFAdefcfaregister		&0   &0x0d 		&\ULEB{} register \\
+\DWCFAdefcfaoffset			&0   &0x0e 		&\ULEB{} offset \\
 \bbeb\DWCFAdefcfaexpression	&0   &0x0f		&exprloc \\
-\bbeb\DWCFAexpression		&0   &0x10		&ULEB128 register, \newline exprloc \\
+\bbeb\DWCFAexpression		&0   &0x10		&\ULEB{} register, \newline exprloc \\
 
-\DWCFAoffsetextendedsf		&0   &0x11		&ULEB128 register, \newline SLEB128 offset \\
-\DWCFAdefcfasf				&0   &0x12		&ULEB128 register, \newline SLEB128 offset \\
-\DWCFAdefcfaoffsetsf		&0   &0x13		&SLEB128 offset \\
+\DWCFAoffsetextendedsf		&0   &0x11		&\ULEB{} register, \newline \SLEB{} offset \\
+\DWCFAdefcfasf				&0   &0x12		&\ULEB{} register, \newline \SLEB{} offset \\
+\DWCFAdefcfaoffsetsf		&0   &0x13		&\SLEB{} offset \\
 \bb
-\DWCFAvaloffset				&0   &0x14		&ULEB128 register, \newline ULEB128 offset \\
-\DWCFAvaloffsetsf			&0   &0x15		&ULEB128 register, \newline SLEB128 offset \\
-\DWCFAvalexpression			&0   &0x16		&ULEB128 register, \newline exprloc \\
+\DWCFAvaloffset				&0   &0x14		&\ULEB{} register, \newline \ULEB{} offset \\
+\DWCFAvaloffsetsf			&0   &0x15		&\ULEB{} register, \newline \SLEB{} offset \\
+\DWCFAvalexpression			&0   &0x16		&\ULEB{} register, \newline exprloc \\
 \eb
 \DWCFAlouser				&0   &0x1c   	& \\
 \DWCFAhiuser				&0   &\xiiif 	& \\
@@ -3882,7 +3881,7 @@ Table \refersec{tab:rnglistsentryencodingvalues}.
 \bb
 If a producer defines a producer-specific kind of range list
 entry, the kind code must be immediately followed by an
-unsigned LEB128 value that specifies the length of all
+\ULEB{} value that specifies the length of all
 remaining bytes (not including either the kind or the length
 itself) for that entry.
 \eb
@@ -4399,7 +4398,7 @@ as follows:
 \begin{enumerate}[ a)]
 \item
 If T is in the list V at some V[x], use the
-letter 'R' as the marker and use the unsigned LEB128\addtoindexx{LEB128!unsigned}
+letter 'R' as the marker and use the \ULEB{}
 encoding of x as the attribute value.
 
 \item
@@ -4492,7 +4491,7 @@ one in D is ignored.
 
 \needlines{4}
 DWARF tag and attribute codes are appended to the sequence
-as unsigned LEB128\addtoindexx{LEB128!unsigned} values,
+as \ULEB{} values,
 using the values defined earlier in this chapter.
 
 \textit{A grammar describing this computation may be found in

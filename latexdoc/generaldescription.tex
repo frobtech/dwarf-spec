@@ -907,7 +907,7 @@ one of these addresses by indexing relative to this location.
 \livelinki{datarep:classblock}{block}{block class}
 & An arbitrary number of uninterpreted bytes of data.
 The number of data bytes may be implicit from context
-or explicitly specified by an initial unsigned LEB128 value
+or explicitly specified by an initial \ULEB{} value
 (see Section \refersec{datarep:variablelengthdata})
 that precedes that number of data bytes.
 \\
@@ -916,7 +916,10 @@ that precedes that number of data bytes.
 \livelinki{datarep:classconstant}{constant}{constant class}
 &One, two, four, eight or sixteen
 bytes of uninterpreted data, or data
-encoded in the variable length format known as LEB128
+encoded in the
+\bb
+\SLEB{} or \ULEB{} variable length format
+\eb
 (see Section \refersec{datarep:variablelengthdata}).
 \db
 \\
@@ -1777,7 +1780,7 @@ An end-of-list entry contains no further data.
 alignment purposes.}
 
 \itembfnl{\DWRLEbaseaddressxTARG}
-A base address entry has one unsigned LEB128 operand.
+A base address entry has one \ULEB{} operand.
 The operand value is an address index (into the \dotdebugaddr{}
 section) that indicates the applicable base address used by
 following \DWRLEoffsetpair{} entries.
@@ -1787,7 +1790,7 @@ This is a form of \livelink{text:bndrng}{bounded range}
 \bb
 (see page \pageref{text:bndrng})
 \eb
-entry that has two unsigned LEB128 operands. The operand values are
+entry that has two \ULEB{} operands. The operand values are
 address indices (into the \dotdebugaddr{} section) that indicate the
 starting and ending addresses, respectively, that define
 the address range.
@@ -1806,14 +1809,14 @@ This is a form of \livelink{text:bndrng}{bounded range}
 \bb
 (see page \pageref{text:bndrng})
 \eb
-entry that has two unsigned LEB128 operands. The values of these
+entry that has two \ULEB{} operands. The values of these
 operands are the starting and ending offsets, respectively,
 relative to the applicable base address, that define the
 address range.
 
 \bb
 \itembfnl{\DWRLEincludernglistxTARG}
-This is a form of range inclusion, that has one unsigned LEB128
+This is a form of range inclusion, that has one \ULEB{}
 operand.  The value is an index into the \dotdebugrnglists{} section,
 interpreted the same way as the operand of \DWFORMrnglistx{} to find
 a target list of entries, which will be regarded as part of the
@@ -1850,7 +1853,7 @@ This is a form of \livelink{text:bndrng}{bounded range}
 \bb
 (see page \pageref{text:bndrng})
 \eb
-entry that has one target address operand value and an unsigned LEB128
+entry that has one target address operand value and an \ULEB{}
 integer length operand value. The address is the beginning address
 of the range over which the location
 \bb

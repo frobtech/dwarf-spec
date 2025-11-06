@@ -2451,12 +2451,12 @@ shows one encoding of the line number program, which occupies
        the special \mbox{opcode} generated for a line advance of \textit{m}
        and an operation advance of \textit{n}.}}
 \endlastfoot
-\DWLNSadvancepc&LEB128(0x239)&0x2, 0xb9, 0x04 \\
+\DWLNSadvancepc&\ULEB(0x239)&0x2, 0xb9, 0x04 \\
 SPECIAL\dag~(2, 0)& & 0x12~~(18$_{10}$)  \\
 SPECIAL\dag~(2, 3)& & 0x36~~(54$_{10}$) \\
 SPECIAL\dag~(1, 8)& & 0x71~~(113$_{10}$) \\
 SPECIAL\dag~(1, 7)& & 0x65~~(101$_{10}$) \\
-\DWLNSadvancepc&LEB128(2)&0x2, 0x2 \\
+\DWLNSadvancepc&\ULEB(2)&0x2, 0x2 \\
 \DWLNEendsequence{} &&0x0, 0x1, 0x1 \\
 \end{longtable}
 \end{centering}

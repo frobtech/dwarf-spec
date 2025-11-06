@@ -13,6 +13,16 @@ other chapters are marked by change bars in the normal way.
 \eb
 }}
 
+% An special environment just for this chapter that turns off
+% change bars within this environment regardless of its status
+% otherwise. Change bars automatically resume at the end of the
+% environment as appropriate to the global status.
+% 
+\newenvironment{nochangebarsenv}
+    {\nochangebars}				% At beginning of environments
+    {}							% At end
+\begin{nochangebarsenv}
+
 DWARF expressions describe how to compute a value or specify
 a location. They are expressed in terms of DWARF operations
 that operate on a stack of entries,
@@ -1347,8 +1357,8 @@ alignment purposes.}
 
 
 \itembfnl{\DWLLEbaseaddressxTARG}
-This is a form of base address entry that has one unsigned
-LEB128 operand. The operand value is an address index (into the
+This is a form of base address entry that has one \ULEB{}
+operand. The operand value is an address index (into the
 \dotdebugaddr{} section) that indicates the applicable base address
 used by subsequent \DWLLEoffsetpair{} entries.
 
@@ -1431,3 +1441,4 @@ the current location  list, up to the \DWLLEendoflist{} entry.
 
 \end{enumerate}
 
+\end{nochangebarsenv}	% Change bars may resume

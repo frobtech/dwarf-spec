@@ -1255,77 +1255,69 @@ in a structure, union or class may have either a
 \addtoindexx{data member location attribute}
 or a \DWATdatabitoffsetDEFN{} attribute.
 \addtoindexx{data bit offset attribute}
-If the beginning of the data member is the same as
-the beginning of the containing entity then neither attribute
-is required.
-
-\needlines{4}
-For a \DWATdatamemberlocation{} attribute
-\addtoindexx{data member location attribute}
-there are two cases:
-\begin{enumerate}[1. ]
-\item If the value is an integer \CLASSconstant{},
-it is the offset
-in bytes from the beginning of the containing entity. If
-the beginning of the containing entity has a non-zero bit
-offset then the beginning of the member entry has that same
-bit offset as well.
-
-\item Otherwise, the value must be a location 
-\bb
-expression. The location
-\eb
-of the containing entity
 \db
-is pushed on the DWARF stack
-before the location 
-\bb
-expression
-\eb
-is evaluated; the result of
-the evaluation is the
-\bb
-location
-\eb
-of the member entry
-\bb
-(see Section \refersec{chap:dwarfexpressionevaluationcontext}).
-\eb
+%If the beginning of the data member is the same as
+%the beginning of the containing entity then neither attribute
+%is required.}
 
-\textit{The push on the DWARF expression stack of the
 \bb
-location
-\eb
-of the containing construct is equivalent to execution of the
-\bb
-\DWOPpushobjectlocation{}
-\eb
-operation (see Section 
-\bb
-\refersec{chap:contextqueryoperations});
-\DWOPpushobjectlocation{}
-\eb
-therefore is not needed at the beginning of a location
-\bb
-expression
-\eb
-for a data member.
-The result of the evaluation is a location,
-\db
-not an offset to the member.}
-\db
+There are three ways to describe a data member’s location:
+
+\begin{enumerate}
+\item
+As a location, computed by an expression based on the containing 
+object’s location. For this case, the \DWATdatamemberlocation{}
+attribute with a class \CLASSexprloc{} form provides a location expression
+that yields the location of the data member. The beginning address
+of the containing object is implicitly pushed on the DWARF stack
+before the expression is evaluated. The result of the evaluation
+is the location of the data member.
+
+\textit{The push on the DWARF expression stack of the base
+address of the containing construct is equivalent to execution of the
+\DWOPpushobjectlocation{} operation (see Section
+\refersec{chap:contextqueryoperations}); therefore,
+\DWOPpushobjectlocation{} is not usually needed at the beginning of a
+location expression for a data member. In some cases, the computation
+of the data member’s location may involve reading an object’s metadata
+(or dope vector); this may require an explicit \DWOPpushobjectlocation{}
+operator (or a \DWOPdup{} operator).}
+
+\item
+As a fixed byte offset, relative to the location of the containing object.
+For this case, the \DWATdatamemberlocation{} attribute with a class
+\CLASSconstant{} form provides the byte offset from the beginning of the
+containing object to the beginning of the data member. This value must be
+an integral constant greater than or equal to zero.
+
+\needlines{5}
+\textit{The result is the same as a location expression (as in case 1
+preceding) consisting of}
+\begin{alltt}
+    \DWOPconstnu    ! fixed byte offset (for n in \{1,2,4,8\})
+    \DWOPoffset
+\end{alltt}
+
+
+\needlines{6}
+\item
+As a fixed bit offset, relative to the location of the containing object.
+For this case, the \DWATdatabitoffset{} attribute with a class \CLASSconstant{}
+form provides the bit offset from the beginning of the containing object to the
+beginning of the data member. This value must be an integral constant greater
+than or equal to zero, but is not limited to less than the number of bits per
+byte.
+
+\needlines{5}
+\textit{The result is the same as a location expression (as in case 1 preceding)
+consisting of}
+\begin{alltt}
+    \DWOPconstnu    ! fixed bit offset (for n in \{1,2,4,8\})
+    \DWOPbitoffset
+\end{alltt}
 
 \end{enumerate}
-
-\needlines{4}
-For a \DWATdatabitoffset{} attribute,
-the value is an \livelink{chap:classconstant}{integer constant}
-(see Section \refersec{chap:staticanddynamicvaluesofattributes})
-that specifies the number of bits
-from the beginning of the containing entity to the beginning
-of the data member. This value must be greater than or equal
-to zero, but is not limited to less than the number of bits
-per byte.
+\eb
 
 If the size of a data member is not the same as the size
 of the type given for the data member, the data member has
@@ -1656,11 +1648,11 @@ mixture of discriminant values and discriminant ranges.
 Each item on the list is prefixed with a discriminant value
 descriptor that determines whether the list item represents
 a single label or a label range. A single case label is
-represented as an LEB128 number as defined above for the
+represented as a \SLEB{} or \ULEB{} number as defined above for the
 \addtoindexx{discriminant value attribute}
 \DWATdiscrvalue{}
-attribute. A label range is represented by
-two LEB128 numbers, the low value of the range followed by the
+attribute. A label range is represented by two \SLEB{} or
+\ULEB{} numbers, the low value of the range followed by the
 high value. Both values follow the rules for signedness just
 described. The discriminant value descriptor is an integer
 constant that may have one of the values given in

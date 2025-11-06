@@ -666,7 +666,7 @@ second column of the name list points to the first index entry for the
 name, and all the index entries for that name are placed one after the
 other.
 
-Each index entry begins with an unsigned LEB128 abbreviation code.
+Each index entry begins with an \ULEB{} abbreviation code.
 The  abbreviation list for that code provides the DWARF tag value for
 the entry as well as the set of attributes provided by the entry and
 their forms.
@@ -1078,11 +1078,11 @@ by \HFNabbrevtablesize{}.
 
 Each abbreviation declaration defines the tag and other attributes for
 a particular form of index entry. Each declaration starts with an
-unsigned LEB128 number representing the abbreviation code itself. It
+\ULEB{} number representing the abbreviation code itself. It
 is this code that appears at the beginning of an index entry. The
 abbreviation code must not be 0.
 
-The abbreviation code is followed by another unsigned LEB128 number
+The abbreviation code is followed by another \ULEB{} number
 that encodes the tag of the debugging information entry corresponding
 to the index entry.
 
@@ -1091,8 +1091,8 @@ Each
 \bb
 index attribute
 \eb
-consists of two parts: an unsigned LEB128 number that
-represents the index attribute, and another unsigned LEB128 number
+consists of two parts: an \ULEB{} number that
+represents the index attribute, and another \ULEB{} number
 that represents the
 \bb
 index attribute's
@@ -1436,8 +1436,7 @@ line number program are special opcodes.}
 \needlines{4}
 \item standard opcodes \\
 These have a \HFTubyte{} opcode field which may be followed by zero or more
-\addtoindex{LEB128} operands (except for
-\mbox{\DWLNSfixedadvancepc,} see
+\ULEB{} operands (except for \mbox{\DWLNSfixedadvancepc,} see
 Section \refersec{chap:standardopcodes}).
 The opcode implies the number of operands and their meanings, but the
 line number program header also specifies the number of operands for
@@ -1456,7 +1455,7 @@ These have a multiple byte format. The first byte is
 \DWLNSextendedop{}.
 \eb
 The next bytes
-are an unsigned LEB128\addtoindexx{LEB128!unsigned} integer giving the number of bytes in the
+are an \ULEB{} integer giving the number of bytes in the
 instruction itself (this does not include the first
 \bb
 \DWLNSextendedop{}
@@ -1605,7 +1604,7 @@ extensions.}
 
 \needlines{10}
 \item \HFNstandardopcodelengths{} (array of \HFTubyte) \\
-This array specifies the number of \addtoindex{LEB128} operands for each
+This array specifies the number of \ULEB{} operands for each
 of the standard opcodes. The first element of the array
 corresponds to the opcode whose value is 1, and the last
 element corresponds to the opcode whose value
@@ -1623,7 +1622,7 @@ extensions, if any, are described
 just like standard opcodes.}
 
 \bb
-\item \HFNdirectoryformatcount{} (ULEB128) \\
+\item \HFNdirectoryformatcount{} (\ULEB) \\
 A count of the number of entries in the
 following \HFNdirectoryformattable{} field.
 \eb
@@ -1636,7 +1635,7 @@ Each descriptor consists the following:
 \begin{itemize}
 \setlength{\itemsep}{0em}
 \item A sequence of field descriptors. Each field descriptor consists
-of a pair of unsigned LEB128 values: (a) a content type code (see
+of a pair of \ULEB{} values: (a) a content type code (see
 Sections \refersec{chap:standardcontentdescriptions} and
 \refersec{chap:producerdefinedcontentdescriptions}), and
 (b) a form code (using the attribute form codes).
@@ -1651,7 +1650,7 @@ in the \HFNdirectories{} field, below.
 \eb
 
 \needlines{4}
-\item \HFNdirectoriescount{} (ULEB128) \\
+\item \HFNdirectoriescount{} (\ULEB) \\
 A count of the number of entries
 \db
 in the following \HFNdirectories{} field.
@@ -1662,7 +1661,7 @@ in the following \HFNdirectories{} field.
 A sequence of directory entries. Each entry consists of:
 \begin{itemize}
 \setlength{\itemsep}{0em}
-\item A format code (ULEB128), which selects a record format
+\item A format code (\ULEB), which selects a record format
 descriptor from the \HFNdirectoryformattable{} field, above,
 by its index.
 \item A sequence of fields as described by the selected record
@@ -1708,7 +1707,7 @@ share a single copy of the current directory name string.}
 
 \needlines{4}
 \bb
-\item \HFNfilenameformatcount{} (ULEB128) \\
+\item \HFNfilenameformatcount{} (\ULEB) \\
 A count of the number of format descriptors in the following
 \HFNfilenameformattable{} field.
 \eb
@@ -1720,7 +1719,7 @@ A sequence of record format descriptors. Each descriptor consists of:
 \begin{itemize}
 \setlength{\itemsep}{0em}
 \item A sequence of field descriptors. Each field descriptor consists
-of a pair of unsigned LEB128 values: (a) a content type code (see
+of a pair of \ULEB{} values: (a) a content type code (see
 Sections \refersec{chap:standardcontentdescriptions} and
 \refersec{chap:producerdefinedcontentdescriptions}), and
 (b) a form code (using the attribute form codes).
@@ -1734,7 +1733,7 @@ The format declarations describe the layout of the entries
 in the \HFNfilenames{} field, below.
 \eb
 
-\item \HFNfilenamescount{} (ULEB128) \\
+\item \HFNfilenamescount{} (\ULEB) \\
 A count of the number of file name entries
 \db
 in the following \HFNfilenames{} field.
@@ -1745,7 +1744,7 @@ in the following \HFNfilenames{} field.
 A sequence of file name entries. Each entry consists of:
 \begin{itemize}
 \setlength{\itemsep}{0em}
-\item A format code (ULEB128), which selects a record format
+\item A format code (\ULEB), which selects a record format
 descriptor from the \HFNfilenameformattable{}, by its index.
 
 \item A sequence of fields as described by the selected record
@@ -2100,36 +2099,33 @@ registers to \doublequote{false.}
 \needlines{5}
 \item \textbf{\DWLNSadvancepcTARG} \\
 The \DWLNSadvancepcNAME{}
-opcode takes a single unsigned LEB128\addtoindexx{LEB128!unsigned}
-operand as the \addtoindex{operation advance} and modifies the \texttt{address}
+opcode takes a single \ULEB{} operand as the
+\addtoindex{operation advance} and modifies the \texttt{address}
 and \addttindex{op\_index} registers as specified in
 Section \refersec{chap:specialopcodes}.
 
 \item \textbf{\DWLNSadvancelineTARG} \\
 The \DWLNSadvancelineNAME{}
-opcode takes a single signed LEB128\addtoindexx{LEB128!signed}
+opcode takes a single \SLEB{}
 operand and adds that value to the \texttt{line} register of the
 state machine.
 
 \needlines{4}
 \item \textbf{\DWLNSsetfileTARG} \\
-The \DWLNSsetfileNAME{} opcode takes a single
-unsigned LEB128\addtoindexx{LEB128!unsigned}
+The \DWLNSsetfileNAME{} opcode takes a single \ULEB{}
 operand and stores it in the \texttt{file} register
 of the state machine.
 
 \needlines{4}
 \item \textbf{\DWLNSsetcolumnTARG} \\
-The \DWLNSsetcolumnNAME{} opcode takes a
-single unsigned LEB128\addtoindexx{LEB128!unsigned} operand
-and stores it in the \texttt{column}
-register of the state machine.
+The \DWLNSsetcolumnNAME{} opcode takes a single \ULEB{} operand
+and stores it in the \texttt{column} register of the state machine.
 
 \needlines{4}
 \item \textbf{\DWLNSnegatestmtTARG} \\
 The \DWLNSnegatestmtNAME{} opcode takes no
-operands. It sets the \addttindex{is\_stmt} register of the state machine
-to the logical negation of its current value.
+operands. It sets the \addttindex{is\_stmt} register of the state
+machine to the logical negation of its current value.
 
 \needlines{4}
 \item \textbf{\DWLNSsetbasicblockTARG} \\
@@ -2168,7 +2164,7 @@ field of the header.
 
 \textit{Some assemblers may not be able emit
 \DWLNSadvancepc{} or special opcodes because they cannot encode
-\addtoindex{LEB128} numbers or judge when
+\SLEB{} or \ULEB{} numbers, or judge when
 the computation of a special opcode overflows and requires
 the use of \DWLNSadvancepc. Such assemblers, however, can
 use \DWLNSfixedadvancepc{} instead, sacrificing compression.}
@@ -2237,7 +2233,7 @@ subroutines).}
 
 \item \textbf{\DWLNSsetisaTARG} \\
 The \DWLNSsetisaNAME{} opcode takes a single
-unsigned LEB128\addtoindexx{LEB128!unsigned} operand and stores that value in the
+\ULEB{} operand and stores that value in the
 \addttindex{isa}
 register of the state machine.
 
@@ -2245,7 +2241,7 @@ register of the state machine.
 \item \textbf{\DWLNSextendedopTARG} \\
 \bb
 The \DWLNSextendedopNAME{} opcode takes two operands. The first is an
-unsigned LEB128 value that gives the size of the operand that follows.
+\ULEB{} value that gives the size of the operand that follows.
 The second begins with an extended opcode which is followed by
 operands appropriate to that opcode.
 \eb
@@ -2306,10 +2302,8 @@ instead.}
 
 \needlines{4}
 \item \textbf{\DWLNEsetdiscriminatorTARG} \\
-The \DWLNEsetdiscriminatorNAME{}
-opcode takes a single
-parameter, an unsigned LEB128\addtoindexx{LEB128!unsigned}
-integer. It sets the
+The \DWLNEsetdiscriminatorNAME{} opcode takes a single 
+parameter, an \ULEB{} integer. It sets the
 \addttindex{discriminator} register to the new value.
 
 \needlines{6}
@@ -2317,8 +2311,8 @@ integer. It sets the
 \item \textbf{\DWLNEpaddingTARG} \\
 The \DWLNEpaddingNAME{} opcode is followed by a single
 operand which consists of a sequence of zero or more
-arbitrary bytes up to the length specified by the unsigned
-LEB128\addtoindexx{LEB128!unsigned} integer that precedes all
+arbitrary bytes up to the length specified by the \ULEB{}
+integer that precedes all
 extended opcodes.  The opcode and operand have no
 effect on the line number program.
 
@@ -2371,7 +2365,7 @@ containing an opcode of 0.
 
 In all macro information entries,
 the line number of the entry is encoded as an
-unsigned LEB128 integer.
+\ULEB{} integer.
 
 \needlines{7}
 \subsection{Macro Information Header}
@@ -2452,7 +2446,7 @@ unassigned codes are reserved for future DWARF standards.
 \needlines{4}
 The table starts with a 1-byte \texttt{count} of the defined opcodes, followed by
 an entry for each of those opcodes.  Each entry starts with a 1-byte unsigned
-opcode number, followed by unsigned LEB128\addtoindexx{ULEB128} encoded number of operands
+opcode number, followed by \ULEB{} encoded number of operands
 and for each operand there is a single unsigned byte describing the form in which
 the operand is encoded.  The allowed forms are:
 \DWFORMblock, \DWFORMblockone, \DWFORMblocktwo, \DWFORMblockfour,
@@ -2519,7 +2513,7 @@ A \DWMACROdefinestrxNAME{} or \DWMACROundefstrxNAME{} entry
 has two operands.  The first operand encodes the line number
 of the \texttt{\#define} or \texttt{\#undef} macro directive.
 The second operand identifies a string; it is represented using an
-unsigned LEB128\addtoindexx{ULEB128} encoded value,
+\ULEB{} encoded value,
 which is interpreted as a zero-based index into an array of offsets in the
 \dotdebugstroffsets{} section.
 
@@ -3026,8 +3020,7 @@ its address size must match the address size here.
 \bbeb
 \\
 
-\item \HFNcodealignmentfactor{} (unsigned LEB128)
-\addtoindexx{LEB128!unsigned}\addtoindexx{unsigned LEB128|see{LEB128, unsigned}}
+\item \HFNcodealignmentfactor{} (\ULEB{})
 \addtoindexx{code alignment factor} \\
 A
 \addtoindexx{\textless caf\textgreater|see{code alignment factor}}
@@ -3036,8 +3029,7 @@ instructions (see Section \refersec{chap:rowcreationinstructions}).
 The resulting value is
 \mbox{\textit{operand} * \HFNcodealignmentfactor}.
 
-\item  \HFNdataalignmentfactor{} (signed LEB128)
-\addtoindexx{LEB128!signed}\addtoindexx{signed LEB128|see{LEB128, signed}} \\
+\item  \HFNdataalignmentfactor{} (\SLEB{}) \\
 \addtoindexx{data alignment factor}
 A
 \addtoindexx{\textless daf\textgreater|see{data alignment factor}}
@@ -3046,8 +3038,8 @@ constant that is factored out of certain offset instructions
 \refersec{chap:registerruleinstructions}).
 The resulting value is  \mbox{\textit{operand} * \HFNdataalignmentfactor}.
 
-\item  \HFNreturnaddressregister{} (unsigned LEB128)\addtoindexx{LEB128!unsigned} \\
-An unsigned LEB128 constant that indicates which column in the
+\item  \HFNreturnaddressregister{} (\ULEB{}) \\
+An \ULEB{} constant that indicates which column in the
 rule table represents the return address of the function. Note
 that this column might not correspond to an actual machine
 register.
@@ -3213,7 +3205,7 @@ and size of the delta operand.
 
 \item \textbf{\DWCFAdefcfaTARG} \\
 The \DWCFAdefcfaNAME{}
-instruction takes two unsigned LEB128\addtoindexx{LEB128!unsigned}
+instruction takes two \ULEB{}
 operands representing a register number and a (non-factored)
 offset. The required action is to define the current CFA rule
 to use the provided register and offset.
@@ -3221,9 +3213,8 @@ to use the provided register and offset.
 \needlines{6}
 \item \textbf{\DWCFAdefcfasfTARG} \\
 The \DWCFAdefcfasfNAME{} instruction takes two operands:
-an unsigned LEB128 value\addtoindexx{LEB128!unsigned}
-representing a register number and a
-signed LEB128\addtoindexx{LEB128!signed} factored offset. This instruction is identical
+an \ULEB{} value representing a register number and a
+\SLEB{} factored offset. This instruction is identical
 to \DWCFAdefcfa{} except that the second operand is signed
 and factored. The resulting offset is
 \mbox{\textit{factored\_offset} * \addttindex{data\_alignment\_factor}}.
@@ -3232,7 +3223,7 @@ and factored. The resulting offset is
 \item \textbf{\DWCFAdefcfaregisterTARG} \\
 The \DWCFAdefcfaregisterNAME{}
 instruction takes a single
-unsigned LEB128\addtoindexx{LEB128!unsigned} operand representing a register number. The
+\ULEB{} operand representing a register number. The
 required action is to define the current CFA rule to use
 the provided register (but to keep the old offset). This
 operation is valid only if the current CFA rule is defined
@@ -3241,7 +3232,7 @@ to use a register and offset.
 \needlines{5}
 \item \textbf{\DWCFAdefcfaoffsetTARG} \\
 The \DWCFAdefcfaoffsetNAME{} instruction takes a single
-unsigned LEB128\addtoindexx{LEB128!unsigned} operand representing a (non-factored)
+\ULEB{} operand representing a (non-factored)
 offset. The required action is to define the current CFA rule
 to use the provided offset (but to keep the old register). This
 operation is valid only if the current CFA rule is defined
@@ -3249,9 +3240,8 @@ to use a register and offset.
 
 \needlines{6}
 \item \textbf{\DWCFAdefcfaoffsetsfTARG} \\
-The \DWCFAdefcfaoffsetsfNAME{} instruction takes a signed
-LEB128\addtoindexx{LEB128!signed} operand representing a
-factored offset. This instruction
+The \DWCFAdefcfaoffsetsfNAME{} instruction takes a \SLEB{}
+operand representing a factored offset. This instruction
 is identical to \DWCFAdefcfaoffset{} except that the
 operand is signed and factored. The resulting offset is
 \mbox{\textit{factored\_offset} * \addttindex{data\_alignment\_factor}}.
@@ -3281,20 +3271,20 @@ expression operators that can be used.}
 \begin{enumerate}[1. ]
 
 \item \textbf{\DWCFAundefinedTARG} \\
-The \DWCFAundefinedNAME{} instruction takes a single unsigned
-LEB128\addtoindexx{LEB128!unsigned} operand that represents a register number. The required
+The \DWCFAundefinedNAME{} instruction takes a single \ULEB{}
+operand that represents a register number. The required
 action is to set the rule for the specified register to
 \doublequote{undefined.}
 
 \item \textbf{\DWCFAsamevalueTARG} \\
-The \DWCFAsamevalueNAME{} instruction takes a single unsigned
-LEB128 operand\addtoindexx{LEB128!unsigned} that represents a register number. The required
+The \DWCFAsamevalueNAME{} instruction takes a single \ULEB{}
+operand that represents a register number. The required
 action is to set the rule for the specified register to
 \doublequote{same value.}
 
 \item \textbf{\DWCFAoffsetTARG} \\
 The \DWCFAoffsetNAME{} instruction takes two operands: a register
-number (encoded with the opcode) and an unsigned LEB128\addtoindexx{LEB128!unsigned}
+number (encoded with the opcode) and an \ULEB{}
 constant representing a factored offset. The required action
 is to change the rule for the register indicated by the
 register number to be an offset(N) rule where the value of
@@ -3306,19 +3296,17 @@ N is
 \needlines{4}
 \item \textbf{\DWCFAoffsetextendedTARG} \\
 The \DWCFAoffsetextendedNAME{}
-instruction takes two unsigned LEB128\addtoindexx{LEB128!unsigned}
+instruction takes two \ULEB{}
 operands representing a register number and a factored
-offset. This instruction is identical to
-\DWCFAoffset{}
+offset. This instruction is identical to \DWCFAoffset{}
 except for the encoding and size of the register operand.
 
 \needlines{6}
 \item \textbf{\DWCFAoffsetextendedsfTARG} \\
 The \DWCFAoffsetextendedsfNAME{}
 instruction takes two operands:
-an unsigned LEB128\addtoindexx{LEB128!unsigned}
-value representing a register number and a
-signed LEB128 factored offset. This instruction is identical
+an \ULEB{} value representing a register number and a
+\SLEB{} factored offset. This instruction is identical
 to \DWCFAoffsetextended{}
 except that the second operand is
 signed and factored. The resulting offset is
@@ -3326,9 +3314,8 @@ signed and factored. The resulting offset is
 
 \needlines{4}
 \item \textbf{\DWCFAvaloffsetTARG} \\
-The \DWCFAvaloffsetNAME{}
-instruction takes two unsigned
-LEB128 operands\addtoindexx{LEB128!unsigned} representing a register number and a
+The \DWCFAvaloffsetNAME{} instruction takes two \ULEB{}
+operands representing a register number and a
 factored offset. The required action is to change the rule
 for the register indicated by the register number to be a
 val\_offset(N) rule where the value of N is
@@ -3337,25 +3324,24 @@ val\_offset(N) rule where the value of N is
 \needlines{6}
 \item \textbf{\DWCFAvaloffsetsfTARG} \\
 The \DWCFAvaloffsetsfNAME{} instruction takes two operands: an
-unsigned LEB128\addtoindexx{LEB128!unsigned} value representing a register number and a
-signed LEB128\addtoindexx{LEB128!signed} factored offset. This instruction is identical
+\ULEB{} value representing a register number and a
+\SLEB{} factored offset. This instruction is identical
 to \DWCFAvaloffset{} except that the second operand is signed
 and factored. The resulting offset is
 \mbox{\textit{factored\_offset} * \addttindex{data\_alignment\_factor}}.
 
 \item \textbf{\DWCFAregisterTARG} \\
 The \DWCFAregisterNAME{}
-instruction takes two unsigned LEB128\addtoindexx{LEB128!unsigned}
+instruction takes two \ULEB{}
 operands representing register numbers. The required action
 is to set the rule for the first register to be register(R)
 where R is the second register.
 
 \item \textbf{\DWCFAexpressionTARG} \\
 The \DWCFAexpressionNAME{} instruction takes two operands: an
-unsigned LEB128\addtoindexx{LEB128!unsigned}
-value representing a register number, and
+\ULEB{} value representing a register number, and
 \bb
-an \CLASSexprval{}
+a class \CLASSexprval{}
 \eb
 value representing a DWARF expression.
 The required action is to change the rule for the register
@@ -3372,10 +3358,9 @@ expression operators that can be used.}
 \needlines{7}
 \item \textbf{\DWCFAvalexpressionTARG} \\
 The \DWCFAvalexpressionNAME{} instruction takes two operands:
-an unsigned LEB128\addtoindexx{LEB128!unsigned}
-value representing a register number, and
+an \ULEB{} value representing a register number, and
 \bb
-an \CLASSexprval{}
+a class \CLASSexprval{}
 \eb
 value representing a DWARF expression. The
 required action is to change the rule for the register
@@ -3400,7 +3385,7 @@ in the CIE.
 \needlines{5}
 \item \textbf{\DWCFArestoreextendedTARG} \\
 The \DWCFArestoreextendedNAME{}
-instruction takes a single unsigned LEB128\addtoindexx{LEB128!unsigned}
+instruction takes a single \ULEB{}
 operand that represents a register number. This
 instruction is identical to \DWCFArestore{} except for the
 encoding and size of the register operand.
