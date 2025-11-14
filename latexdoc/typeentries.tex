@@ -1036,6 +1036,33 @@ code for certain subprograms
 \textit{If unspecified, a consumer may be able to deduce the calling
 convention based on knowledge of the type and the ABI.}
 
+\bb
+A structure, union, or class type may have a \DWATvtablelocation{}
+\hypertarget{chap:DWATvtablelocationlocationofthevirtualtable}
+attribute, whose value is a location expression that evaluates to the location
+of the virtual table (vtable)\addtoindexx{vtable location} for an object of that class. The location
+of an object of that type is implicitly pushed onto the DWARF stack prior
+to evaluating the location expression.
+
+If a class type has more than one virtual table, the \DWATvtablelocation{}
+attribute provides the location of the virtual table to which the
+\DWATvtableelemindex{} attribute of its member function entries refers
+(see Section \refersec{chap:memberfunctionentries}).
+
+If a class has no \DWATvtablelocation, it inherits the \DWATvtablelocation{}
+from the first base class with \DWATdatamemberlocation{} of 0 which has a
+vtable (which also could be inherited from its base class).
+
+\textit{The correct vtable location for a class can be found with a pre-order
+traversal of the inheritance hierarchy with that condition.}
+
+If no \DWATvtablelocation{} attribute can be found in the inheritance hierarchy, 
+the location of the virtual table (if one is required for the type) is determined
+by the ABI.
+
+\textit{In many implementations, the vtable pointer is at offset 0, and the
+\DWATvtablelocation{} expression can be a single operator: \texttt{\DWOPderef}}.
+\eb
 
 \subsection{Interface Type Entries}
 \label{chap:interfacetypeentries}
@@ -1260,6 +1287,7 @@ or a \DWATdatabitoffsetDEFN{} attribute.
 %the beginning of the containing entity then neither attribute
 %is required.}
 
+\needlines{8}
 \bb
 There are three ways to describe a data member’s location:
 
@@ -1267,7 +1295,7 @@ There are three ways to describe a data member’s location:
 \item
 As a location, computed by an expression based on the containing 
 object’s location. For this case, the \DWATdatamemberlocation{}
-attribute with a class \CLASSexprloc{} form provides a location expression
+attribute with a class \CLASSlocexpr{} form provides a location expression
 that yields the location of the data member. The beginning address
 of the containing object is implicitly pushed on the DWARF stack
 before the expression is evaluated. The result of the evaluation
@@ -1294,7 +1322,7 @@ an integral constant greater than or equal to zero.
 \textit{The result is the same as a location expression (as in case 1
 preceding) consisting of}
 \begin{alltt}
-    \DWOPconstnu    ! fixed byte offset (for n in \{1,2,4,8\})
+    \DWOPconstnu    ! fixed byte offset (for n = 1, 2, 4 or 8)
     \DWOPoffset
 \end{alltt}
 
@@ -1312,7 +1340,7 @@ byte.
 \textit{The result is the same as a location expression (as in case 1 preceding)
 consisting of}
 \begin{alltt}
-    \DWOPconstnu    ! fixed bit offset (for n in \{1,2,4,8\})
+    \DWOPconstnu    ! fixed bit offset (for n = 1, 2, 4 or 8)
     \DWOPbitoffset
 \end{alltt}
 
@@ -1791,6 +1819,7 @@ In a language that offers only
 one kind of enumeration declaration, this attribute is not
 required.
 
+\needlines{4}
 \textit{In \addtoindex{C} or \addtoindex{C++},
 the underlying type will be the appropriate
 integral type determined by the compiler from the properties

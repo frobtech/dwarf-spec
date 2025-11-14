@@ -1651,7 +1651,7 @@ Table \referfol{tab:attributeencodings}.
 \DWATsibling		&0x01	&\CLASSreference
 								\addtoindexx{sibling attribute} \\
 \bbeb
-\DWATlocation		&0x02	&\CLASSexprloc,
+\DWATlocation		&0x02	&\CLASSlocexpr,
 							\CLASSloclist
 								\addtoindexx{location attribute} \\
 \DWATname			&0x03	&\CLASSstring
@@ -1666,7 +1666,7 @@ Table \referfol{tab:attributeencodings}.
 \textit{Reserved}	&0x0a	&\textit{not applicable} \\
 \bbeb
 \DWATbytesize		&0x0b	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{byte size attribute} \\
 \bbeb
@@ -1680,7 +1680,7 @@ Table \referfol{tab:attributeencodings}.
 								\addtoindexx{DW\_AT\_bit\_offset (deprecated)}  \\
 \bbeb
 \DWATbitsize		&0x0d	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{bit size attribute} \\
 \textit{Reserved}	&0x0e	&\textit{not applicable} \\
@@ -1713,7 +1713,7 @@ Table \referfol{tab:attributeencodings}.
 \DWATimport			&0x18	&\CLASSreference
 								\addtoindexx{import attribute}  \\
 \bbeb
-\DWATstringlength	&0x19	&\CLASSexprloc,
+\DWATstringlength	&0x19	&\CLASSlocexpr,
 							\CLASSloclist,
 							\CLASSreference
 								\addtoindexx{string length attribute}  \\
@@ -1740,7 +1740,7 @@ Table \referfol{tab:attributeencodings}.
 								\addtoindexx{is optional attribute} \\
 \bbeb
 \DWATlowerbound		&0x22	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{lower bound attribute}  \\
 \textit{Reserved}	&0x23	&\textit{not applicable} \\
@@ -1753,7 +1753,7 @@ Table \referfol{tab:attributeencodings}.
 \textit{Reserved}	&0x28	&\textit{not applicable} \\
 \textit{Reserved}	&0x29	&\textit{not applicable} \\
 \bbeb
-\DWATreturnaddr		&0x2a	&\CLASSexprloc,
+\DWATreturnaddr		&0x2a	&\CLASSlocexpr,
 							\CLASSloclist
 							\addtoindexx{return address attribute} \\
 \textit{Reserved}	&0x2b	&\textit{not applicable} \\
@@ -1763,12 +1763,12 @@ Table \referfol{tab:attributeencodings}.
 \textit{Reserved}	&0x2d	&\textit{not applicable} \\
 \bbeb
 \DWATbitstride		&0x2e	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{bit stride attribute}  \\
 \bbeb
 \DWATupperbound		&0x2f	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{upper bound attribute}  \\
 \textit{Reserved}	&0x30	&\textit{not applicable} \\
@@ -1786,13 +1786,13 @@ Table \referfol{tab:attributeencodings}.
 								\addtoindexx{calling convention attribute} \\
 \bbeb
 \DWATcount			&0x37	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{count attribute}  \\
 \bbeb
 \DWATdatamemberlocation
 					&0x38	&\CLASSconstant,
-							\CLASSexprloc,
+							\CLASSlocexpr,
 							\CLASSloclist
 								\addtoindexx{data member attribute}  \\
 \DWATdeclcolumn		&0x39	&\CLASSconstant
@@ -1810,7 +1810,7 @@ Table \referfol{tab:attributeencodings}.
 \DWATexternal		&\xiiif	&\CLASSflag
 								\addtoindexx{external attribute}  \\
 \bbeb
-\DWATframebase		&0x40	&\CLASSexprloc,
+\DWATframebase		&0x40	&\CLASSlocexpr,
 							\CLASSloclist
 								\addtoindexx{frame base attribute}  \\
 \DWATfriend			&0x41	&\CLASSreference
@@ -1837,13 +1837,13 @@ Table \referfol{tab:attributeencodings}.
 \DWATspecification	&0x47	&\CLASSreference
 								\addtoindexx{specification attribute}  \\
 \bbeb
-\DWATstaticlink		&0x48	&\CLASSexprloc,
+\DWATstaticlink		&0x48	&\CLASSlocexpr,
 							\CLASSloclist
 								\addtoindexx{static link attribute}  \\
 \DWATtype			&0x49	&\CLASSreference
 								\addtoindexx{type attribute}  \\
 \bbeb
-\DWATuselocation	&0x4a	&\CLASSexprloc,
+\DWATuselocation	&0x4a	&\CLASSlocexpr,
 							\CLASSloclist
 								\addtoindexx{location list attribute}  \\
 \DWATvariableparameter&0x4b	&\CLASSflag
@@ -1859,20 +1859,20 @@ Table \referfol{tab:attributeencodings}.
 							&\textit{not applicable}
 \eb \\\bbeb
 \DWATallocated		&0x4e	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{allocated attribute}  \\
 \bbeb
 \DWATassociated		&0x4f	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{associated attribute}  \\
 \bbeb
-\DWATdatalocation	&0x50	&\CLASSexprloc
+\DWATdatalocation	&0x50	&\CLASSlocexpr
 								\addtoindexx{data location attribute}  \\
 \bbeb
 \DWATbytestride		&0x51	&\CLASSconstant,
-							\CLASSexprval,
+							\CLASSvalexpr,
 							\CLASSreference
 								\addtoindexx{byte stride attribute}  \\
 \DWATentrypc		&0x52	&\CLASSaddress,
@@ -1946,7 +1946,7 @@ Table \referfol{tab:attributeencodings}.
 								\addtoindexx{string length attribute!size of length}  \\
 \bbeb
 \DWATrank			&0x71	&\CLASSconstant,
-							\CLASSexprval
+							\CLASSvalexpr
 								\addtoindexx{rank attribute}  \\
 \bb
 \textit{Reserved} 	&0x72\footnote{Code 0x72 is reserved to allow backward
@@ -1979,7 +1979,7 @@ Table \referfol{tab:attributeencodings}.
 \DWATcallreturnpc 	&0x7d 	&\CLASSaddress
 								\addtoindexx{call return PC attribute} \\
 \bbeb
-\DWATcallvalue 		&0x7e 	&\CLASSexprval
+\DWATcallvalue 		&0x7e 	&\CLASSvalexpr
 								\addtoindexx{call value attribute} \\
 \DWATcallorigin 	&0x7f 	&\CLASSreference
 \bbeb
@@ -1991,17 +1991,17 @@ Table \referfol{tab:attributeencodings}.
 \DWATcalltailcall 	&0x82 	&\CLASSflag
 								\addtoindexx{call tail call attribute} \\
 \bbeb
-\DWATcalltarget 	&0x83 	&\CLASSexprloc
+\DWATcalltarget 	&0x83 	&\CLASSlocexpr
 								\addtoindexx{call target attribute} \\
 \bbeb
 \DWATcalltargetclobbered
-					&0x84 	&\CLASSexprloc
+					&0x84 	&\CLASSlocexpr
 								\addtoindexx{call target clobbered attribute} \\
 \bbeb
-\DWATcalldatalocation&0x85 	&\CLASSexprloc
+\DWATcalldatalocation&0x85 	&\CLASSlocexpr
 								\addtoindexx{call data location attribute} \\
 \bbeb
-\DWATcalldatavalue 	&0x86 	&\CLASSexprval
+\DWATcalldatavalue 	&0x86 	&\CLASSvalexpr
 								\addtoindexx{call data value attribute} \\
 \DWATnoreturn 		&0x87 	&\CLASSflag
 								\addtoindexx{noreturn attribute} \\
@@ -2037,7 +2037,7 @@ Table \referfol{tab:attributeencodings}.
 \DWATtensor~\ddag	&0x93&	\CLASSflag
 								\addtoindexx{tensor attribute} \\
 \bbeb
-\DWATnumlanes~\ddag	&0x94&	\CLASSconstant, \CLASSexprval, \CLASSvallist
+\DWATnumlanes~\ddag	&0x94&	\CLASSconstant, \CLASSvalexpr, \CLASSvallist
 								\addtoindexx{number of lanes attribute} \\
 \bbeb
 \DWATpropertyforward~\ddag 
@@ -2204,7 +2204,7 @@ know how to interpret the bits, which if they are target
 machine data (such as an integer or floating-point constant)
 will be in target machine \byteorder.
 
-\textit{If one of the \DWFORMdataTARG\textless n\textgreater
+\textit{If one of the \DWFORMdatanTARG{}
 forms is used to represent a
 signed or unsigned integer, it can be hard for a consumer
 to discover the context necessary to determine which
@@ -2213,35 +2213,6 @@ encouraged to use \DWFORMsdata{} or
 \DWFORMudata{} for signed and
 unsigned integers respectively, rather than
 \DWFORMdata\textless n\textgreater.}
-
-\needlines{6}
-\bb
-\item \CLASSexprloc \\
-\eb
-\livetarg{datarep:classexprloc}{}
-A DWARF
-\bb
-expression that evaluates to a location
-(see Section \refersec{chap:valuesandlocations}).
-\eb
-This is represented as an \ULEB{} length,
-followed by a byte sequence of the specified length 
-\bb
-(\DWFORMexprTARG)
-containing the location expression.
-\eb
-
-\needlines{4}
-\bb
-\item \CLASSexprval \\
-\livetarg{datarep:classexprval}{}
-A DWARF expression that evaluates to a value
-(see Section \refersec{chap:valuesandlocations}).
-This is represented as an \ULEB{} length,
-followed by a byte sequence of the specified length (\DWFORMexprTARG)
-containing the expression.
-\eb
-
 
 \needlines{8}
 \item \CLASSflag \\
@@ -2273,6 +2244,27 @@ relocated in an executable or shared object file. In the
 \thirtytwobitdwarfformat, this offset is a 4-byte unsigned value;
 in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 (see Section \refersec{datarep:32bitand64bitdwarfformats}).
+
+\needlines{6}
+\bb
+\item \CLASSlocexpr\footnote{Class \CLASSlocexpr{} is new in \DWARFVersionVI.
+Class exprloc\addtoindexx{exprloc (obsolete)}
+from \DWARFVersionV{} was split into two classes: \CLASSlocexpr{}
+and \CLASSvalexpr.}
+\\
+\eb
+\livetarg{datarep:classlocexpr}{}
+A DWARF
+\bb
+expression that evaluates to a location
+(see Section \refersec{chap:valuesandlocations}).
+\eb
+This is represented as an \ULEB{} length,
+followed by a byte sequence of the specified length 
+\bb
+(\DWFORMexprTARG)
+containing the location expression.
+\eb
 
 \needlines{10}
 \item \CLASSloclist \\
@@ -2441,6 +2433,7 @@ reference (\DWFORMrefsigeightTARG) is the
 (see Section \refersec{datarep:typesignaturecomputation})
 that was computed for the type.
 
+\needlines{6}
 \item
 The fourth type of reference is a reference from within the
 \dotdebuginfo{} section of the executable or shared object file to
@@ -2562,8 +2555,24 @@ is a 4-byte unsigned value; in the \sixtyfourbitdwarfformat,
 it is an 8-byte unsigned value (see Section
 \refersec{datarep:32bitand64bitdwarfformats}).
 
+\needlines{5}
 \bb
-\item \CLASSvallist \\
+\item \CLASSvalexpr\footnote{Class \CLASSvalexpr{} is new in \DWARFVersionVI.
+Class exprloc\addtoindexx{exprloc (obsolete)}
+from \DWARFVersionV{} was split into two classes: \CLASSlocexpr{}
+and \CLASSvalexpr.}
+\\
+\livetarg{datarep:classvalexpr}{}
+A DWARF expression that evaluates to a value
+(see Section \refersec{chap:valuesandlocations}).
+This is represented as an \ULEB{} length,
+followed by a byte sequence of the specified length (\DWFORMexprTARG\bbeb)
+containing the expression.
+\eb
+
+\needlines{6}
+\bb
+\item \CLASSvallist \footnote{Class \CLASSvalexpr{} is new in \DWARFVersionVI.} \\
 \livetarg{datarep:classvallist}{}
 A value list (see Section \refersec{chap:valuelists}).
 This class has the same representation as class \CLASSloclist.
@@ -2629,7 +2638,7 @@ Table \referfol{tab:attributeformencodings}.
 \DWFORMsecoffset{} 		&0x17 & \CLASSaddrptr, \CLASSlineptr, \CLASSloclist, \CLASSloclistsptr, \\
 						&     & \CLASSmacptr, \CLASSrnglist, \CLASSrnglistsptr, \CLASSstroffsetsptr \\
 \bbeb
-\DWFORMexpr{} 			&0x18 &\CLASSexprval, \CLASSexprloc \\
+\DWFORMexpr{} 			&0x18 &\CLASSvalexpr, \CLASSlocexpr \\
 \DWFORMflagpresent{}	&0x19 &\CLASSflag   \\
 \DWFORMstrx{}         	&0x1a &\CLASSstring \\
 \DWFORMaddrx{}        	&0x1b &\CLASSaddress \\
@@ -3167,7 +3176,7 @@ Table \refersec{tab:accessibilityencodings}.
 \end{longtable}
 \end{centering}
 
-
+\needlines{6}
 \section{Visibility Codes}
 \label{datarep:visibilitycodes}
 The encodings of the constants used in the
@@ -3708,7 +3717,6 @@ The encodings
 are given in
 Table \refersec{tab:macroinfoentrytypeencodings}.
 
-\needlines{40}
 \begin{centering}
 \setlength{\extrarowheight}{0.1cm}
 \begin{longtable}{l|c}
@@ -3816,8 +3824,8 @@ Table \refersec{tab:callframeinstructionencodings}.
 \DWCFAdefcfa				&0   &0x0c 		&\ULEB{} register, \newline \ULEB{} offset \\
 \DWCFAdefcfaregister		&0   &0x0d 		&\ULEB{} register \\
 \DWCFAdefcfaoffset			&0   &0x0e 		&\ULEB{} offset \\
-\bbeb\DWCFAdefcfaexpression	&0   &0x0f		&exprloc \\
-\bbeb\DWCFAexpression		&0   &0x10		&\ULEB{} register, \newline exprloc \\
+\bbeb\DWCFAdefcfaexpression	&0   &0x0f		&\CLASSlocexpr \\
+\bbeb\DWCFAexpression		&0   &0x10		&\ULEB{} register, \newline \CLASSlocexpr \\
 
 \DWCFAoffsetextendedsf		&0   &0x11		&\ULEB{} register, \newline \SLEB{} offset \\
 \DWCFAdefcfasf				&0   &0x12		&\ULEB{} register, \newline \SLEB{} offset \\
@@ -3825,13 +3833,15 @@ Table \refersec{tab:callframeinstructionencodings}.
 \bb
 \DWCFAvaloffset				&0   &0x14		&\ULEB{} register, \newline \ULEB{} offset \\
 \DWCFAvaloffsetsf			&0   &0x15		&\ULEB{} register, \newline \SLEB{} offset \\
-\DWCFAvalexpression			&0   &0x16		&\ULEB{} register, \newline exprloc \\
+\DWCFAvalexpression			&0   &0x16		&\ULEB{} register, \newline \CLASSlocexpr \\
 \eb
 \DWCFAlouser				&0   &0x1c   	& \\
 \DWCFAhiuser				&0   &\xiiif 	& \\
 \end{longtable}
 \end{centering}
 
+
+\needlines{8}
 \section{Range List Entries for Non-contiguous Address Ranges}
 \label{datarep:noncontiguousaddressranges}
 Each entry in a \addtoindex{range list}
@@ -4216,6 +4226,7 @@ a 4-byte address or 8-byte
 section offset that occurs at an
 arbitrary alignment.
 
+\needlines{4}
 \textit{It is expected that this will be required only for very large
 32-bit programs or by those architectures which support
 a mix of 32-bit and 64-bit code and data within the same
@@ -4418,7 +4429,7 @@ to the following:
 \DWFORMsdata,
 \DWFORMflag,
 \DWFORMstring,
-\DWFORMexpr,
+\bbeb\DWFORMexpr,
 and \DWFORMblock.
 
 \needlines{14}
@@ -4640,7 +4651,7 @@ uint32_t /* must be a 32-bit integer type */
 \label{fig:nametablehashfunctiondefinition}
 \end{figure}
 
-\needlines{6}
+\needlines{10}
 \bb
 \section{Contiguous Tables}
 \label{datarep:contiguoustables}

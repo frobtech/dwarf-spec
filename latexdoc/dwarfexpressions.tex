@@ -1,27 +1,30 @@
-\chapter{Dwarf Expressions}
-\label{chap:dwarfexpressions}
+\ifthen{\boolean{isdraft}}{
+\clearpage
+{\Huge
+Chapter 3 Prefix\bbeb
+}
 
-\ifthen{\boolean{isdraft}}{\textbf{This chapter
+\vspace{2cm}
+
 \bb
-is new in \DWARFVersionVI. While based significantly on
-Sections 2.5 DWARF Expressions and 2.6 Location Descriptions
+\textbf{Chapter 3, Dwarf Expressions, is new in \DWARFVersionVI,
+as a result
+of adopting DWARF Issue 230524.1, Location Descriptions on
+the Stack, on October 27, 2025. While based significantly on
+Sections 2.5, DWARF Expressions, and 2.6, Location Descriptions,
 from \DWARFVersionV, there are pervasive changes in concepts,
 vocabulary and organization. As a result, change bars are
-omitted from the rest of this chapter as
-too numerous to be useful. Related changes in
-other chapters are marked by change bars in the normal way.
-\eb
-}}
+omitted from the initial version of this chapter as
+too numerous to be useful.} 
 
-% An special environment just for this chapter that turns off
-% change bars within this environment regardless of its status
-% otherwise. Change bars automatically resume at the end of the
-% environment as appropriate to the global status.
-% 
-\newenvironment{nochangebarsenv}
-    {\nochangebars}				% At beginning of environments
-    {}							% At end
-\begin{nochangebarsenv}
+\textbf{Related changes in other chapters are marked by change bars
+in the normal way, as are changes in this chapter subsequent to the
+initial version.}
+\eb
+}
+
+\chapter{Dwarf Expressions}
+\label{chap:dwarfexpressions}
 
 DWARF expressions describe how to compute a value or specify
 a location. They are expressed in terms of DWARF operations
@@ -51,6 +54,7 @@ addressable memory location (that is, if the offset is a multiple
 of the byte or word size) in the default address space, the address
 is implicitly converted to a value of the generic type.
 
+\needlines{6}
 \section{DWARF Expression Evaluation Context}
 \label{chap:dwarfexpressionevaluationcontext}
 DWARF expressions are evaluated within a context provided by the
@@ -61,8 +65,8 @@ entries:
 
 The kind of result required – either a location or a value – is
 determined by the DWARF construct where the expression is found.
-For example, DWARF attributes with class \CLASSexprval{} require
-a value, and attributes with class \CLASSexprloc{} require a
+For example, DWARF attributes with class \CLASSvalexpr{} require
+a value, and attributes with class \CLASSlocexpr{} require a
 location (see Section \refersec{datarep:classesandforms}).
 
 \itembfnl{Initial stack}
@@ -366,6 +370,7 @@ of the generic type, it is zero extended.
 
 \end{enumerate}
 
+\needlines{6}
 \section{Arithmetic and Logical Operations}
 \label{chap:arithmeticandlogicaloperations}
 The following provide arithmetic and logical operations.
@@ -1238,8 +1243,8 @@ whose value is of class \CLASSloclist{}
 A location list consists of a series of location list entries.
 Each location list entry is one of the following kinds:
 \begin{itemize}
-\item \definition{\livetargi{text:bndexprloc}{Bounded location expression}{bounded location expression}}.
-\label{text:bndexprloc}
+\item \definition{\livetargi{text:bndlocexpr}{Bounded location expression}{bounded location expression}}.
+\label{text:bndlocexpr}
 This kind of entry provides a
 location expression that specifies the location of
 an object that is valid over a lifetime bounded
@@ -1363,8 +1368,8 @@ operand. The operand value is an address index (into the
 used by subsequent \DWLLEoffsetpair{} entries.
 
 \itembfnl{\DWLLEstartxendxTARG}
-This is a form of \livelink{text:bndexprloc}{bounded location expression} entry
-(see page \pageref{text:bndexprloc})
+This is a form of \livelink{text:bndlocexpr}{bounded location expression} entry
+(see page \pageref{text:bndlocexpr})
 that has two \ULEB{} operands. The operand values are
 address indices (into the \dotdebugaddr{} section). These indicate the
 starting and ending addresses, respectively, that define
@@ -1372,8 +1377,8 @@ the address range for which this location is valid.
 These operands are followed by a counted location expression.
 
 \itembfnl{\DWLLEstartxlengthTARG}
-This is a form of \livelink{text:bndexprloc}{bounded location expression} entry
-(see page \pageref{text:bndexprloc})
+This is a form of \livelink{text:bndlocexpr}{bounded location expression} entry
+(see page \pageref{text:bndlocexpr})
 that has two \ULEB{} operands. The first value is an address index
 (into the \dotdebugaddr{} section)
 that indicates the beginning of the address range over
@@ -1382,8 +1387,8 @@ The second value is the length of the range.
 These operands are followed by a counted location expression.
 
 \itembfnl{\DWLLEoffsetpairTARG}
-This is a form of \livelink{text:bndexprloc}{bounded location expression} entry
-(see page \pageref{text:bndexprloc})
+This is a form of \livelink{text:bndlocexpr}{bounded location expression} entry
+(see page \pageref{text:bndlocexpr})
 that has two \ULEB{} operands. The values of these
 operands are the starting and ending offsets, respectively,
 relative to the applicable base address, that define the
@@ -1416,16 +1421,16 @@ offsets in subsequent location list entries of kind
 \DWLLEoffsetpair.
 
 \itembfnl{\DWLLEstartendTARG}
-This is a form of \livelink{text:bndexprloc}{bounded location expression} entry
-(see page \pageref{text:bndexprloc})
+This is a form of \livelink{text:bndlocexpr}{bounded location expression} entry
+(see page \pageref{text:bndlocexpr})
 that has two target address operands. These indicate the
 starting and ending addresses, respectively, that define
 the address range for which the location is valid.
 These operands are followed by a counted location expression.
 
 \itembfnl{\DWLLEstartlengthTARG}
-This is a form of \livelink{text:bndexprloc}{bounded location expression} entry
-(see page \pageref{text:bndexprloc})
+This is a form of \livelink{text:bndlocexpr}{bounded location expression} entry
+(see page \pageref{text:bndlocexpr})
 that has one target address operand value and an \ULEB{}
 integer operand value. The address is the beginning address
 of the range over which the location expression is valid, and
@@ -1441,4 +1446,3 @@ the current location  list, up to the \DWLLEendoflist{} entry.
 
 \end{enumerate}
 
-\end{nochangebarsenv}	% Change bars may resume

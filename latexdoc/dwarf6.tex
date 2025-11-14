@@ -3,7 +3,7 @@
 % If draft is in the document class list, pix are just suggested
 % by an outline, that is, the pic does not appear as a picture.
 %
-\newcommand{\docdate}{November 5, 2025}
+\newcommand{\docdate}{November 14, 2025}
 \newcommand{\thisversion}{6}
 %
 
@@ -278,15 +278,17 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 \newcommand{\definitionx}[1]{\definition{\addtoindex{#1}}}
 \input{dwarfnamecmds}
 
-% Define commands for pgf use in the name index figure (Fig 6.1)
-%
-\include{pgfcmdsfornameindexfig}
 
 % --------------------------------
 % --- Begin the document pages ---
 % --------------------------------
 %
 \begin{document}
+
+% Define commands for pgf use in the name index layout diagram
+% (Fig 7.1 in Section 7.1.1.2, Structure of the Name Index)
+%
+\include{pgfcmdsfornameindexfig}
 
 \frontmatter
 \thispagestyle{empty}
@@ -400,11 +402,11 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 % the following chapter starts on an odd numbered page
 %
 \condlinenumbers\include{introduction}              \emptypage
-\condlinenumbers\include{generaldescription}        %\emptypage
+\condlinenumbers\include{generaldescription}        \emptypage
 \condlinenumbers\include{dwarfexpressions}          \emptypage
 \condlinenumbers\include{programscope}              %\emptypage
 \condlinenumbers\include{dataobject}                \emptypage
-\condlinenumbers\include{typeentries}               \emptypage
+\condlinenumbers\include{typeentries}               %\emptypage
 \condlinenumbers\include{otherdebugginginformation} %\emptypage
 \condlinenumbers\include{datarepresentation}        %\emptypage
 

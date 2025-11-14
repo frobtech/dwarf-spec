@@ -817,7 +817,11 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 	which is deprecated.}
 &\livelinki{chap:DWATvtableelemindexvirtualfunctiontablevtableslotindex}
         {Virtual function vtable slot index}
-        {virtual function vtable slot index} 
+        {virtual function vtable slot index} \\
+\DWATvtablelocationTARG
+&\livelinki{chap:DWATvtablelocationlocationofthevirtualtable}
+		{Location of the virtual table}
+		{location of the virtual table}
 \eb
 \\
 \end{longtable}
@@ -826,7 +830,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \addtoindexx{addrptr|see {\textit{also} addrptr class}}
 \addtoindexx{block|see {\textit{also} block class}}
 \addtoindexx{constant|see {\textit{also} constant class}}
-\addtoindexx{exprloc|see {\textit{also} exprloc class}}
+\addtoindexx{locexpr|see {\textit{also} locexpr class}}
 \addtoindexx{flag|see {\textit{also} flag class}}
 \addtoindexx{lineptr|see {\textit{also} lineptr class}}
 \addtoindexx{loclistsptr|see {\textit{also} loclistsptr class}}
@@ -842,7 +846,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \addtoindexx{class of attribute value!addrptr|see {addrptr class}}
 \addtoindexx{class of attribute value!block|see {block class}}
 \addtoindexx{class of attribute value!constant|see {constant class}}
-\addtoindexx{class of attribute value!exprloc|see {exprloc class}}
+\addtoindexx{class of attribute value!locexpr|see {locexpr class}}
 \addtoindexx{class of attribute value!flag|see {flag class}}
 \addtoindexx{class of attribute value!lineptr|see {lineptr class}}
 \addtoindexx{class of attribute value!loclistsptr|see {loclistsptr class}}
@@ -925,8 +929,8 @@ encoded in the
 \\
 
 \bb
-\hypertarget{chap:classexprloc}{}
-\livelinki{datarep:classexprloc}{exprloc}{exprloc class}
+\hypertarget{chap:classlocexpr}{}
+\livelinki{datarep:classlocexpr}{locexpr}{locexpr class}
 &A DWARF expression yielding a location (see Section
 \refersec{chap:valuesandlocations}). A leading \ULEB{}
 integer value (see Section
@@ -937,8 +941,8 @@ specifies the number of bytes in the location expression.
 
 
 \bb
-\hypertarget{chap:classexprval}{}
-\livelinki{datarep:classexprval}{exprval}{exprval class}
+\hypertarget{chap:classvallexpr}{}
+\livelinki{datarep:classvalexpr}{valexpr}{valexpr class}
 &A DWARF expression yielding a value (see Section
 \refersec{chap:valuesandlocations}). A leading \ULEB{}
 integer value (see Section \refersec{datarep:variablelengthdata})
@@ -1164,11 +1168,11 @@ instead of directly providing the value of the object.
 \needlines{4}
 The attribute value classes \CLASSconstant{} and \CLASSstring{} are used
 to provide static values for properties, but often the values need to be
-computed dynamically. The classes \CLASSexprval{} and \CLASSvallist{}
+computed dynamically. The classes \CLASSvalexpr{} and \CLASSvallist{}
 indicate that the attribute value is to be computed by evaluating a DWARF
 expression (described in Chapter \refersec{chap:dwarfexpressions}).
 
-A DWARF expression of class \CLASSexprval{} can be used to compute a value
+A DWARF expression of class \CLASSvalexpr{} can be used to compute a value
 that cannot be given statically, such as the upper bound of a dynamic array.
 
 Sometimes, an attribute value may depend on the program counter, such as the
@@ -1178,7 +1182,7 @@ is a list of DWARF expressions, each associated with a range of program counter
 values.
 
 The class \CLASSaddress{} is used to provide a static memory address
-for an object located in memory, and the classes \CLASSexprloc{} and
+for an object located in memory, and the classes \CLASSlocexpr{} and
 \CLASSloclist{} indicate that the location of an object is to be computed
 by evaluating a DWARF expression.
 In these cases, where the DWARF expression is expected to produce a
@@ -1190,7 +1194,7 @@ location, and to the result of that evaluation. For \DWARFVersionVI,
 the term “location expression” is used for the expression and
 “location” for the result of evaluating the expression.}
 
-The class \CLASSexprloc{} is used to provide a location expression
+The class \CLASSlocexpr{} is used to provide a location expression
 that yields a single location. This is sufficient to describe the
 location of an object whose lifetime is either static or the same
 as the lexical block that owns it (excluding any prologue or epilogue
@@ -1946,7 +1950,7 @@ attribute value is the value of the data member.
 
 \item For an
 \bb
-\CLASSexprval,
+\CLASSvalexpr,
 \eb
 the value is interpreted as a DWARF expression; evaluation of
 the expression yields the value of the attribute.
@@ -1957,7 +1961,7 @@ the expression yields the value of the attribute.
 (see Section \refersec{chap:datalocationsanddwarfprocedures})
 that is not a data object or common block was allowed. This type of
 reference was removed in DWARF Version 6. Instead, a producer may use a form
-of class \CLASSexprval{} or \CLASSexprloc{} with a \DWOPcallref{}
+of class \CLASSvalexpr{} or \CLASSlocexpr{} with a \DWOPcallref{}
 operator to call the DWARF procedure.}
 \eb
 

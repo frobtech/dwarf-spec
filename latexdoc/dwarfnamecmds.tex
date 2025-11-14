@@ -191,7 +191,8 @@
 \newdwfnamecommands{DWATvirtuality}{DW\_AT\_virtuality}
 \newdwfnamecommands{DWATvisibility}{DW\_AT\_visibility}
 \newdwfnamecommands{DWATvtableelemindex}{DW\_AT\_vtable\_elem\_index}
-%newdwfnamecommands{DWATvtableelemlocation}{DW\_AT\_vtable\_elem\_location}
+\newdwfnamecommands{DWATvtablelocation}{DW\_AT\_vtable\_location}
+%newdwfnamecommands{DWATvtableelemlocation}{DW\_AT\_vtable\_elem\_location}	% Pre-V6
 %
 % DW_ATE
 %
@@ -316,7 +317,7 @@
 \newdwfnamecommands{DWFORMdataeight}{DW\_FORM\_data8}
 \newdwfnamecommands{DWFORMdatasixteen}{DW\_FORM\_data16}
 \newdwfnamecommands{DWFORMdatan}{DW\_FORM\_data<n>}
-\newdwfnamecommands{DWFORMexpr}{DW\_FORM\_expression}
+\newdwfnamecommands{DWFORMexpr}{DW\_FORM\_expr}
 %newdwfnamecommands{DWFORMexprloc}{DW\_FORM\_exprloc}		% Pre-V6
 %newdwfnamecommands{DWFORMexprval}{DW\_FORM\_exprval}		% Pre-V6
 \newdwfnamecommands{DWFORMflag}{DW\_FORM\_flag}
@@ -945,19 +946,19 @@
 \newcommand{\CLASSaddrptr}      {\livelinki{chap:classaddrptr}{addrptr}{addrptr class}}
 \newcommand{\CLASSblock}        {\livelinki{chap:classblock}{block}{block class}}
 \newcommand{\CLASSconstant}     {\livelinki{chap:classconstant}{constant}{constant class}}
-\newcommand{\CLASSexprloc}		{\livelinki{chap:classexprloc}{exprloc}{exprloc class}}
-\newcommand{\CLASSexprval}      {\livelinki{chap:classexprval}{exprval}{exprval class}}
 \newcommand{\CLASSflag}         {\livelinki{chap:classflag}{flag}{flag class}}
 \newcommand{\CLASSlineptr}      {\livelinki{chap:classlineptr}{lineptr}{lineptr class}}
-\newcommand{\CLASSloclistsptr}  {\livelinki{chap:classloclistsptr}{loclistsptr}{loclistsptr class}}
+\newcommand{\CLASSlocexpr}		{\livelinki{chap:classlocexpr}{locexpr}{locexpr class}\bbeb}
 \newcommand{\CLASSloclist}      {\livelinki{chap:classloclist}{loclist}{loclist class}}
+\newcommand{\CLASSloclistsptr}  {\livelinki{chap:classloclistsptr}{loclistsptr}{loclistsptr class}}
 \newcommand{\CLASSmacptr}       {\livelinki{chap:classmacptr}{macptr}{macptr class}}
 \newcommand{\CLASSrnglistsptr}  {\livelinki{chap:classrnglistsptr}{rnglistsptr}{rnglistsptr class}}
 \newcommand{\CLASSrnglist}      {\livelinki{chap:classrnglist}{rnglist}{rnglist class}}
 \newcommand{\CLASSreference}    {\livelinki{chap:classreference}{reference}{reference class}}
 \newcommand{\CLASSstring}       {\livelinki{chap:classstring}{string}{string class}}
 \newcommand{\CLASSstroffsetsptr}{\livelinki{chap:classstroffsetsptr}{stroffsetsptr}{stroffsetsptr class}}
-\newcommand{\CLASSvallist}		{\livelinki{chap:classvallist}{vallist}{vallist class}}
+\newcommand{\CLASSvalexpr}      {\livelinki{chap:classvalexpr}{valexpr}{valexpr class}\bbeb}
+\newcommand{\CLASSvallist}		{\livelinki{chap:classvallist}{vallist}{vallist class}\bbeb}
 %
 % HFN--Header field names
 %
