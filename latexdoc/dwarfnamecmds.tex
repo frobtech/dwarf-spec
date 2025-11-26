@@ -669,7 +669,9 @@
 \newdwfnamecommands{DWOPlouser}{DW\_OP\_lo\_user}
 \newdwfnamecommands{DWOPlt}{DW\_OP\_lt}
 \newdwfnamecommands{DWOPminus}{DW\_OP\_minus}
-\newdwfnamecommands{DWOPmod}{DW\_OP\_mod}
+%newdwfnamecommands{DWOPmod}{DW\_OP\_mod}				% Deprecate in V6
+\newdwfnamecommands{DWOPmodfloor}{DW\_OP\_mod\_floor}	% New in V6
+\newdwfnamecommands{DWOPmodtrunc}{DW\_OP\_mod\_trunc}	% New name for V5 DW_OP_mod
 \newdwfnamecommands{DWOPmul}{DW\_OP\_mul}
 \newdwfnamecommands{DWOPne}{DW\_OP\_ne}
 \newdwfnamecommands{DWOPneg}{DW\_OP\_neg}
@@ -933,12 +935,12 @@
 %
 % DWARF Standard Versions
 %
-\newcommand{\DWARFVersionI}   {\addtoindex{DWARF Version~1}}
-\newcommand{\DWARFVersionII}  {\addtoindex{DWARF Version~2}}
-\newcommand{\DWARFVersionIII} {\addtoindex{DWARF Version~3}}
-\newcommand{\DWARFVersionIV}  {\addtoindex{DWARF Version~4}}
-\newcommand{\DWARFVersionV}   {\addtoindex{DWARF Version~5}}
-\newcommand{\DWARFVersionVI}  {\addtoindex{DWARF Version~6}}
+\newcommand{\DWARFVersionI}   {\addtoindex{DWARF \mbox{Version~1}}}
+\newcommand{\DWARFVersionII}  {\addtoindex{DWARF \mbox{Version~2}}}
+\newcommand{\DWARFVersionIII} {\addtoindex{DWARF \mbox{Version~3}}}
+\newcommand{\DWARFVersionIV}  {\addtoindex{DWARF \mbox{Version~4}}}
+\newcommand{\DWARFVersionV}   {\addtoindex{DWARF \mbox{Version~5}}}
+\newcommand{\DWARFVersionVI}  {\addtoindex{DWARF \mbox{Version~6}}}
 %
 % DWARF Classes of Attribute Value
 %

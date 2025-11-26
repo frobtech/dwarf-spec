@@ -2870,7 +2870,11 @@ Table \refersec{tab:dwarfoperationencodings}.
 \DWOPand			&0x1a& 0 &   \\
 \DWOPdiv			&0x1b& 0 &   \\
 \DWOPminus			&0x1c& 0 & \\
-\DWOPmod			&0x1d& 0 & \\
+\bbeb
+\DWOPmodtrunc\footnote{The name \DWOPmodtrunc{} replaces the name
+	DW\_OP\_mod\addtoindexx{DW\_OP\_mod (deprecated)}
+	used in \DWARFVersionV{} and before.}~\ddag
+					&0x1d& 0 & \\
 \DWOPmul			&0x1e& 0 & \\
 \DWOPneg			&0x1f& 0 & \\
 \DWOPnot			&0x20& 0 & \\
@@ -2918,7 +2922,7 @@ Table \refersec{tab:dwarfoperationencodings}.
 \DWARFVersionVI{} that replaces \DWOPpushobjectaddressDEFN. The new name
 reflects the more general nature of locations compared to addresses in
 Version 6. The two names can generally be considered synonyms and thus
-share the same encoding.} 
+share the same encoding.}~\ddag 
 					& 0x97 & 0 &
 \eb
 \\
@@ -2973,10 +2977,16 @@ share the same encoding.}
 \bbeb
 \DWOPundefined~\ddag& 0xaf & 0 & \\
 \bbeb
+\DWOPmodfloor~\ddag	& 0xb0 & 0 & \\
+%
+% Extensions ranges...
+%
+\bbeb
 \DWOPextended~\ddag & 0xde & 1~+ & \\
 \bbeb
 \DWOPuserextended~\ddag
 					& 0xdf & 1~+ & \\
+
 \DWOPlouser			& 0xe0 && \\
 \DWOPhiuser			& \xff && \\
 

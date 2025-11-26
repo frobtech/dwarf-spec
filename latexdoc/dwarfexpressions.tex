@@ -407,9 +407,26 @@ the former top of the stack using signed division, and pushes the result.
 The \DWOPminusNAME{} operation pops the top two stack values, subtracts the former top of the
 stack from the former second entry, and pushes the result.
 
-\itembfnl{\DWOPmodTARG}
-The \DWOPmodNAME{} operation pops the top two stack values and pushes the result of the
-calculation: former second stack entry modulo the former top of the stack.
+\itembfnl{\DWOPmodtruncTARG\bbeb}
+The \DWOPmodtruncNAME{} operation pops the top two stack
+values and pushes the result of the
+\bb
+calculation, where $x$ is the former second stack entry,
+$y$ the former top of the stack entry and
+$trunc$ is the truncated division mathematical function:
+$x~mod\_trunc~y = x - y * trunc(x/y)$
+\eb
+
+\needlines{4}
+\bb
+\itembfnl{\DWOPmodfloorTARG}
+The \DWOPmodfloorNAME{} operation pops the top two stack
+values and pushes the result of the
+calculation, where $x$ is the former second stack entry,
+$y$ the former top of the stack entry and
+$floor$ is the floored division mathematical function:
+$x~mod\_floor~y = x - y * floor(x/y)$
+\eb
 
 \needlines{4}
 \itembfnl{\DWOPmulTARG}
