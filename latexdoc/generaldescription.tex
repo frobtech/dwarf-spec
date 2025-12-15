@@ -100,6 +100,7 @@ described in Chapters 3, 4 and 5.
 \DWTAGvariant,
 \DWTAGvariantpart,
 \DWTAGvolatiletype,
+\bbeb \DWTAGvtable,
 \DWTAGwithstmt
 }
 \simplerule[6in]
@@ -821,7 +822,11 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \DWATvtablelocationTARG
 &\livelinki{chap:DWATvtablelocationlocationofthevirtualtable}
 		{Location of the virtual table}
-		{location of the virtual table}
+		{location of the virtual table} \\
+\DWATvtabletypeTARG
+&\livelinki{chap:DWATvtabletypereference}
+		{Type corresponding to a vtable}
+		{type corresponding to a vtable}
 \eb
 \\
 \end{longtable}
@@ -1616,7 +1621,10 @@ or \DWOPcallref{} DWARF expression operator
 \section{Code Addresses, Ranges and Base Addresses}
 \label{chap:codeaddressesandranges}
 Any debugging information entry describing an entity that has
-a machine code address or range of machine code addresses,
+a machine code address or range of machine code addresses
+\bb
+or virtual tables (see Section \refersec{chap:virtualfunctiontableentries}),
+\eb
 which includes compilation units, module initialization,
 subroutines, lexical \nolink{blocks},
 try/catch \nolink{blocks} (see Section \refersec{chap:tryandcatchblockentries}),

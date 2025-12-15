@@ -1507,6 +1507,7 @@ with null bytes.}
 \bbeb \DWTAGpropertystored~\ddag	& 0x4f	\\
 \bbeb \DWTAGtemplateparameterpack~\ddag & 0x50 \\
 \bbeb \DWTAGformalparameterpack~\ddag 	& 0x51 \\
+\bbeb \DWTAGvtable~\ddag	& 0x52  \\
 \DWTAGlouser				& 0x4080\\
 \DWTAGhiuser				& \xffff\\
 \end{longtable}
@@ -2047,6 +2048,9 @@ Table \referfol{tab:attributeencodings}.
 \bbeb
 \DWATvtableelemindex~\ddag
 					&0x97&	\CLASSconstant \\
+\bbeb
+\DWATvtabletype~\ddag
+					&0x98&  \CLASSreference \\
 \DWATlouser			& 0x2000 & --- \addtoindexx{low user attribute encoding}  \\
 \DWAThiuser			&\xiiifff& --- \addtoindexx{high user attribute encoding} \\
 
@@ -2566,7 +2570,7 @@ and \CLASSvalexpr.}
 A DWARF expression that evaluates to a value
 (see Section \refersec{chap:valuesandlocations}).
 This is represented as an \ULEB{} length,
-followed by a byte sequence of the specified length (\DWFORMexprTARG\bbeb)
+followed by a byte sequence of the specified length (\DWFORMexpr\bbeb)
 containing the expression.
 \eb
 
