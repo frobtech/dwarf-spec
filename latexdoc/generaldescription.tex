@@ -49,7 +49,7 @@ described in Chapters 3, 4 and 5.
 \DWTAGenumerator,
 \DWTAGfiletype,
 \DWTAGformalparameter,
-\bbeb \DWTAGformalparameterpack,
+% \bbeb \DWTAGformalparameterpack,    From 250516.1, reverted by 250925.1
 \DWTAGfriend,
 \DWTAGgenericsubrange,
 \DWTAGimmutabletype,
@@ -66,6 +66,7 @@ described in Chapters 3, 4 and 5.
 \DWTAGnamelist,
 \DWTAGnamelistitem,
 \DWTAGnamespace,
+\bbeb \DWTAGpack,
 \DWTAGpackedtype,
 \DWTAGpartialunit,
 \DWTAGpointertype,
@@ -86,7 +87,7 @@ described in Chapters 3, 4 and 5.
 \DWTAGsubrangetype,
 \DWTAGsubroutinetype,
 \DWTAGtemplatealias,
-\bbeb \DWTAGtemplateparameterpack,
+% \bbeb \DWTAGtemplateparameterpack,	From 250516.1, reverted by 250925.1
 \DWTAGtemplatetypeparameter,
 \DWTAGtemplatevalueparameter,
 \DWTAGthrowntype,
@@ -2072,38 +2073,39 @@ A template value parameter is represented by a debugging information
 entry with the tag
 \addtoindexx{template value parameter entry}
 \DWTAGtemplatevalueparameterTARG.
-\bb
-A template parameter pack is represented by a debugging information
-entry with the tag \DWTAGtemplateparameterpackTARG.
-\eb
+%\bb From 250516.1, reverted by 250925.1
+%A template parameter pack is represented by a debugging information
+%entry with the tag \DWTAGtemplateparameterpackTARG.
+%\eb
 The actual template parameter entries appear in the same order as the
 corresponding template formal parameter declarations in the
 source program.
 
-\needlines{4}
-\bb
-Each element of a parameter pack is represented by a debugging information
-entry for a type or value parameter. These entries are children of the
-debugging information entry with the tag \DWTAGtemplateparameterpack.
-Each such entry does not have a \DWATname{} attribute.
-\eb
+% From 250516.1, reverted by 250925.1
+%\needlines{4}
+%\bb
+%Each element of a parameter pack is represented by a debugging information
+%entry for a type or value parameter. These entries are children of the
+%debugging information entry with the tag \DWTAGtemplateparameterpack.
+%Each such entry does not have a \DWATname{} attribute.
+%\eb
 
-\bb
-Except as noted above, abbreviationstables
-\eb
-type or value parameter 
-\bb
-or parameter pack
-\eb
+%\bb From 250516.1, reverted by 250925.1
+%Except as noted above, a
+%\eb
+A type or value parameter 
+%\bb From 250516.1, reverted by 250925.1
+%or parameter pack
+%\eb
 entry may have a \DWATname{} attribute,
 \addtoindexx{name attribute}
 whose value is a
 null-terminated string containing the name of the corresponding
 formal parameter.
-\bb
-A type or value parameter
-\eb
-entry may also have a
+%\bb From 250516.1, reverted by 250925.1
+%A type or value parameter
+%\eb
+The entry may also have a
 \DWATdefaultvalue{} attribute, which is a flag indicating
 that the value corresponds to the default argument for the
 template parameter.
@@ -2144,3 +2146,19 @@ alignment of the entity.
 \textit{For example, an alignment attribute whose value is 8 indicates
 that the entity to which it applies occurs at an address that is a
 multiple of eight (not a multiple of $2^8$ or 256).}
+
+\subsection{Packs}
+\label{chap:packs}
+\bb
+\textit{In \Cplusplus, packs are used to introduce zero or more
+entities of the same kind (template type, value, or template parameter,
+lambda init-capture, structured binding, etc) with a single name.}
+
+A pack of entities with a single name is represented by a debugging
+information entry with the tag \DWTAGpack. A pack must have a
+\DWATtag{} attribute that specifies the tag of the children of the pack
+(even if the pack has no children).
+
+A pack may have zero or more children of the kind specified by the
+\DWATtag{} attribute of the pack.
+\eb

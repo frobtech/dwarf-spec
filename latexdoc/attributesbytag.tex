@@ -349,10 +349,11 @@ not shown.
 &\DWATtype{} \\*
 &\DWATvariableparameter{} \\
 
-\hline
-\DWTAGformalparameterpack
-\bbeb &\DECL \\*
-\bbeb &\DWATname{} \\
+% From 250516.1, reverted by 250925.1
+%\hline
+%\DWTAGformalparameterpack
+%\bbeb &\DECL \\*
+%\bbeb &\DWATname{} \\
 
 \hline
 \DWTAGfriend
@@ -517,6 +518,12 @@ not shown.
 &\DWATstartscope{} \\
 
 \hline
+\DWTAGpack
+&\bbeb \DECL		\\*
+&\bbeb \DWATname	\\*
+&\bbeb \DWATtag	\\*
+
+\hline
 \DWTAGpackedtype
 &\DECL \\*
 &\DWATalignment{} \\*
@@ -528,7 +535,7 @@ not shown.
 &\DWATaddrbase{} \\*
 &\DWATbasetypes{}  \\*
 &\DWATcompdir{}  \\*
-%\DWATdescription{}  \\*
+%&\DWATdescription{}  \\*
 %&\DWATdwoid{} \\*
 &\DWATdwoname{} \\*
 &\DWATentrypc{} \\*
@@ -802,18 +809,19 @@ not shown.
 &\DWATtype{}   \\*
 &\DWATvisibility{}   \\
 
-\hline
-\DWTAGtemplateparameterpack
-&\bbeb \DECL \\*
-&\bbeb \DWATname \\
+% From 250516.1, reverted by 250925.1
+%\hline
+%\DWTAGtemplateparameterpack
+%&\bbeb \DECL \\*
+%&\bbeb \DWATname \\
 
 \hline
 \DWTAGtemplatetypeparameter
 &\DECL   \\*
 &\DWATdefaultvalue{}	\\*
-%\DWATdescription{}   \\*
-&\DWATname{}      \\*
-&\DWATtype{}      \\
+%\DWATdescription{}   	\\*
+&\DWATname{}      		\\*
+&\DWATtype{}      		\\
 
 \hline
 \DWTAGtemplatevalueparameter{}

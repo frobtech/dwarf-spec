@@ -5017,8 +5017,9 @@ instantiations, is show in Figure
 11\$:      \DWTAGtemplatetypeparameter
               \DWATname("T")
               \DWATtype(reference to base type "int")
-12\$:      \DWTAGtemplateparameterpack
+12\$:      \DWTAGpack
               \DWATname("PackTypes")
+              \DWATtag(\DWTAGtemplatetypeparameter)
 13\$:          \DWTAGtemplatetypeparameter
                   ! no DW_AT_name attribute
                   \DWATtype(reference to base type "char")
@@ -5031,8 +5032,9 @@ instantiations, is show in Figure
 16\$:      \DWTAGformalparameter
               \DWATname("value")
               \DWATtype(reference to base type "int")
-17\$:      \DWTAGformalparameterpack
+17\$:      \DWTAGpack
               \DWATname("args")
+              \DWATtag(\DWTAGformalparameter)
 18\$:          \DWTAGformalparameter
                   ! no DW_AT_name attribute
                   \DWATtype(reference to base type "char")
@@ -5057,8 +5059,9 @@ instantiations, is show in Figure
 21\$:      \DWTAGtemplatetypeparameter
               \DWATname("T")
               \DWATtype(reference to base type "int")
-22\$:      \DWTAGtemplateparameterpack
+22\$:      \DWTAGpack
               \DWATname("PackTypes")
+              \DWATtag(\DWTAGtemplatetypeparameter)
 23\$:          \DWTAGtemplatetypeparameter
                   ! no DW_AT_name attribute
                   \DWATtype(reference to base type "int")
@@ -5068,8 +5071,9 @@ instantiations, is show in Figure
 25\$:      \DWTAGformalparameter
               \DWATname("value")
               \DWATtype(reference to base type "char")
-26\$:      \DWTAGformalparameterpack
+26\$:      \DWTAGpack
               \DWATname("args")
+              \DWATtag(\DWTAGformalparameter)
 27\$:          \DWTAGformalparameter
                   ! no DW_AT_name attribute
                   \DWATtype(reference to base type "int")
@@ -5091,16 +5095,18 @@ Figure~\ref{fig:recursivepartofvariadictemplateexampledwarfencoding}:
 31\$:      \DWTAGtemplatetypeparameter
               \DWATname("T")
               \DWATtype(reference to base type "int")
-32\$:      \DWTAGtemplateparameterpack
+32\$:      \DWTAGpack
               \DWATname("PackTypes")
+              \DWATtag(\DWTAGformalparameter)
 33\$:      \DWTAGformalparameter
               \DWATname("s")
               \DWATtype(reference to type "const char*")
 34\$:      \DWTAGformalparameter
               \DWATname("value")
               \DWATtype(reference to base type "int")
-35\$:      \DWTAGformalparameterpack
+35\$:      \DWTAGpack
               \DWATname("args")
+              \DWATtag(\DWTAGformalparameter)
 \end{alltt}
 \end{dwflisting}
 Figure~\ref{fig:recursivepartofvariadictemplateexampledwarfencoding}:
