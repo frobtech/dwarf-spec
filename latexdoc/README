@@ -21,20 +21,21 @@ any messages about 'undefined'.
 On Linux:
 Here are the steps to build a pdf.
 
-        latex dwarf5.tex
-        latex dwarf5.tex
-        makeindex dwarf5
-        latex dwarf5.tex
-        latex dwarf5.tex
-        dvips dwarf5.dvi -o dwarf5.ps
-        ps2pdf dwarf5.ps dwarf5.pdf
+        pdflatex -halt-on-error dwarf6.tex
+        pdflatex -halt-on-error dwarf6.tex
+        makeindex dwarf6
+        pdflatex -halt-on-error dwarf6.tex
+        pdflatex -halt-on-error dwarf6.tex
+ 
+        #dvips dwarf6.dvi -o dwarf6.ps
+        #ps2pdf dwarf6.ps dwarf6.pdf
 
-Using Ubuntu 22  Ubuntu 22.04.2 LTS jammy
+Using Ubuntu 24.04.2 LTS
 The following seems to suffice to build the libdwarf pdf.
 sudo apt install texlive texlive-base texlive-binaries \
   texlive-fonts-recommended texlive-latex-base  \
   texlive-latex-extra texlive-latex-recommended \
-  texlive-pictuers texlive-plain-generic
+  texlive-pictures texlive-plain-generic
 
 
 On Windows:
