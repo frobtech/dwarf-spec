@@ -328,14 +328,16 @@ whose name appears in the namelist.
 \section{Virtual Function Table (vtable) Entries}
 \label{chap:virtualfunctiontableentries}
 A virtual function table (vtable) is represented by a debugging
-information entry with the tag \DWTAGvtable. It may have the
+information entry with the tag \DWTAGvtableTARG. It may have the
 following attributes:
 \begin{enumerate}
 \item
 A \DWATlocation{} attribute, whose value describes the location of
 the vtable.
 \item
-A \DWATvtablefortype{} attribute, which is a reference to the debugging
+A \DWATvtablefortype{}
+\livetargi{chap:DWATvtablefortypereference}{type corresponding to a vtable}
+attribute, which is a reference to the debugging
 information entry for the associated type.
 \item
 A \DWATartificial{} attribute, which is a flag indicating that the vtable

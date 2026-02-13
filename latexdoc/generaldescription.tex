@@ -761,6 +761,12 @@ The attributes are listed in Table \referfol{tab:attributenames}.
         {string offsets information for unit}
 \eb		\\
 \bb
+\DWATtagTARG{}
+&\livelinki{chap:DWATtagofpack}
+        {Kind of entries in a pack}
+        {kind of entries in a pack}
+\eb		\\
+\bb
 \DWATtensorTARG
 &\livelinki{chap:DWATtensorarraytype}
 		{Tensor (array) type}
@@ -2147,7 +2153,8 @@ alignment of the entity.
 that the entity to which it applies occurs at an address that is a
 multiple of eight (not a multiple of $2^8$ or 256).}
 
-\subsection{Packs}
+\needlines{6}
+\section{Packs}
 \label{chap:packs}
 \bb
 \textit{In \Cplusplus, packs are used to introduce zero or more
@@ -2155,10 +2162,12 @@ entities of the same kind (template type, value, or template parameter,
 lambda init-capture, structured binding, etc) with a single name.}
 
 A pack of entities with a single name is represented by a debugging
-information entry with the tag \DWTAGpack. A pack must have a
-\DWATtag{} attribute that specifies the tag of the children of the pack
+information entry with the tag \DWTAGpackTARG. A pack entry must have a
+\DWATtagDEFN{}\livetargi{chap:DWATtagofpack}{}{kind of entries in a pack}
+attribute that specifies the tag of the children of the pack
 (even if the pack has no children).
 
 A pack may have zero or more children of the kind specified by the
 \DWATtag{} attribute of the pack.
 \eb
+d
