@@ -2197,13 +2197,14 @@ see Section \refersec{datarep:attributeencodingsimplicitconst}),
 whose value is provided as part of an abbreviation specification.
 \eb
 \needlines{4}
-The data in \DWFORMdataone,
+The data in
+\DWFORMdataone,
 \DWFORMdatatwo,
 \DWFORMdatafour{},
 \DWFORMdataeight{} and
 \DWFORMdatasixteen{}
 can be anything. Depending on context, it may
-be a signed integer, an unsigned integer, a floating\dash point
+be a signed integer, an unsigned integer, a floating-point
 constant, or anything else. A consumer must use context to
 know how to interpret the bits, which if they are target
 machine data (such as an integer or floating-point constant)
@@ -2217,7 +2218,7 @@ interpretation is intended. Producers are therefore strongly
 encouraged to use \DWFORMsdata{} or
 \DWFORMudata{} for signed and
 unsigned integers respectively, rather than
-\DWFORMdata\textless n\textgreater.}
+\DWFORMdatan{}.}
 
 \needlines{8}
 \item \CLASSflag \\

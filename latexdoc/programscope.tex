@@ -1568,6 +1568,8 @@ for the entry point.
 Subroutines and entry points may also have
 \bb
 a \DWATaddressclassDEFN{}\addtoindexx{address class attribute}
+\livetargi{chap:DWATaddressclasssubroutineorsubroutinetype}{}
+              {subroutine or subroutine type}
 attribute, if
 \eb
 appropriate, to specify
@@ -1577,7 +1579,6 @@ the addressing mode to be used in calling that subroutine.
 A subroutine entry representing a subroutine declaration
 that is not also a definition does not have code address or
 range attributes.
-
 
 \subsection{Declarations Owned by Subroutines and Entry Points}
 \label{chap:declarationsownedbysubroutinesandentrypoints}
@@ -1753,7 +1754,9 @@ are widened into a vector of variables, with one instance per
 SIMD lane.}
 
 A subroutine that is implicitly vectorized may have a
-\DWATnumlanes{} attribute whose value describes the implicit
+\DWATnumlanes{} attribute
+\livetargi{chap:DWATnumlanesofvectorization}{}{number of lanes attribute}
+whose value describes the implicit
 vectorization factor and the corresponding number of lanes in
 the generated code. The value of this attribute is determined as
 described in Section \refersec{chap:staticanddynamicvaluesofattributes}.

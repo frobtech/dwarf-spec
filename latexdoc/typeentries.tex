@@ -101,9 +101,9 @@ DWARF specification.}
 Types with simple encodings are widely supported in many
 programming languages and are not discussed further.
 
-\label{chap:DWATbiassimpleencodingbias}
 \bb
 For a type with simple encodings, the type entry may have a \DWATbias{} attribute
+\livetargi{chap:DWATbiassimpleencodingbias}{}{bias added to an encoded value}
 whose value is an integer constant which is added to the encoded value to
 determine the value of an object of the type in the source program.
 If the \DWATbias{} is encoded using \DWFORMdatan{}, then the bias value
@@ -544,10 +544,11 @@ pointer or \addtoindex{reference type}
 \DWTAGreferencetype{} or
 \DWTAGrvaluereferencetype)
 % Another instance of no-good-place-to-put-index entry.
-may have
-a\hypertarget{chap:DWATadressclasspointerorreferencetypes}{}
+may have a
 \DWATaddressclassDEFN{}\addtoindexx{address class attribute}
-attribute to describe how objects having the given pointer
+\livetargi{chap:DWATaddressclasspointerorreferencetypes}{attribute}
+                {pointer or reference types}
+to describe how objects having the given pointer
 or reference type are dereferenced.
 
 A modified type entry describing a \addtoindex{UPC} shared qualified type
@@ -693,7 +694,7 @@ null-terminated string containing the array type name.
 
 \bb
 The array type may have a \DWATtensorDEFN{} attribute,
-\hypertarget{chap:DWATtensortypearray}
+\livetargi{chap:DWATtensorarraytype}{}{tensor (array) type}
 which is a flag.
 If present, this attribute indicates that the entry describes a
 vector or matrix type. The array dimensions (see below) describe
@@ -2540,7 +2541,7 @@ order.
 
 \section{Property Entries}
 \label{chap:propertyentries}
-\livetarg{chap:DWATpropertyforward}{}
+\livetarg{chap:DWATpropertyforwardtoimplementation}{}
 \bb
 \textit{Object-oriented languages, such as \Pascal{} and \ObjC{},
 have properties, which are variable- or data member-like entities

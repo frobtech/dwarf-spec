@@ -164,7 +164,7 @@ skeleton compilation unit in the \dotdebuginfo{} section.
 \dotdebugstr{} - Contains any strings referenced by the skeleton
 \dotdebuginfo{} sections (via \DWFORMstrp{},
 \bb
-\DWFORMstrpeight{},
+\DWFORMstrpeight{}, or
 \eb
 \DWFORMstrxXNor{}).
 
@@ -176,9 +176,10 @@ the strings in the \dotdebugstr{} section (if one of the forms
 
 \needlines{6}
 The skeleton compilation unit DIE may have the following attributes:
-\par
-\begin{nolinenumbersenv}
-\autocols[0pt]{c}{3}{l}{
+%\par
+%\begin{center}
+%\begin{nolinenumbersenv}
+%\autocols[0pt]{c}{3}{l}{
 \DWATaddrbase{},
 \DWATcompdir{},
 \DWATdwoname{},
@@ -188,10 +189,12 @@ The skeleton compilation unit DIE may have the following attributes:
 \DWATranges{},
 \DWATstmtlist{},
 \bb
-\DWATstroffsets{}
+and
+\DWATstroffsets{}.
 \eb
-}
-\end{nolinenumbersenv}
+%}
+%\end{nolinenumbersenv}
+%\end{center}
 
 All other attributes of the compilation unit DIE are moved to
 the full DIE in the \dotdebuginfodwo{} section.

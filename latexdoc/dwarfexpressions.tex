@@ -40,7 +40,7 @@ on the top of the stack after evaluating the operations.
 
 Values on the stack are typed, and can represent a value of
 any supported base type of the target machine, or of the
-generic type, which is an integral type that has the size of
+\generictypeTARG, which is an integral type that has the size of
 an address in the default address space on the target machine,
 and unspecified signedness.
 
@@ -52,7 +52,7 @@ memory address in the default address space, and converted to a
 memory location. If a value is expected, and the result is an
 addressable memory location (that is, if the offset is a multiple
 of the byte or word size) in the default address space, the address
-is implicitly converted to a value of the generic type.
+is implicitly converted to a value of the \generictype.
 
 \needlines{6}
 \section{DWARF Expression Evaluation Context}
@@ -288,7 +288,7 @@ are found in Appendix \refersec{app:dwarfstackoperationexamples}.}
 \label{chap:literalandconstantoperations}
 The following operations all push a value onto the DWARF stack.
 Operations other than \DWOPconsttype{} push a value with the
-generic type, and if the value of a constant in one of
+\generictype, and if the value of a constant in one of
 these operations is larger than can be stored in a single stack
 entry, the value is truncated to the entry size and the low-order
 bits are pushed on the stack.
@@ -300,18 +300,24 @@ from 0 through 31, inclusive.
 
 \itembfnl{\DWOPconstoneuTARG, \DWOPconsttwouTARG, \DWOPconstfouruTARG, \DWOPconsteightuTARG}
 \DWOPconstnxMARK{}
-The single operand of a \DWOPconstnuNAME{} operation provides a 1-,
+The single operand of a \DWOPconstnuTARG{} operation provides a 1-,
 2-, 4- or 8-byte unsigned integer constant, respectively.
 
 \itembfnl{\DWOPconstonesTARG, \DWOPconsttwosTARG, \DWOPconstfoursTARG, \DWOPconsteightsTARG}
 The single operand of a \DWOPconstnsNAME{} operation provides a 1-,
 2-, 4- or 8-byte signed integer constant, respectively.
 
+\itembfnl{\DWOPconstuTARG}
+The single operand of the \DWOPconstuNAME{} operation provides a \ULEB{} integer constant.
+
+\itembfnl{\DWOPconstsTARG}
+The single operand of the \DWOPconstsNAME{} operation provides a \SLEB{} integer constant.
+
 \itembfnl{\DWOPconstxTARG}
 The \DWOPconstxNAME{} operation has a single operand that
 encodes an \ULEB{} value,
 which is a zero-based index into the \dotdebugaddr{} section,
-where a constant, the size of the generic type, is stored.
+where a constant, the size of the \generictype, is stored.
 This index is relative to the value of the
 \DWATaddrbase{} attribute of the associated compilation unit.
 
@@ -361,12 +367,12 @@ type of the value contained in the specified register.
 \itembfnl{\DWOPregvalbitsTARG}
 The \DWOPregvalbitsNAME{} operation takes a single \ULEB{}
 integer operand, which gives the number of bits to read. This number must
-be smaller or equal to the bit size of the generic type.  It pops
+be smaller or equal to the bit size of the \generictype.  It pops
 the top two stack entries and interprets the top entry as an
 unsigned bit offset from the least significant bit end and the
 other as a register number identifying the register from which to
 extract the value.  If the extracted value is smaller than the size
-of the generic type, it is zero extended.
+of the \generictype, it is zero extended.
 
 \end{enumerate}
 
@@ -577,7 +583,7 @@ space efficient to reference that.}
 \needlines{6}
 \itembfnl{\DWOPpushlaneTARG}
 The \DWOPpushlaneNAME{} operation pushes a lane index value
-of the generic type, which provides the context of the lane in
+of the \generictype, which provides the context of the lane in
 which the expression is being evaluated (see 
 Section \refersec{chap:dwarfexpressionevaluationcontext} and 
 Section \refersec{chap:lowlevelinformation}).
@@ -592,7 +598,7 @@ support multiple address spaces, a memory location identifies
 storage associated with the address space.
 
 In contexts that
-expect a location, a value of the generic type will be implicitly
+expect a location, a value of the \generictype{} will be implicitly
 converted to a memory location in the default address space.
 
 The following operations push memory locations onto the stack.
@@ -954,17 +960,17 @@ The \DWOPderefNAME{} operation pops a location $L$ from the
 top of the stack. The first $S$ bits, where $S$ is the
 size (in bits) of an address on the target machine, are retrieved
 from the location $L$ and pushed onto the stack as a value
-of the generic type.
+of the \generictype.
 
 \itembfnl{\DWOPderefsizeTARG}
 The \DWOPderefsizeNAME{} operation takes a single 1-byte unsigned
 integral operand that specifies the size $S$, in bytes, of
 the value to be retrieved. The size $S$ must be no larger
-than the size of the generic type. The operation behaves like the
+than the size of the \generictype. The operation behaves like the
 \DWOPderef{} operation: it pops a location $L$ from the stack.
 The first $S$ bytes are retrieved from the location $L$,
-zero extended to the size of the generic type, and pushed onto the
-stack as a value of the generic type.
+zero extended to the size of the \generictype, and pushed onto the
+stack as a value of the \generictype.
 
 \itembfnl{\DWOPdereftypeTARG}
 The \DWOPdereftypeNAME{} operation takes two operands. The first
@@ -987,8 +993,8 @@ those architectures that support multiple address spaces. Both of
 these entries must have integral types. The top two stack entries
 are popped, and a data item is retrieved through an implementation-defined
 address calculation and pushed as the new stack top together with the
-generic type. The size of the data retrieved from the dereferenced
-address is the size of the generic type.
+\generictype. The size of the data retrieved from the dereferenced
+address is the size of the \generictype.
 
 \itembfnl{\DWOPxderefsizeTARG}
 The \DWOPxderefsizeNAME{} operation behaves like the \DWOPxderef{}
@@ -1003,7 +1009,7 @@ dereferenced address is specified by the single operand. This operand
 is a 1-byte unsigned integral constant whose value may not be larger than
 the size of an address on the target machine. The data retrieved is zero 
 extended to the size of an address on the target machine before being
-pushed onto the expression stack together with the generic type.
+pushed onto the expression stack together with the \generictype.
 
 \itembfnl{\DWOPxdereftypeTARG}
 The \DWOPxdereftypeNAME{} operation behaves like the \DWOPxderefsize{}
@@ -1091,7 +1097,11 @@ operation, beginning after the 2-byte constant.
 % So we use \- to suggest hyphenation in this rare situation.
 \itembfnl{\DWOPcalltwoTARG, \DWOPcallfourTARG, \DWOPcallrefTARG}
 The \DWOPcalltwoNAME, \DWOPcallfourNAME, and \DWOPcallrefNAME{}
-operations perform DWARF procedure calls during evaluation of a
+operations
+\bb
+(collectively referred to as \DWOPcallnTARG{} operations)
+\eb
+perform DWARF procedure calls during evaluation of a
 DWARF expression.
 For \DWOPcalltwoNAME{} and \DWOPcallfourNAME{},
 the operand is the 2\dash~ or 4-byte unsigned offset, respectively,

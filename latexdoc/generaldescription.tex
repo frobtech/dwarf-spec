@@ -153,6 +153,49 @@ ordering of attributes within a debugging information entry.
 
 The attributes are listed in Table \referfol{tab:attributenames}.
 
+%+++++
+%
+% EDITOR'S NOTE REGARDING THE ATTRIBUTES TABLE
+% ---------------------------------------------
+% Attributes are unique in the DWARF spec in that they may have
+% more than one defining usage. Some attributes are used in
+% distinct contexts with different, though related interpretations.
+% For example, DW_AT_bit_size can be used on a type definition
+% where it specifies the size of the type as a whole or on a data
+% member where it gives the size of just that member. As a result,
+% neither place in the document can be considered THE definition
+% of the attribute.
+%
+% Table 2.2 addresses this a follows: the left column of the table
+% contains just the name of the attribute, here DW_AT_bit_size.
+% This is the defining TARG of any/all uses of that name. The
+% corresponding position in the right column may have one or more
+% entries. Each entry consists of some short descriptive text that
+% uses a hyperlink to get to that particular usage. To illustrate,
+% from the generaldescription.tex file we have
+%
+% \DWATbitsizeTARG{}
+% &\livelinki{chap:DWATbitsizebasetypebitsize}
+%         {Size of a base type in bits}
+%         {base type bit size} \\*
+% &\livelinki{chap:DWATbitsizedatamemberbitsize}
+%        {Size of a data member in bits}
+%        {data member bit size} \\
+%
+% The \livelinki macro does several things:
+%   . Specifies the hyperlink name to use. By convention this name
+%     consists of "chap:", <attribute name w/o _>, <some other suggestive text>
+%   . Gives that text for the right column, which is also defined
+%     as the source of the named hyperlink.
+%   . Gives the text of the corresponding index entry to refer to
+%     this place in the text.
+%
+% A \livetarg (\livetargi) command is then supposed to be placed
+% where that usage is defined. Typically is it immediately follows
+% the <attribute name>DEFN command that defines the attribute usage.
+%
+%-----
+
 \setlength{\extrarowheight}{0.1cm}
 \addtoindexx{attributes!list of}
 \begin{longtable}{P{6.2cm}|P{8.5cm}}
@@ -193,7 +236,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
         {accessibility attribute}
         \\
 \DWATaddressclassTARG
-&\livelinki{chap:DWATadressclasspointerorreferencetypes}
+&\livelinki{chap:DWATaddressclasspointerorreferencetypes}
         {Pointer or reference types}
         {pointer or reference types}  \\
 &\livelinki{chap:DWATaddressclasssubroutineorsubroutinetype}
@@ -232,7 +275,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \bb
 &\livelinki{chap:DWATbiassimpleencodingbias}
 		{Integer bias added to an encoded value}
-		{Bias added to an encoded value} \\
+		{bias added to an encoded value} \\
 \eb
 \DWATbinaryscaleTARG{}
 &\livelinki{chap:DWATbinaryscalebinaryscalefactorforfixedpointtype}
@@ -361,10 +404,10 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \DWATcallingconventionTARG{}
 &\livelinki{chap:DWATcallingconventionforsubprograms}
            {Calling convention for subprograms}
-           {Calling convention!for subprograms} \\
+           {calling convention!for subprograms} \\
 &\livelinki{chap:DWATcallingconventionfortypes}
            {Calling convention for types}
-           {Calling convention!for types} \\
+           {calling convention!for types} \\
 \DWATcommonreferenceTARG
 &\livelinki{chap:commonreferencecommonblockusage}
         {Common block usage}
@@ -626,16 +669,16 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \DWATnamelistitemTARG
 &\livelinki{chap:DWATnamelistitemnamelistitem}
         {Namelist item}
-        {namelist item}\\
+        {namelist item} \\
 \DWATnoreturnTARG
 &\livelinki{chap:DWATnoreturnofsubprogram}
         {\doublequote{no return} property of a subprogram}
         {noreturn attribute} \\
 \bbeb
 \DWATnumlanesTARG
-&\livelinki{chap:lanesinsimdvectorization}
+&\livelinki{chap:DWATnumlanesofvectorization}
 		{Number of implicitly parallel lanes}
-		{Number of lanes attribute} \\
+		{number of lanes attribute} \\
 \DWATobjectpointerTARG
 &\livelinki{chap:DWATobjectpointerobjectthisselfpointerofmemberfunction}
         {Object (\texttt{this}, \texttt{self}) pointer of member function}
@@ -658,7 +701,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
         {compiler identification}\\
 \bb
 \DWATpropertyforwardTARG
-&\livelinki{chap:DWATpropertyforward}
+&\livelinki{chap:DWATpropertyforwardtoimplementation}
 		{Property implementation subprograms}
 		{property implementation subprograms}
 \eb\\
@@ -754,7 +797,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \bb
 \DWATstroffsetsTARG\footnote{
 	\texttt{DW\_AT\_str\_offsets} is new in \DWARFVersionVI. It replaces
-	\texttt{DW\_AT\_str\_offsets\_base}\addtoindexx{DW\_AT\_str\_offsets\_base (deprecated)}
+	\texttt{DW\_AT\_str\_offsets\_base}\addtoindexx{DW\_AT\_str\_offsets\_base (deprecated)},
 	which is deprecated.}
 &\livelinki{chap:DWATstroffsetforindirectstringsection}
         {String offsets information for unit}
@@ -770,12 +813,12 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \DWATtensorTARG
 &\livelinki{chap:DWATtensorarraytype}
 		{Tensor (array) type}
-		{Tensor (array) type}
+		{tensor (array) type}
 \eb		\\
 \DWATthreadsscaledTARG
 &\livelink{chap:DWATthreadsscaledupcarrayboundthreadsscalfactor}
         {Array bound THREADS scale factor}
-       (\addtoindex{UPC}) \\
+        {UPC} \\
 \DWATtrampolineTARG
 &\livelinki{chap:DWATtrampolinetargetsubroutine}
         {Target subroutine}
@@ -821,7 +864,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \DWATvtableelemindexTARG
 \footnote{\DWATvtableelemindex{} is new in DWARF Version 6. It replaces
 	\texttt{DW\_AT\_vtable\_elem\_location}
-		\addtoindexx{DW\_AT\_vtable\_elem\_location (deprecated)}
+		\addtoindexx{DW\_AT\_vtable\_elem\_location (deprecated)},
 	which is deprecated.}
 &\livelinki{chap:DWATvtableelemindexvirtualfunctiontablevtableslotindex}
         {Virtual function vtable slot index}
@@ -1963,9 +2006,9 @@ attribute value is the value of the data member.
 \eb
 \end{itemize}
 
-\item For an
+\item For
 \bb
-\CLASSvalexpr,
+a class \CLASSvalexpr,
 \eb
 the value is interpreted as a DWARF expression; evaluation of
 the expression yields the value of the attribute.
