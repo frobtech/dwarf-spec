@@ -172,22 +172,20 @@ class dwtoken:
       n = n +1
 
   def dwprintquotedshortform(self,d):
-      print "'",self.shortform(d),"'",
+      print("'",self.shortform(d),"'")
   def shortform(self,d):
       return ''.join(d)
   def dwprint(self):
     if self._class == "ind":
-      print self._class, 
-      self.dwprintquotedshortform(self._tex)
-      print ""
+      print("")
     else:
       # This prints the token with end-line oddly.
-      print self._class, 
+      print(self._class)
       self.dwprintquotedshortform(self._tex)
       self.dwprintquotedshortform(self._underbar)
       self.dwprintquotedshortform(self._std)
       self.dwprintquotedshortform(self._label)
-      print ""
+      print("")
   def dwwrite(self,outfile):
     for x in self._tex:
       outfile.write(x)
@@ -236,7 +234,7 @@ class  dwline:
     for c in rec:
       charnum = charnum +1
       if ord(c) >= 128:
-        print " Warning: encountered character ord:",ord(c), "at offset",charnum,"line",linenum,filename
+        print(" Warning: encountered character ord:",ord(c), "at offset",charnum,"line",linenum,filename)
       if keepcomments == "d" and c == "%" and ( charnum == 0 or rec[charnum - 1] != "\\" ):  
         # Not keeping comments. We drop % and following to end of line 
         # unless preceeded by \ 
@@ -361,7 +359,7 @@ class  dwline:
       self._toks += [combotok]
       dwclass = "none"
   def dwprint(self,linenum):
-    print "Number of tokens in line ",linenum," : ",len(self._toks)
+    print("Number of tokens in line ",linenum," : ",len(self._toks)
     if len(self._toks) == 0:
       #Just print an empty line.
       print ""
