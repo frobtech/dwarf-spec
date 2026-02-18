@@ -323,16 +323,21 @@ def check_linki(count,l,f,linenum,linkclasses,linki,linkt):
 
 #\livetargi{chap:DWATrvaluereferenceofnonstaticmember}{}...
 #\livetargi{chap:DWATcalllineofcallsite}{}{call line att...
+#\livetarg{chap:DWATcalllineofcallsite}{}{call line att...
 def check_targi(count,l,f,linenum,linkclasses,linki,linkt):
     #print("dadebug count",count)
     for n in range(count):
         ltargi = "\\livetargi{"
+        ltargprinta = "\\livetargi"
         (left,lli,rest) = l.partition(ltargi)
         # Now find the rest of the simple alpha characters following
         # CLASS.
         if not lli == ltargi:
-            l = rest
-            continue
+            ltargi = "\\livetarg{"
+            ltargprinta = "\\livetarg"
+            (left,lli,rest) = l.partition(ltargi)
+            if not ltargi == lli:
+                continue
         (l2,lli2,llname) = rest.partition("}")
         #print("l2 = ",l2)
         chapname = l2
@@ -340,7 +345,7 @@ def check_targi(count,l,f,linenum,linkclasses,linki,linkt):
         #chi = linki.get(chapname,False)
         if cht:
             (count,ft,flinenum)  =cht
-            print("Duplicate linktarg",chapname,f,linenum,\
+            print("Duplicate",ltargprinta,chapname,f,linenum,\
                 "original from",ft,flinenum)
             linkt[chapname] = (count+1,ft,flinenum)
         else:
@@ -505,14 +510,14 @@ def  showmissing(linkclasses,linki,linkt):
             print("Missing livelinki: ",chapi)
             print("  target","at",ft,linenumt)
         if not countt:
-            print("Missing livelinkt: ",chapt)
+            print("Missing livetarg[i]: ",chapt)
             print("  livelinki count",counti,"at",fi,linenumi,"etc")
         if countt > 1:
-            print("Duplicated livelinkt",countt,\
+            print("Duplicated livetarg[i]",countt,\
                "first is",ft,linenumt)
         n += 2
-    print("Total count of livelinki",lli)
-    print("Total count of livelinkt",lli)
+    print("Total count of livelinki  ",lli)
+    print("Total count of livetarg[i]",lli)
     print("Done")
 
 def read_all_args(debug):
