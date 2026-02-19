@@ -1,6 +1,7 @@
 # Copyright 2013 DWARF Debugging Information Format Committee
 # This reads the input tokens and then
 # writes them out in new files.  
+ INCOMPLETE DO NOT USE
 
 # October 5, 2013. 
 # This replaces \livelink and \livetarg with 

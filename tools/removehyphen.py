@@ -1,4 +1,5 @@
 # Copyright 2013 DWARF Debugging Information Format Committee
+ INCOMPLETE DO NOT USE
 #
 # Convert DW\-\_ and names to DW\_ 
 # The \_ turned out not be useful or usable.

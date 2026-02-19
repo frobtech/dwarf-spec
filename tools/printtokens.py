@@ -1,6 +1,7 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
 # This simply prints the input tokens.
 # Used to verify basic sanity of the reading code.
+ INCOMPLETE DO NOT USE
 
 import sys
 import fileio

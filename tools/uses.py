@@ -1,4 +1,5 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
+ INCOMPLETE DO NOT USE
 #
 # Looks for odd things in the .tex source
 # and prints some information about oddities.

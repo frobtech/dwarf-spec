@@ -1,4 +1,5 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
+ INCOMPLETE DO NOT USE
 # This reads the input tokens and then
 # writes them out in new files.  
 # Used to verify that the output matches the input byte-for-byte

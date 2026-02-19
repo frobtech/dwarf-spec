@@ -1,4 +1,5 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
+ INCOMPLETE DO NOT USE
 #
 # Convert DW_ and DW\_ names to DW\-\_ 
 # python tohyphen.py *.tex

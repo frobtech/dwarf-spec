@@ -2,6 +2,7 @@
 # This reads the input tokens and then
 # writes them out in new files.  
 # Used to verify that the output matches the input byte-for-byte
+ INCOMPLETE DO NOT USE
 
 # Transforms certain strings (see refclass below) into livelink commands.
 

@@ -1,4 +1,5 @@
 # Copyright 2014 DWARF Debugging Information Format Committee
+ INCOMPLETE DO NOT USE
 # This reads the a text file, usually
 # the output of   pdftotext dwarf5.txt
 # looks at each word in turn, keeping a window

@@ -1,5 +1,6 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
 #
+ INCOMPLETE DO NOT USE
 # Handles the testing and update for all DW_* prefixes.
 # Called by taglink and other convenience apps to do their work.
 #

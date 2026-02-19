@@ -1,4 +1,5 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
+ INCOMPLETE DO NOT USE
 #
 # Print the DW_* entries (and only them) one per line,
 # with no \_ or \-.

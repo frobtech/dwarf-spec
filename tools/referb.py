@@ -1,5 +1,6 @@
 # Copyright 2014 DWARF Debugging Information Format Committee
 #
+ INCOMPLETE DO NOT USE
 # Looks at dwarfnamecmds.tex(+) to find all the commands
 # And sees what is actually used and whether references
 # have definitions.

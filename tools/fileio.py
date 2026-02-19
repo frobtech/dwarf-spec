@@ -1,5 +1,5 @@
 # Copyright 2012 DWARF Debugging Information Format Committee
-
+ INCOMPLETE DO NOT USE
 # All the little classes used in storing latex source data.
 # Reads in the tex source and builds internal lists of the
 # tokenized source.  The tokenization is adequate
