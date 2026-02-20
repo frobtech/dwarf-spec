@@ -139,7 +139,7 @@ def readlinkclasses(f, classdict):
     #inmarketc = False
     chapnamedict = {}
     try:
-        file = open(f, "r")
+        file = open(f, "r",encoding="utf-8")
     except IOError as message:
         print("File could not be opened: ", f)
         sys.exit(1)
@@ -399,7 +399,7 @@ def check_class_data(count,line,f,linenum,linkclasses,linki,linkt):
 # reading all but dwarfnamecmds.tex
 def matchlinks(f,linkclasses,linki,linkt):
     try:
-        file = open(f, "r")
+        file = open(f, "r",encoding="utf-8")
     except IOError as message:
         print("File could not be opened: ", f)
         sys.exit(1)
