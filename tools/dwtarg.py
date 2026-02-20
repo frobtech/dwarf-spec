@@ -158,7 +158,7 @@ def  searchtarg(f,fdict ,targdict):
 
 def readallnames(f, fdict):
     try:
-        file = open(f, "r")
+        file = open(f, "r",encoding="utf-8")
     except IOError as message:
         print("File could not be opened: ", f)
         sys.exit(1)
