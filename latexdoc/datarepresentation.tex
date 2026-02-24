@@ -2925,7 +2925,9 @@ Table \refersec{tab:dwarfoperationencodings}.
 \DWOPnop{} 			& 0x96 & 0 & \\
 \bb
 \DWOPpushobjectlocation\footnote{\DWOPpushobjectlocation{} is a new name in
-\DWARFVersionVI{} that replaces \DWOPpushobjectaddressDEFN. The new name
+\DWARFVersionVI{} that replaces DW\_OP\_push\_object\_address. 
+\addtoindexx{DW\_OP\_push\_object\_address (obsolete)}
+The new name
 reflects the more general nature of locations compared to addresses in
 Version 6. The two names can generally be considered synonyms and thus
 share the same encoding.}~\ddag 
@@ -2937,7 +2939,9 @@ share the same encoding.}~\ddag
 \DWOPcallref		& 0x9a & 1 & 4\dash\ or 8-byte offset of DIE \\
 \bb
 \DWOPformtlslocation\footnote{\DWOPformtlslocation{} is a new name in
-\DWARFVersionVI{} that replaces \DWOPformtlsaddressDEFN. The new name
+\DWARFVersionVI{} that replaces DW\_OP\_form\_tls\_address.
+\addtoindexx{DW\_OP\_form\_tls\_address (obsolete)}
+The new name
 reflects the more general nature of locations compared to addresses in
 Version 6. The two names can generally be considered synonyms and thus
 share the same encoding.}	
