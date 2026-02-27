@@ -3,7 +3,7 @@
 % If draft is in the document class list, pix are just suggested
 % by an outline, that is, the pic does not appear as a picture.
 %
-\newcommand{\docdate}{February 24, 2026}
+\newcommand{\docdate}{February 27, 2026}
 \newcommand{\thisversion}{6}
 %
 
@@ -157,18 +157,28 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 \newcommand{\refersec}[1]{\vref{#1}}  % beware possible rerun loop
 \newcommand{\referfol}[1]{\ref{#1} following}
 
-% Generate a live link in the document that gets indexed as well
-% Use like \livelink{chap:DWOPdup}{DW\_OP\_dup}
-\newcommand{\livelink}[2]{\hyperlink{#1}{#2}\index{#2}}
-% use when the index is different from the text and target.
-\newcommand{\livelinki}[3]{\hyperlink{#1}{#2}\index{#3}}
-% livetarg is the declaration that is the target of livelinks.
-\newcommand{\livetarg}[2]{\hypertarget{#1}{#2}\index{#2}}
-% When we want the index entry to look different from the name.
-\newcommand{\livetargi}[3]{\hypertarget{#1}{#2}\index{#3}}
+% Generate a hyper link in the document that gets indexed as well
+% Use like \hyperlink{chap:DWOPdup}{DW\_OP\_dup}
+%          \hypertarget{chap:DWOPdup}{DW\_OP\_dup}
+% Suffix x means index the second parameter in addition to using as text
+% Suffix i means index the third parameter in addition to using the second as text
+%
+\newcommand{\hyperlinkx}[2]{\hyperlink{#1}{#2}\index{#2}}
+% Use when the index is different from the text and target.
+\newcommand{\hyperlinki}[3]{\hyperlink{#1}{#2}\index{#3}}
+% hypertarg is the declaration that is the target of hyperlinks.
+\newcommand{\hypertargetx}[2]{\hypertarget{#1}{#2}\index{#2}}
+% Use when we want the index entry to look different from the name.
+\newcommand{\hypertargeti}[3]{\hypertarget{#1}{#2}\index{#3}}
 
-\newcommand{\thirtytwobitdwarfformat}[1][]{\livelink{datarep:xxbitdwffmt}{32-bit DWARF format}}
-\newcommand{\sixtyfourbitdwarfformat}[1][]{\livelink{datarep:xxbitdwffmt}{64-bit DWARF format}}
+% Temporary...
+\newcommand{\livelink} {\hyperlinkx}
+\newcommand{\livelinki}{\hyperlinki}
+\newcommand{\livetarg} {\hypertargetx}
+\newcommand{\livetargi}{\hypertargeti}
+
+\newcommand{\thirtytwobitdwarfformat}[1][]{\hyperlinkx{datarep:xxbitdwffmt}{32-bit DWARF format}}
+\newcommand{\sixtyfourbitdwarfformat}[1][]{\hyperlinkx{datarep:xxbitdwffmt}{64-bit DWARF format}}
 
 \newcommand{\dash}{\nobreakdash-\hspace{0pt}}  % So we handle dashes ok.
 

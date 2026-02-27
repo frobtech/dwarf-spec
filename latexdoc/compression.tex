@@ -333,10 +333,11 @@ normally not usable and
 \DWFORMrefaddr{} is not necessary
 for a local label.)}
 
-
-\subsubsection{Use of \addtoindex{DW\_TAG\_compile\_unit} versus
+\needlines{6}
+\bb
+\subsubsection{\addtoindex{DW\_TAG\_compile\_unit} and
 \addtoindex{DW\_TAG\_partial\_unit}}
-
+\eb
 A \addtoindex{section group} compilation unit that uses
 \DWTAGcompileunit{}
 is like any other compilation unit, in that its contents
@@ -371,9 +372,9 @@ unit.
 A \DWTAGpartialunit{} entry may have, as appropriate, any of
 the attributes assigned to a \DWTAGcompileunit.
 
-
-\subsubsection{Use of DW\_TAG\_imported\_unit}
-
+\bb
+\subsubsection{DW\_TAG\_imported\_unit}
+\eb
 A \DWTAGimportedunit{} debugging information entry has an
 \DWATimport{} attribute referencing a \DWTAGcompileunit{} or
 \DWTAGpartialunit{} debugging information entry.
@@ -388,9 +389,9 @@ information entry to specify that the
 of the
 \DWTAGimportedunit{} entry.
 
-
-\subsubsection{Use of DW\_FORM\_ref\_addr}
-
+\bb
+\subsubsection{DW\_FORM\_ref\_addr}
+\eb
 Use
 \DWFORMrefaddr{} to reference from one compilation
 unit's debugging information entries to those of another
@@ -1399,7 +1400,7 @@ into non-section group
 sections such as the base object file
 \dotdebuginfo{} section.
 
-\subsection{Eliminating function duplication}
+\subsection{Eliminating Function Duplication}
 \label{app:eliminatingfunctionduplication}
 
 
@@ -1446,14 +1447,14 @@ Each function is given a compilation unit and a section
 group. Each such compilation unit is complete, with its own
 text, data, and DWARF sections.
 
-There will also be a compilation unit that has the file\dash level
-declarations and definitions. Other per\dash function compilation
+There will also be a compilation unit that has the file-level
+declarations and definitions. Other per-function compilation
 unit DWARF information (\dotdebuginfo{}) points to this common
-file\dash level compilation unit using
+file-level compilation unit using
 \DWTAGimportedunit.
 
 Section groups can use \DWFORMrefaddr{} and internal labels
-(section\dash relative relocations) to refer to the main object
+(section-relative relocations) to refer to the main object
 file sections, as the
 \addtoindexx{section group}
 section groups here are either deleted
@@ -1462,7 +1463,7 @@ of a group from some other compilation being used in place
 of one of these groups.
 
 
-\subsection{Inlining and out-of-line-instances}
+\subsection{Inlining and Out-of-Line Instances}
 \label{app:inliningandoutoflineinstances}
 
 Abstract instances

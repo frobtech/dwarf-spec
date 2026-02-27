@@ -2098,11 +2098,10 @@ are not specific to the concrete instance (but present in
 the abstract instance) and need include only attributes that
 are specific to the concrete instance (but omitted in the
 abstract instance). In place of these omitted attributes,
-each\hypertarget{chap:DWATabstractorigininlineinstance}{}
-concrete inlined instance entry has a
-\addtoindexx{abstract origin attribute}
-\DWATabstractoriginDEFN{}
-attribute that may be used to obtain the missing information
+each concrete inlined instance entry has a \DWATabstractoriginDEFN{}
+\livetargi{chap:DWATabstractorigininlineinstance}{attribute}
+    {abstract origin attribute}
+that may be used to obtain the missing information
 (indirectly) from the associated abstract instance entry. The
 value of the abstract origin attribute is a reference to the
 associated abstract instance entry.
@@ -2141,7 +2140,7 @@ it contains only a
 \addtoindexx{abstract origin attribute}
 \DWATabstractorigin{} attribute and either
 has no children, or its children are omitted. Such entries
-would provide no useful information. In C\dash like languages,
+would provide no useful information. In \C-like languages,
 such entries frequently include types, including structure,
 union, class, and interface types; and members of types. If any
 entry within a concrete inlined instance tree needs to refer
@@ -2187,44 +2186,40 @@ Under some conditions, compilers may need to generate concrete
 executable instances of inlined subroutines other than at
 points where those subroutines are actually called. Such
 concrete instances of inlined subroutines are referred to as
-\doublequote{concrete out\dash of\dash line instances.}
+\doublequote{concrete out-of-line instances.}
 
 \textit{In \addtoindex{C++}, for example,
 taking the address of a function declared
 to be inline can necessitate the generation of a concrete
-out\dash of\dash line instance of the given function.}
+out-of-line instance of the given function.}
 
 The DWARF representation of a concrete out-of-line instance
 of an inlined subroutine is essentially the same as for a
 concrete inlined instance of that subroutine (as described in
 the preceding section). The representation of such a concrete
-% It is critical that the hypertarget and livelink be
-% separated to avoid problems with latex.
-out-of-line
-\addtoindexx{abstract origin attribute}
-instance
-\hypertarget{chap:DWATabstractoriginoutoflineinstance}{}
+out-of-line instance
+\livetarg{chap:DWATabstractoriginoutoflineinstance}{}
 makes use of
-\DWATabstractorigin{}
+\DWATabstractorigin{}\addtoindexx{abstract origin attribute}
 attributes in exactly the same way as they are used for
 a concrete inlined instance (that is, as references to
 corresponding entries within the associated abstract instance
 tree).
 
 The differences between the DWARF representation of a
-concrete out\dash of\dash line instance of a given subroutine and the
+concrete out-of-line instance of a given subroutine and the
 representation of a concrete inlined instance of that same
 subroutine are as follows:
 \begin{enumerate}[1. ]
-\item  The root entry for a concrete out\dash of\dash line instance
+\item  The root entry for a concrete out-of-line instance
 of a given inlined subroutine has the same tag as does its
 associated (abstract) inlined subroutine entry (that is, tag
 \DWTAGsubprogram{} rather than \DWTAGinlinedsubroutine).
 
-\item The root entry for a concrete out\dash of\dash line instance tree
+\item The root entry for a concrete out-of-line instance tree
 is normally owned by the same parent entry that also owns
 the root entry of the associated abstract instance. However,
-it is not required that the abstract and out\dash of\dash line instance
+it is not required that the abstract and out-of-line instance
 trees be owned by the same parent entry.
 
 \end{enumerate}
