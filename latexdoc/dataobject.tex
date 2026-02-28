@@ -5,7 +5,7 @@ This section presents the debugging information entries that
 describe individual data objects: variables, parameters and
 constants, and lists of those objects that may be grouped in
 a single declaration, such as a
-\livelink{chap:commonblockentry}{common block}.
+\hyperlinkx{chap:commonblockentry}{common block}.
 
 \section{Data Object Entries}
 \label{chap:dataobjectentries}
@@ -37,7 +37,7 @@ zero byte.
 
 \item \hypertarget{chap:DWATexternalexternalvariable}{}
 A \DWATexternalDEFN{} attribute,\addtoindexx{external attribute}
-which is a \livelink{chap:classflag}{flag}, if the name
+which is a \hyperlinkx{chap:classflag}{flag}, if the name
 of a variable is visible outside of its enclosing compilation
 unit.
 
@@ -49,7 +49,7 @@ non-external variable entries.}
 
 \item A \DWATdeclaration{} attribute,
 \addtoindexx{declaration attribute}
-which is a \livelink{chap:classflag}{flag} that
+which is a \hyperlinkx{chap:classflag}{flag} that
 indicates whether this entry represents a non-defining
 declaration of an object.
 
@@ -91,7 +91,7 @@ constant or formal parameter.
 \item If the variable entry represents the defining declaration
 for a C++ static data member of a structure, class or union,
 the entry has a \DWATspecification{} attribute, whose value is a
-\livelink{chap:classreference}{reference} to the debugging information
+\hyperlinkx{chap:classreference}{reference} to the debugging information
 entry representing the declaration of this data member. The referenced
 entry also has the tag \DWTAGvariable{}
 and will be a child of some class, structure or union type entry.
@@ -115,7 +115,7 @@ type of the data member whose definition they represent.
 \item \hypertarget{chap:DWATvariableparameternonconstantparameterflag}{}
 A \DWATvariableparameterDEFN{}
 attribute\addtoindexx{variable parameter attribute},
-which is a \livelink{chap:classflag}{flag},
+which is a \hyperlinkx{chap:classflag}{flag},
 if a formal parameter entry represents a parameter whose
 value in the calling function may be modified by the callee.
 The absence of this attribute implies that the parameter\textquoteright s
@@ -123,7 +123,7 @@ value in the calling function cannot be modified by the callee.
 
 \item \hypertarget{chap:DWATisoptionaloptionalparameter}{}
 A \DWATisoptionalDEFN{} attribute,\addtoindexx{is optional attribute}
-which is a \livelink{chap:classflag}{flag}, if a
+which is a \hyperlinkx{chap:classflag}{flag}, if a
 parameter entry represents an \addtoindex{optional parameter}.
 
 \item \hypertarget{chap:DWATdefaultvaluedefaultvalueofparameter}{}
@@ -261,8 +261,8 @@ Section \refersec{chap:linkagenames}.
 \section{Common Block Entries}
 \label{chap:commonblockentries}
 A Fortran
-\livetargi{chap:fortrancommonblock}{common}{Fortran!common block}
-\livetargi{chap:commonblockentry}{block}{common block entry}
+\hypertargeti{chap:fortrancommonblock}{common}{Fortran!common block}
+\hypertargeti{chap:commonblockentry}{block}{common block entry}
 may
 \addtoindexx{Fortran!common block}
 be described by a debugging information entry with the
@@ -271,7 +271,7 @@ tag \DWTAGcommonblockTARG.
 The common \nolink{block}
 entry has a \DWATname{} attribute\addtoindexx{name attribute}
 whose value is a null-terminated string containing the
-\livetargi{chap:commonblockreferenceattribute}{common block}{common block reference attribute}
+\hypertargeti{chap:commonblockreferenceattribute}{common block}{common block reference attribute}
 name. It may also have a \DWATlinkagename{} attribute as described
 in Section \refersec{chap:linkagenames}.
 
@@ -320,7 +320,7 @@ Each namelist item entry contains a
 \addtoindexx{namelist item attribute}
 whose
 \addtoindexx{namelist item entry}
-value is a \livelink{chap:classreference}{reference} to the debugging
+value is a \hyperlinkx{chap:classreference}{reference} to the debugging
 information entry representing the declaration of the item
 whose name appears in the namelist.
 
@@ -336,7 +336,7 @@ A \DWATlocation{} attribute, whose value describes the location of
 the vtable.
 \item
 A \DWATvtablefortype{}
-\livetargi{chap:DWATvtablefortypereference}{type corresponding to a vtable}
+\hypertargeti{chap:DWATvtablefortypereference}{type corresponding to a vtable}
 attribute, which is a reference to the debugging
 information entry for the associated type.
 \item

@@ -137,7 +137,7 @@ not appear in DWARF debugging information.
 \label{datarep:initiallengthvalues}
 \addtoindexx{reserved values!initial length}
 
-An \livetarg{datarep:initiallengthvalues}{initial length} field
+An \hypertargetx{datarep:initiallengthvalues}{initial length} field
 \addtoindexx{initial length field|see{initial length}}
 is one of the fields that occur at the beginning
 of those DWARF sections that have a header
@@ -1169,7 +1169,7 @@ All unit headers have the same initial three fields: \HFNinitiallength, \HFNvers
 \label{datarep:compilationunitheader}
 \begin{enumerate}[1. ]
 
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte
 \addtoindexx{initial length}
 unsigned integer representing the length
@@ -1207,7 +1207,7 @@ an address on the target architecture.
 \db
 
 \needlines{7}
-\item \HFNdebugabbrevoffset{} (\livelink{datarep:sectionoffsetlength}{section offset}) \\
+\item \HFNdebugabbrevoffset{} (\hyperlinkx{datarep:sectionoffsetlength}{section offset}) \\
 A
 \addtoindexx{section offset!in .debug\_info header}
 4-byte or 8-byte unsigned offset into the \dotdebugabbrev{}
@@ -1224,7 +1224,7 @@ in the \sixtyfourbitdwarfformat, this is an 8-byte unsigned length
 \label{datarep:skeletonandfullcompilationunitheaders}
 \begin{enumerate}[1. ]
 
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte
 \addtoindexx{initial length}
 unsigned integer representing the length
@@ -1261,7 +1261,7 @@ A 1-byte unsigned integer representing the size in bytes of
 an address on the target architecture.
 \db
 
-\item \HFNdebugabbrevoffset{} (\livelink{datarep:sectionoffsetlength}{section offset}) \\
+\item \HFNdebugabbrevoffset{} (\hyperlinkx{datarep:sectionoffsetlength}{section offset}) \\
 A
 \addtoindexx{section offset!in .debug\_info header}
 4-byte or 8-byte unsigned offset into the
@@ -1292,7 +1292,7 @@ placed in its own \addtoindex{type unit}, within the
 \dotdebuginfo{} section,
 consists of the following information:
 \begin{enumerate}[1. ]
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte unsigned integer
 \addtoindexx{initial length}
 representing the length
@@ -1325,7 +1325,7 @@ an address on the target architecture.
 \db
 
 \needlines{6}
-\item \HFNdebugabbrevoffset{} (\livelink{datarep:sectionoffsetlength}{section offset}) \\
+\item \HFNdebugabbrevoffset{} (\hyperlinkx{datarep:sectionoffsetlength}{section offset}) \\
 A
 \addtoindexx{section offset!in .debug\_info header}
 4-byte or 8-byte unsigned offset into the
@@ -1348,7 +1348,7 @@ the primary type contained in this
 \addtoindex{type unit} uses this value.}
 
 \needlines{8}
-\item \HFNtypeoffset{} (\livelink{datarep:sectionoffsetlength}{section offset}) \\
+\item \HFNtypeoffset{} (\hyperlinkx{datarep:sectionoffsetlength}{section offset}) \\
 A 4-byte or 8-byte unsigned offset
 \addtoindexx{section offset!in .debug\_info header}
 relative to the beginning
@@ -1694,7 +1694,7 @@ Table \referfol{tab:attributeencodings}.
 \DWAThighpc			&0x12	&\CLASSaddress,
 							\CLASSconstant
 								\addtoindexx{high PC attribute}  \\
-%\DWATlanguage&0x13&\livelink{chap:classconstant}{constant}
+%\DWATlanguage&0x13&\hyperlinkx{chap:classconstant}{constant}
 %            \addtoindexx{language attribute}  \\
 \bbeb
 \textit{Reserved}	&0x13\footnote{Code 0x13 is reserved to allow
@@ -2104,7 +2104,7 @@ the purpose and general usage of each class):
 \begin{itemize}
 
 \item \CLASSaddress \\
-\livetarg{datarep:classaddress}{}
+\hypertargetx{datarep:classaddress}{}
 Represented as 
 \bb
 one of:
@@ -2140,7 +2140,7 @@ the above forms, and an offset, using one of the constant forms.
 
 \needlines{5}
 \item \CLASSaddrptr \\
-\livetarg{datarep:classaddrptr}{}
+\hypertargetx{datarep:classaddrptr}{}
 This is an offset into the \dotdebugaddr{} section (\DWFORMsecoffset). It
 consists of an offset from the beginning of the \dotdebugaddr{} section to the
 beginning of the list of machine addresses information for the
@@ -2153,7 +2153,7 @@ format, it is an 8-byte unsigned value (see Section
 
 \needlines{6}
 \item \CLASSblock \\
-\livetarg{datarep:classblock}{}
+\hypertargetx{datarep:classblock}{}
 Blocks come in four forms:
 \begin{itemize}
 \item
@@ -2179,7 +2179,7 @@ of relocated (or relocatable) addresses, references to other
 debugging information entries or data bytes.
 
 \item \CLASSconstant \\
-\livetarg{datarep:classconstant}{}
+\hypertargetx{datarep:classconstant}{}
 There are eight forms of constants. There are fixed length
 constant data forms for one-, two-, four-, eight- and sixteen-byte values
 (respectively,
@@ -2222,7 +2222,7 @@ unsigned integers respectively, rather than
 
 \needlines{8}
 \item \CLASSflag \\
-\livetarg{datarep:classflag}{}
+\hypertargetx{datarep:classflag}{}
 A flag \addtoindexx{flag class}
 is represented explicitly as a single byte of data
 (\DWFORMflagTARG) or implicitly (\DWFORMflagpresentTARG). In the
@@ -2234,7 +2234,7 @@ no value is encoded in the debugging information entry itself.
 
 \needlines{4}
 \item \CLASSlineptr \\
-\livetarg{datarep:classlineptr}{}
+\hypertargetx{datarep:classlineptr}{}
 This is an offset into
 \addtoindexx{section offset!in class lineptr value}
 the
@@ -2259,7 +2259,7 @@ from \DWARFVersionV{} was split into two classes: \CLASSlocexpr{}
 and \CLASSvalexpr.}
 \\
 \eb
-\livetarg{datarep:classlocexpr}{}
+\hypertargetx{datarep:classlocexpr}{}
 A DWARF
 \bb
 expression that evaluates to a location
@@ -2274,7 +2274,7 @@ containing the location expression.
 
 \needlines{10}
 \item \CLASSloclist \\
-\livetarg{datarep:classloclist}{}
+\hypertargetx{datarep:classloclist}{}
 \bb
 A location list (see Section \refersec{chap:locationlists}).
 \eb
@@ -2306,7 +2306,7 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 
 \needlines{8}
 \item \CLASSloclistsptr \\
-\livetarg{datarep:classloclistsptr}{}
+\hypertargetx{datarep:classloclistsptr}{}
 This is an offset into the \dotdebugloclists{} section (\DWFORMsecoffset).
 The operand consists of a byte
 offset\addtoindexx{section offset!in class loclistsptr}
@@ -2318,7 +2318,7 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 (see Section \refersec{datarep:32bitand64bitdwarfformats}).
 
 \item \CLASSmacptr \\
-\livetarg{datarep:classmacptr}{}
+\hypertargetx{datarep:classmacptr}{}
 This is an
 \addtoindexx{section offset!in class macptr value}
 offset into the
@@ -2336,7 +2336,7 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 
 \needlines{8}
 \item \CLASSrnglist \\
-\livetarg{datarep:classrnglist}{}
+\hypertargetx{datarep:classrnglist}{}
 This is represented as either:
 \begin{itemize}
 \item
@@ -2364,7 +2364,7 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 
 \needlines{4}
 \item \CLASSrnglistsptr \\
-\livetarg{datarep:classrnglistsptr}{}
+\hypertargetx{datarep:classrnglistsptr}{}
 This is an offset\addtoindexx{section offset!in class rnglistsptr}
 into the \dotdebugrnglists{} section (\DWFORMsecoffset).
 It consists of a byte offset from the beginning of the
@@ -2378,7 +2378,7 @@ format, it is an 8-byte unsigned value (see Section
 
 \needlines{8}
 \item \CLASSreference \\
-\livetarg{datarep:classreference}{}
+\hypertargetx{datarep:classreference}{}
 There are four types of reference.\addtoindexx{reference class}
 \begin{itemize}
 \item
@@ -2464,7 +2464,7 @@ header.}
 
 \needlines{4}
 \item \CLASSstring \\
-\livetarg{datarep:classstring}{}
+\hypertargetx{datarep:classstring}{}
 A string is a sequence of contiguous non\dash null bytes followed by
 one null byte.
 \addtoindexx{string class}
@@ -2546,7 +2546,7 @@ not. However, the UTF\dash 8 representation is strongly recommended.}
 
 \needlines{4}
 \item \CLASSstroffsetsptr \\
-\livetarg{datarep:classstroffsetsptr}{}
+\hypertargetx{datarep:classstroffsetsptr}{}
 This is an offset into the \dotdebugstroffsets{} section
 (\DWFORMsecoffset). It consists of an offset from the beginning of the
 \dotdebugstroffsets{} section to the
@@ -2568,7 +2568,7 @@ Class exprloc\addtoindexx{exprloc (obsolete)}
 from \DWARFVersionV{} was split into two classes: \CLASSlocexpr{}
 and \CLASSvalexpr.}
 \\
-\livetarg{datarep:classvalexpr}{}
+\hypertargetx{datarep:classvalexpr}{}
 A DWARF expression that evaluates to a value
 (see Section \refersec{chap:valuesandlocations}).
 This is represented as an \ULEB{} length,
@@ -2579,7 +2579,7 @@ containing the expression.
 \needlines{6}
 \bb
 \item \CLASSvallist \footnote{Class \CLASSvalexpr{} is new in \DWARFVersionVI.} \\
-\livetarg{datarep:classvallist}{}
+\hypertargetx{datarep:classvallist}{}
 A value list (see Section \refersec{chap:valuelists}).
 This class has the same representation as class \CLASSloclist.
 
@@ -3931,7 +3931,7 @@ contribution
 \eb
 begins with a header containing:
 \begin{enumerate}[1. ]
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte length containing the length of
 the set of entries for this compilation unit, not
 including the length field itself
@@ -3984,7 +3984,7 @@ Each
 \eb
 begins with a header containing:
 \begin{enumerate}[1. ]
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte length containing the length of
 the set of entries for this compilation unit, not
 including the length field itself
@@ -4039,7 +4039,7 @@ contribution
 \eb
 begins with a header containing:
 \begin{enumerate}[1. ]
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte length containing the length of
 the set of entries for this compilation unit, not
 including the length field itself
@@ -4119,7 +4119,7 @@ contribution
 \eb
 begins with a header containing:
 \begin{enumerate}[1. ]
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 A 4-byte or 12-byte length containing the length of
 the set of entries for this compilation unit, not
 including the length field itself
@@ -4307,7 +4307,7 @@ only compare two type signatures to check for equality.}
 
 \needlines{4}
 The type signature for a type T0 is formed from the
-\MDfive{}\footnote{\livetarg{def:MDfive}{MD5} Message Digest Algorithm,
+\MDfive{}\footnote{\hypertargetx{def:MDfive}{MD5} Message Digest Algorithm,
 R.L. Rivest, RFC 1321, April 1992}
 digest of a flattened description of the type. The flattened
 description of the type is a byte sequence derived from the

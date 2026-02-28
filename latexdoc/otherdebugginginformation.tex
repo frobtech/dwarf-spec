@@ -813,7 +813,7 @@ consists of the eight parts described in the following sections.
 The section header contains the following fields:
 \begin{enumerate}[1. ]
 
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length}) \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length}) \\
 The length of this contribution to the name index section,
 not including the length field itself
 \bb
@@ -1481,7 +1481,7 @@ The line number program for each compilation unit begins with
 a header containing the following fields in order:
 
 \begin{enumerate}[1. ]
-\item \HFNunitlength{} (\livelink{datarep:initiallengthvalues}{initial length})  \\
+\item \HFNunitlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length})  \\
 The size in bytes of the line number information for this
 compilation unit, not including the length field itself
 (see Section \refersec{datarep:initiallengthvalues}).
@@ -2961,7 +2961,7 @@ among many Frame Description Entries. There is at least one
 CIE in every non-empty \dotdebugframe{} section. A CIE contains
 the following fields, in order:
 \begin{enumerate}[1. ]
-\item \HFNlength{} (\livelink{datarep:initiallengthvalues}{initial length})  \\
+\item \HFNlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length})  \\
 A constant that gives the number of bytes of the CIE structure,
 not including the length field itself
 (see Section \refersec{datarep:initiallengthvalues}).
@@ -3063,7 +3063,7 @@ match the length value above.
 \needlines{5}
 An FDE contains the following fields, in order:
 \begin{enumerate}[1. ]
-\item \HFNlength{} (\livelink{datarep:initiallengthvalues}{initial length})  \\
+\item \HFNlength{} (\hyperlinkx{datarep:initiallengthvalues}{initial length})  \\
 A constant that gives the number of bytes of the header and
 instruction stream for this function, not including the length
 field itself
@@ -3493,7 +3493,7 @@ is complete.
 calling address, but that need not be the case, especially if
 the producer knows in some way the call never will return. The
 context of the 'return address' might be on a different line,
-in a different lexical \livelink{chap:lexicalblock}{block},
+in a different lexical \hyperlinkx{chap:lexicalblock}{block},
 or past the end of the calling
 subroutine. If a consumer were to assume that it was in the
 same context as the calling address, the

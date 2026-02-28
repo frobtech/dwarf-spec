@@ -45,7 +45,7 @@ A base type entry has a
 attribute or a
 \addtoindexx{bit size attribute}
 \DWATbitsize{}\hypertarget{chap:DWATbitsizebasetypebitsize}{}
-attribute whose \livelink{chap:classconstant}{integer constant} value
+attribute whose \hyperlinkx{chap:classconstant}{integer constant} value
 (see Section \refersec{chap:byteandbitsizes})
 is the amount of storage needed to hold a value of the type.
 
@@ -65,7 +65,7 @@ the base type entry may also have a
 \addtoindexx{bit size attribute}
 \addtoindexx{data bit offset attribute}
 both of whose values are
-\livelink{chap:classconstant}{integer constant} values
+\hyperlinkx{chap:classconstant}{integer constant} values
 (see Section \refersec{chap:staticanddynamicvaluesofattributes}).
 The bit size
 attribute describes the actual size in bits used to represent
@@ -103,7 +103,7 @@ programming languages and are not discussed further.
 
 \bb
 For a type with simple encodings, the type entry may have a \DWATbias{} attribute
-\livetargi{chap:DWATbiassimpleencodingbias}{}{bias added to an encoded value}
+\hypertargeti{chap:DWATbiassimpleencodingbias}{}{bias added to an encoded value}
 whose value is an integer constant which is added to the encoded value to
 determine the value of an object of the type in the source program.
 If the \DWATbias{} is encoded using \DWFORMdatan{}, then the bias value
@@ -226,7 +226,7 @@ For\hypertarget{chap:DWATbinaryscalebinaryscalefactorforfixedpointtype}{}
 a data type with a binary scale factor, the fixed
 binary type entry has a \DWATbinaryscaleNAME{} attribute.
 The \DWATbinaryscaleDEFN{} attribute\addtoindexx{binary scale attribute}
-is an \livelink{chap:classconstant}{integer constant} value
+is an \hyperlinkx{chap:classconstant}{integer constant} value
 that represents the exponent of the base two scale factor to
 be applied to an instance of the type.  Zero scale puts the
 binary point immediately to the right of the least significant
@@ -318,10 +318,10 @@ attributes.
 A\hypertarget{chap:DWATdecimalsigndecimalsignrepresentation}{}
 \DWATdecimalsignDEFN{} attribute
 \addtoindexx{decimal sign attribute}
-is an \livelink{chap:classconstant}{integer constant} that
+is an \hyperlinkx{chap:classconstant}{integer constant} that
 conveys the representation of the sign of the decimal type
 (see Table \refersec{tab:decimalsignattributevalues}).
-Its \livelink{chap:classconstant}{integer constant} value is interpreted to
+Its \hyperlinkx{chap:classconstant}{integer constant} value is interpreted to
 mean that the type has a leading overpunch, trailing overpunch,
 leading separate or trailing separate sign representation or,
 alternatively, no sign at all.
@@ -370,7 +370,7 @@ digits on the left are not stored in an instance of the type.
 The\hypertarget{chap:DWATdigitcountdigitcountforpackeddecimalornumericstringtype}{}
 \DWATdigitcountDEFN{} attribute
 \addtoindexx{digit count attribute}
-is an \livelink{chap:classconstant}{integer constant}
+is an \hyperlinkx{chap:classconstant}{integer constant}
 value that represents the number of digits in an instance of
 the type.
 
@@ -531,7 +531,7 @@ the name of the modified type.
 
 Each of the type modifier entries has a
 \DWATtype{} attribute\addtoindexx{type attribute},
-whose value is a \livelink{chap:classreference}{reference}
+whose value is a \hyperlinkx{chap:classreference}{reference}
 to a debugging information entry
 describing a base type, a user-defined type or another type
 modifier.
@@ -546,7 +546,7 @@ pointer or \addtoindex{reference type}
 % Another instance of no-good-place-to-put-index entry.
 may have a
 \DWATaddressclassDEFN{}\addtoindexx{address class attribute}
-\livetargi{chap:DWATaddressclasspointerorreferencetypes}{attribute}
+\hypertargeti{chap:DWATaddressclasspointerorreferencetypes}{attribute}
                 {pointer or reference types}
 to describe how objects having the given pointer
 or reference type are dereferenced.
@@ -645,7 +645,7 @@ The typedef entry may also contain
 \addtoindexx{type attribute}
 a
 \DWATtype{} attribute whose
-value is a \livelink{chap:classreference}{reference}
+value is a \hyperlinkx{chap:classreference}{reference}
 to the type named by the typedef. If
 the debugging information entry for a typedef represents
 a declaration of the type that is not also a definition,
@@ -694,7 +694,7 @@ null-terminated string containing the array type name.
 
 \bb
 The array type may have a \DWATtensorDEFN{} attribute,
-\livetargi{chap:DWATtensorarraytype}{}{tensor (array) type}
+\hypertargeti{chap:DWATtensorarraytype}{}{tensor (array) type}
 which is a flag.
 If present, this attribute indicates that the entry describes a
 vector or matrix type. The array dimensions (see below) describe
@@ -705,7 +705,7 @@ The\hypertarget{chap:DWATorderingarrayrowcolumnordering}{}
 array type entry describing a multidimensional array may
 \addtoindexx{array!element ordering}
 have a \DWATorderingDEFN{} attribute whose
-\livelink{chap:classconstant}{integer constant} value is
+\hyperlinkx{chap:classconstant}{integer constant} value is
 interpreted to mean either row-major or column-major ordering
 of array elements. The set of values and their meanings
 for the ordering attribute are listed in
@@ -908,7 +908,7 @@ in the source program.
 
 A structure, union, or class type may have a \DWATexportsymbolsDEFN{}
 attribute\addtoindexx{export symbols (of structure, class or union) attribute}
-\livetarg{chap:DWATexportsymbolsofstructunionclass}{}
+\hypertargetx{chap:DWATexportsymbolsofstructunionclass}{}
 which indicates that all member names defined within
 the structure, union, or class may be referenced as if they were
 defined within the containing structure, union, or class.
@@ -948,7 +948,7 @@ of a structure, union or class member corresponding to a prior
 incomplete structure, union or class, the entry may have a
 \DWATspecification{} attribute
 \addtoindexx{specification attribute}
-whose value is a \livelink{chap:classreference}{reference} to
+whose value is a \hyperlinkx{chap:classreference}{reference} to
 the debugging information entry representing that incomplete
 declaration.
 
@@ -1259,7 +1259,7 @@ data member entry \addtoindexx{member entry (data)}
 may have a
 \addtoindexx{mutable attribute}
 \DWATmutableDEFN{} attribute,
-which is a \livelink{chap:classflag}{flag}.
+which is a \hyperlinkx{chap:classflag}{flag}.
 This attribute indicates whether the data
 member was declared with the mutable storage class specifier.
 
@@ -1352,7 +1352,7 @@ If the size of a data member is not the same as the size
 of the type given for the data member, the data member has
 either a \DWATbytesize\addtoindexx{byte size attribute}
 or a \DWATbitsize{} attribute\addtoindexx{bit size attribute} whose
-\livelink{chap:classconstant}{integer constant} value
+\hyperlinkx{chap:classconstant}{integer constant} value
 (see Section \refersec{chap:staticanddynamicvaluesofattributes})
 is the amount
 of storage needed to hold the value of the data member.
@@ -1448,7 +1448,7 @@ function, then that entry
 has
 \addtoindexx{object pointer attribute}
 a \DWATobjectpointerDEFN{} attribute
-whose value is a \livelink{chap:classreference}{reference}
+whose value is a \hyperlinkx{chap:classreference}{reference}
 to the formal parameter entry
 that corresponds to the object for which the function is
 called. 
@@ -1487,10 +1487,10 @@ object values on which the function can be invoked.}
 
 \needlines{6}
 The member function entry may have an \DWATreferenceDEFN{} attribute
-\livetarg{chap:DWATreferenceofnonstaticmember}{}
+\hypertargetx{chap:DWATreferenceofnonstaticmember}{}
 to indicate a non-static member function that can only be called on
 lvalue objects, or the \DWATrvaluereferenceDEFN{} attribute
-\livetarg{chap:DWATrvaluereferenceofnonstaticmember}{}
+\hypertargetx{chap:DWATrvaluereferenceofnonstaticmember}{}
 to indicate that it can only be called on prvalues and xvalues.
 
 \textit{The lvalue, prvalue and xvalue concepts are defined in the
@@ -1528,7 +1528,7 @@ constructor or destructor, and can affect overload resolution
 when used on other member functions.}
 
 If the member function entry has been declared as deleted,
-then that entry has a \DWATdeletedDEFN{}\livetarg{chap:DWATdeleteddef}{}
+then that entry has a \DWATdeletedDEFN{}\hypertargetx{chap:DWATdeleteddef}{}
 attribute.\addtoindexx{deleted attribute}
 
 \textit{In \addtoindex{C++}, a special member function may be
@@ -1540,7 +1540,7 @@ whether the default declaration is made inside or outside the
 class.}
 
 If the member function has been declared as defaulted,
-then the entry has a \DWATdefaultedDEFN{}\livetarg{chap:DWATdefaulteddef}{}
+then the entry has a \DWATdefaultedDEFN{}\hypertargetx{chap:DWATdefaulteddef}{}
 attribute\addtoindexx{defaulted attribute}
 whose integer constant value indicates whether, and if so,
 how, that member is defaulted. The possible values and
@@ -1631,7 +1631,7 @@ This entry has the form
 of a \addtoindexx{member entry (data)!as discriminant}
 structure data member entry. The variant part entry will
 have a \DWATdiscrDEFN{} attribute \addtoindexx{discriminant attribute}
-whose value is a \livelink{chap:classreference}{reference} to
+whose value is a \hyperlinkx{chap:classreference}{reference} to
 the member entry for the discriminant.
 
 If the variant part does not have a discriminant (tag field),
@@ -1672,7 +1672,7 @@ the variant entry may contain a
 \DWATdiscrlistDEFN{}
 attribute, whose value represents a list of discriminant
 values. This list is represented by any of the
-\livelink{chap:classblock}{block} forms and may contain a
+\hyperlinkx{chap:classblock}{block} forms and may contain a
 mixture of discriminant values and discriminant ranges.
 Each item on the list is prefixed with a discriminant value
 descriptor that determines whether the list item represents
@@ -1815,7 +1815,7 @@ semantics such that
 then the \addtoindex{enumeration type entry} may
 \addtoindexx{enum class|see{type-safe enumeration}}
 have a \DWATenumclassDEFN{}
-attribute, which is a \livelink{chap:classflag}{flag}.
+attribute, which is a \hyperlinkx{chap:classflag}{flag}.
 In a language that offers only
 one kind of enumeration declaration, this attribute is not
 required.
@@ -1923,7 +1923,7 @@ declaration may have
 \addtoindexx{prototyped attribute}
 a
 \DWATprototypedDEFN{} attribute, which is
-a \livelink{chap:classflag}{flag}.
+a \hyperlinkx{chap:classflag}{flag}.
 
 \needlines{4}
 Each debugging information entry owned by a subroutine
@@ -1984,7 +1984,7 @@ string type entry has a
 whose value is a null-terminated string containing the string type name.
 
 A string type entry may have a \DWATtypeDEFN{}
-\livetargi{chap:DWAATtypeofstringtype}{attribute}{type attribute!of string type entry}
+\hypertargeti{chap:DWAATtypeofstringtype}{attribute}{type attribute!of string type entry}
 describing how each character is encoded and is to be interpreted.
 The value of this attribute is a \CLASSreference{} to a
 \DWTAGbasetype{} base type entry.  If the attribute is absent,
@@ -2017,7 +2017,7 @@ whose value is either
 \bb
 (a)
 \eb
-a \livelink{chap:classreference}{reference}
+a \hyperlinkx{chap:classreference}{reference}
 (see Section \ref{chap:staticanddynamicvaluesofattributes})
 \bb
 to another debugging information entry that provides the
@@ -2135,7 +2135,7 @@ is the amount of storage needed to hold a value of the subrange type.
 The\hypertarget{chap:DWATthreadsscaledupcarrayboundthreadsscalfactor}{}
 subrange entry may have a
 \DWATthreadsscaledDEFN{} attribute\addtoindexx{threads scaled attribute},
-which is a \livelink{chap:classflag}{flag}.
+which is a \hyperlinkx{chap:classflag}{flag}.
 If present, this attribute indicates whether
 this subrange represents a \addtoindex{UPC} array bound which is scaled
 by the runtime \texttt{THREADS} value (the number of \addtoindex{UPC} threads in
@@ -2237,7 +2237,7 @@ The \addtoindexx{pointer to member} entry
 also\hypertarget{chap:DWATcontainingtypecontainingtypeofpointertomembertype}{}
 has a \DWATcontainingtypeDEFN{} attribute,
 \addtoindexx{containing type (of pointer) attribute}
-whose value is a \livelink{chap:classreference}{reference} to a debugging
+whose value is a \hyperlinkx{chap:classreference}{reference} to a debugging
 information entry for the class or structure to whose members
 objects of this type may point.
 
@@ -2541,7 +2541,7 @@ order.
 
 \section{Property Entries}
 \label{chap:propertyentries}
-\livetarg{chap:DWATpropertyforwardtoimplementation}{}
+\hypertargetx{chap:DWATpropertyforwardtoimplementation}{}
 \bb
 \textit{Object-oriented languages, such as \Pascal{} and \ObjC{},
 have properties, which are variable- or data member-like entities

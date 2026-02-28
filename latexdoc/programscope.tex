@@ -469,7 +469,7 @@ program but that case is not significant.
 \needlines{5}
 \item \hypertarget{chap:DWATbasetypesprimitivedatatypesofcompilationunit}{}
 A \DWATbasetypesDEFN{} attribute\addtoindexx{base types attribute}
-whose value is a \livelink{chap:classreference}{reference}.
+whose value is a \hyperlinkx{chap:classreference}{reference}.
 This attribute points to a debugging information entry
 representing another compilation unit.  It may be used
 to specify the compilation unit containing the base type
@@ -485,7 +485,7 @@ to interpret a type conversion to a base type correctly.}
 \item \hypertarget{chap:DWATuseUTF8compilationunitusesutf8strings}{}
 A \DWATuseUTFeightDEFN{} attribute,
 \addtoindexx{use UTF8 attribute}\addtoindexx{UTF-8}
-which is a \livelink{chap:classflag}{flag} whose
+which is a \hyperlinkx{chap:classflag}{flag} whose
 presence indicates that all strings (such as the names of
 declared entities in the source program, or filenames in the line number table)
 are represented using the UTF-8 representation.
@@ -494,7 +494,7 @@ are represented using the UTF-8 representation.
 \item%
 \hypertarget{chap:DWATmainsubprogramunitcontainingmainorstartingsubprogram}{}
 A \DWATmainsubprogramDEFN{} attribute,\addtoindexx{main subprogram attribute}
-which is a \livelink{chap:classflag}{flag},
+which is a \hyperlinkx{chap:classflag}{flag},
 whose presence indicates that the compilation unit contains a
 subprogram that has been identified as the starting
 subprogram of the program. If more than one compilation unit contains
@@ -608,7 +608,7 @@ the following attributes:
 
 \begin{enumerate}[1. ]
 
-\item \livetarg{chap:DWATdwonameforunit}{}
+\item \hypertargetx{chap:DWATdwonameforunit}{}
 A \DWATdwonameDEFN{} attribute
 \addtoindexx{split DWARF object file name attribute}
 whose value is a
@@ -1010,7 +1010,7 @@ debugging information entries describing program entities
 whose declarations occur in the namespace.
 
 A namespace may have a
-\DWATexportsymbolsDEFN{}\livetarg{chap:DWATexportsymbolsofnamespace}{}
+\DWATexportsymbolsDEFN{}\hypertargetx{chap:DWATexportsymbolsofnamespace}{}
 attribute\addtoindexx{export symbols attribute}
 \addtoindexx{inline namespace|see{\textit{also} export symbols attribute}}
 which is a \CLASSflag{} which
@@ -1025,7 +1025,7 @@ defined outside of the body of the namespace declaration,
 that type, variable, or function definition entry has a
 \DWATspecification{} attribute
 \addtoindexx{specification attribute}
-whose value is a \livelink{chap:classreference}{reference} to the
+whose value is a \hyperlinkx{chap:classreference}{reference} to the
 debugging information entry representing the declaration of
 the type, variable or function. Type, variable, or function
 entries with a
@@ -1093,7 +1093,7 @@ an overloaded entity is imported, there is one imported
 declaration entry for each overloading.
 Each imported declaration entry has a
 \DWATimportDEFN{} attribute,\addtoindexx{import attribute}
-whose value is a \livelink{chap:classreference}{reference} to the
+whose value is a \hyperlinkx{chap:classreference}{reference} to the
 debugging information entry representing the declaration that
 is being imported.
 
@@ -1121,7 +1121,7 @@ may be represented by an imported declaration entry
 with a name attribute whose value is
 a null-terminated string containing the alias name
 and a \DWATimportDEFN{} attribute
-whose value is a \livelink{chap:classreference}{reference} to the
+whose value is a \hyperlinkx{chap:classreference}{reference} to the
 applicable original namespace or namespace extension entry.}
 
 \textit{A \addtoindex{C++} using declaration may be represented
@@ -1170,7 +1170,7 @@ An
 imported module entry contains a
 \DWATimport{} attribute
 \addtoindexx{import attribute}
-whose value is a \livelink{chap:classreference}{reference}
+whose value is a \hyperlinkx{chap:classreference}{reference}
 to the module or namespace entry
 containing the definition and/or declaration entries for
 the entities that are to be imported into the context of the
@@ -1262,7 +1262,7 @@ represented by a debugging information entry with the
 tag \DWTAGimportedunitTARG.
 An imported unit entry contains a
 \DWATimportDEFN{} attribute\addtoindexx{import attribute}
-whose value is a \livelink{chap:classreference}{reference} to the
+whose value is a \hyperlinkx{chap:classreference}{reference} to the
 normal or partial compilation unit
 \bb
 entry
@@ -1316,7 +1316,7 @@ tag \DWTAGsubprogram{}\hypertarget{chap:DWATexternalexternalsubroutine}{}
 is visible outside of its containing
 compilation unit, that entry has a
 \DWATexternalDEFN{} attribute,\addtoindexx{external attribute}
-which is a \livelink{chap:classflag}{flag}.
+which is a \hyperlinkx{chap:classflag}{flag}.
 
 \textit{Additional attributes for functions that are members of a
 class or structure are described in
@@ -1344,7 +1344,7 @@ A subroutine entry may contain a
 \DWATcallingconventionDEFN{}
 \addtoindexx{calling convention attribute!for subprogram}
 attribute, whose value is an
-\livelink{chap:classconstant}{integer constant}. The set of
+\hyperlinkx{chap:classconstant}{integer constant}. The set of
 \addtoindexi{calling convention codes for subroutines}{calling convention codes!for subroutines}
 is given in Table \refersec{tab:callingconventioncodesforsubroutines}.
 
@@ -1406,7 +1406,7 @@ to a function declaration that includes parameter prototype information.
 A subprogram entry may have
 a\hypertarget{chap:DWATelementalelementalpropertyofasubroutine}{}
 \DWATelementalDEFN{} attribute,\addtoindexx{elemental attribute}
-which is a \livelink{chap:classflag}{flag}.
+which is a \hyperlinkx{chap:classflag}{flag}.
 The attribute indicates whether the subroutine
 or entry point was declared with the \doublequote{elemental} keyword
 or property.
@@ -1415,7 +1415,7 @@ A\hypertarget{chap:DWATpurepurepropertyofasubroutine}{}
 subprogram entry may have a
 \addtoindexx{pure attribute}
 \DWATpureDEFN{} attribute, which is
-a \livelink{chap:classflag}{flag}.
+a \hyperlinkx{chap:classflag}{flag}.
 The attribute indicates whether the subroutine was
 declared with the \doublequote{pure} keyword or property.
 
@@ -1423,14 +1423,14 @@ A\hypertarget{chap:DWATrecursiverecursivepropertyofasubroutine}{}
 subprogram entry may have a
 \addtoindexx{recursive attribute}
 \DWATrecursiveDEFN{} attribute, which
-is a \livelink{chap:classflag}{flag}.
+is a \hyperlinkx{chap:classflag}{flag}.
 The attribute indicates whether the subroutine
 or entry point was declared with the \doublequote{recursive} keyword
 or property.
 
 A subprogram entry may have a
 \DWATnoreturnDEFN{}
-\livetargi{chap:DWATnoreturnofsubprogram}{attribute}{noreturn attribute},
+\hypertargeti{chap:DWATnoreturnofsubprogram}{attribute}{noreturn attribute},
 which is a \CLASSflag. The attribute
 indicates whether the subprogram was declared with the \doublequote{noreturn} keyword or property
 indicating that the subprogram can be called, but will never return to its caller.
@@ -1462,7 +1462,7 @@ information provided by call site entries (see
 Section \refersec{chap:callsiteentries}) within the subprogram.
 
 The \DWATcallalltailcallsDEFN{}
-\livetargi{chap:DWATcallalltailcallsofasubprogram}{attribute}{all tail calls summary attribute}
+\hypertargeti{chap:DWATcallalltailcallsofasubprogram}{attribute}{all tail calls summary attribute}
 indicates that every tail call
 that occurs in the code for the subprogram is described by a
 \DWTAGcallsite{} entry.
@@ -1470,13 +1470,13 @@ that occurs in the code for the subprogram is described by a
 target subprograms.)
 
 The \DWATcallallcallsDEFN{}
-\livetargi{chap:DWATcallallcallsofasubprogram}{attribute}{all calls summary attribute}
+\hypertargeti{chap:DWATcallallcallsofasubprogram}{attribute}{all calls summary attribute}
 indicates that every non-inlined call
 (either a tail call or a normal call) that occurs in the code for the subprogram
 is described by a \DWTAGcallsite{} entry.
 
 The \DWATcallallsourcecallsDEFN{}
-\livetargi{chap:DWATcallallsourcecallsofasubprogram}{attribute}{all source calls summary attribute}
+\hypertargeti{chap:DWATcallallsourcecallsofasubprogram}{attribute}{all source calls summary attribute}
 indicates that every call that occurs in the
 code for the subprogram, including every call inlined into it, is described by either a
 \DWTAGcallsite{} entry or a \DWTAGinlinedsubroutine{} entry; further, any call
@@ -1559,7 +1559,7 @@ for the entry point.
 Subroutines and entry points may also have
 \bb
 a \DWATaddressclassDEFN{}\addtoindexx{address class attribute}
-\livetargi{chap:DWATaddressclasssubroutineorsubroutinetype}{}
+\hypertargeti{chap:DWATaddressclasssubroutineorsubroutinetype}{}
               {subroutine or subroutine type}
 attribute, if
 \eb
@@ -1598,8 +1598,8 @@ with the tag \DWTAGunspecifiedparametersTARG.
 The entry for a subroutine that includes a
 \addtoindex{Fortran}
 \addtoindexx{Fortran!common block}
-\livelink{chap:fortrancommonblock}{common}
-\livelink{chap:commonblockentry}{block}
+\hyperlinkx{chap:fortrancommonblock}{common}
+\hyperlinkx{chap:commonblockentry}{block}
 \addtoindexx{common block|see{Fortran common block}}
 has a child entry with the
 tag \DWTAGcommoninclusionTARG.
@@ -1607,7 +1607,7 @@ The\hypertarget{chap:commonreferencecommonblockusage}{}
 common inclusion entry has a
 \DWATcommonreferenceDEFN{} attribute
 \addtoindexx{common block reference attribute}
-whose value is a \livelink{chap:classreference}{reference}
+whose value is a \hyperlinkx{chap:classreference}{reference}
 to the debugging information entry
 for the common \nolink{block} being included
 (see Section \refersec{chap:commonblockentries}).
@@ -1746,7 +1746,7 @@ SIMD lane.}
 
 A subroutine that is implicitly vectorized may have a
 \DWATnumlanes{} attribute
-\livetargi{chap:DWATnumlanesofvectorization}{}{number of lanes attribute}
+\hypertargeti{chap:DWATnumlanesofvectorization}{}{number of lanes attribute}
 whose value describes the implicit
 vectorization factor and the corresponding number of lanes in
 the generated code. The value of this attribute is determined as
@@ -1792,7 +1792,7 @@ representing the subroutine that may throw this type. Each
 thrown type entry contains
 \addtoindexx{type attribute}
 a \DWATtype{} attribute, whose
-value is a \livelink{chap:classreference}{reference}
+value is a \hyperlinkx{chap:classreference}{reference}
 to an entry describing the type of the
 exception that may be thrown.
 
@@ -1866,7 +1866,7 @@ explicitly declared to be available for inline expansion or
 that was expanded inline implicitly by the compiler has a
 \addtoindexx{inline attribute}
 \DWATinlineDEFN{} attribute whose value is an
-\livelink{chap:classconstant}{integer constant}. The
+\hyperlinkx{chap:classconstant}{integer constant}. The
 set of values for the \DWATinline{} attribute is given in
 Table \refersec{tab:inlinecodes}.
 
@@ -2019,7 +2019,7 @@ may also have \DWATcallfileDEFN,
 \DWATcalllineDEFN{} and \DWATcallcolumnDEFN{} attributes,
 \addtoindexx{inlined call location attributes}
 each of whose
-value is an \livelink{chap:classconstant}{integer constant}.
+value is an \hyperlinkx{chap:classconstant}{integer constant}.
 These attributes represent the
 source file, source line number, and source column number,
 respectively, of the first character of the statement or
@@ -2044,7 +2044,7 @@ entry.
 An inlined subroutine entry may have
 a\hypertarget{chap:DWATconstexprcompiletimeconstantfunction}{}
 \DWATconstexprDEFN{} attribute,\addtoindexx{constant expression attribute}
-which is a \livelink{chap:classflag}{flag}
+which is a \hyperlinkx{chap:classflag}{flag}
 whose presence indicates that the
 subroutine has been evaluated as a compile\dash time constant. Such
 an entry may also have a \DWATconstvalue{} attribute,
@@ -2099,7 +2099,7 @@ the abstract instance) and need include only attributes that
 are specific to the concrete instance (but omitted in the
 abstract instance). In place of these omitted attributes,
 each concrete inlined instance entry has a \DWATabstractoriginDEFN{}
-\livetargi{chap:DWATabstractorigininlineinstance}{attribute}
+\hypertargeti{chap:DWATabstractorigininlineinstance}{attribute}
     {abstract origin attribute}
 that may be used to obtain the missing information
 (indirectly) from the associated abstract instance entry. The
@@ -2109,7 +2109,7 @@ associated abstract instance entry.
 If an entry within a concrete inlined instance tree contains
 attributes describing the
 \addtoindexx{declaration coordinates!in concrete instance}
-\livelink{chap:declarationcoordinates}{declaration coordinates}
+\hyperlinkx{chap:declarationcoordinates}{declaration coordinates}
 of that entry, then those attributes refer to the file, line
 and column of the original declaration of the subroutine,
 not to the point at which it was inlined. As a consequence,
@@ -2198,7 +2198,7 @@ of an inlined subroutine is essentially the same as for a
 concrete inlined instance of that subroutine (as described in
 the preceding section). The representation of such a concrete
 out-of-line instance
-\livetarg{chap:DWATabstractoriginoutoflineinstance}{}
+\hypertargetx{chap:DWATabstractoriginoutoflineinstance}{}
 makes use of
 \DWATabstractorigin{}\addtoindexx{abstract origin attribute}
 attributes in exactly the same way as they are used for
@@ -2450,7 +2450,7 @@ of a call.}
 \needlines{4}
 The call site entry may have a
 \DWATcallreturnpcDEFN{}\addtoindexx{call site return pc attribute}
-\livetargi{chap:DWATcallreturnpcofcallsite}{attribute}{call return pc attribute}
+\hypertargeti{chap:DWATcallreturnpcofcallsite}{attribute}{call return pc attribute}
 which is the return address after the call.
 The value of this attribute corresponds to the return address
 computed by call frame information in the called subprogram
@@ -2463,19 +2463,19 @@ be an address after the delay slot of the call.}
 
 The call site entry may have a
 \DWATcallpcDEFN{}\addtoindexx{call pc attribute}
-\livetargi{chap:DWATcallpcofcallsite}{attribute}{call pc attribute}
+\hypertargeti{chap:DWATcallpcofcallsite}{attribute}{call pc attribute}
 which is the address of the
 call-like instruction for a normal call or the jump-like
 instruction for a tail call.
 
 If the call site entry corresponds to a tail call, it has the
 \DWATcalltailcallDEFN{}\addtoindexx{call tail call attribute}
-\livetargi{chap:DWATcalltailcallofcallsite}{attribute}{call tail call attribute},
+\hypertargeti{chap:DWATcalltailcallofcallsite}{attribute}{call tail call attribute},
 which is a \CLASSflag.
 
 The call site entry may have a
 \DWATcalloriginDEFN{}\addtoindexx{call origin attribute}
-\livetargi{chap:DWATcalloriginofcallsite}{attribute}{call origin attribute}
+\hypertargeti{chap:DWATcalloriginofcallsite}{attribute}{call origin attribute}
 which is a \CLASSreference.  For direct calls or jumps where the called
 subprogram is known it is a reference to the called subprogram's debugging
 information entry.  For indirect calls it may be a reference to a
@@ -2485,7 +2485,7 @@ the subroutine pointer that is called.
 \needlines{4}
 The call site may have a
 \DWATcalltargetDEFN{}\addtoindexx{call target attribute}
-\livetargi{chap:DWATcalltargetofcallsite}{attribute}{call target attribute} which is
+\hypertargeti{chap:DWATcalltargetofcallsite}{attribute}{call target attribute} which is
 a DWARF expression.  For indirect calls or jumps where it is unknown at
 compile time which subprogram will be called the expression computes the
 address of the subprogram that will be called.
@@ -2496,7 +2496,7 @@ not use register or memory locations that might be clobbered by the call.}
 \needlines{4}
 The call site entry may have a
 \DWATcalltargetclobberedDEFN{}\addtoindexx{call target clobbered attribute}
-\livetargi{chap:DWATcalltargetclobberedofcallsite}{attribute}{call target clobbered attribute}
+\hypertargeti{chap:DWATcalltargetclobberedofcallsite}{attribute}{call target clobbered attribute}
 which is a DWARF expression.  For indirect calls or jumps where the
 address is not computable without use of registers or memory locations that
 might be clobbered by the call the \DWATcalltargetclobberedNAME{}
@@ -2506,7 +2506,7 @@ attribute is used instead of the \DWATcalltarget{} attribute.
 valid at the time the call or call-like transfer of control is executed.}
 
 The call site entry may have a \DWATtypeDEFN{}\addtoindexx{call type attribute}
-\livetargi{chap:DWATtypeofcallsite}{attribute}{type attribute!of call site entry}
+\hypertargeti{chap:DWATtypeofcallsite}{attribute}{type attribute!of call site entry}
 referencing a debugging information entry for the type of the called function.
 
 \textit{When \DWATcallorigin{} is present, \DWATtypeNAME{} is usually omitted.}
@@ -2515,9 +2515,9 @@ The call site entry may have
 \DWATcallfileDEFN{}\addtoindexx{call file attribute},
 \DWATcalllineDEFN{}\addtoindexx{call line attribute} and
 \DWATcallcolumnDEFN{}\addtoindexx{call column attribute}
-\livetargi{chap:DWATcallfileofcallsite}{attributes,}{call file attribute!of call site entry}
-\livetargi{chap:DWATcalllineofcallsite}{}{call line attribute!of call site entry}
-\livetargi{chap:DWATcallcolumnofcallsite}{}{call column attribute!of call site entry}
+\hypertargeti{chap:DWATcallfileofcallsite}{attributes,}{call file attribute!of call site entry}
+\hypertargeti{chap:DWATcalllineofcallsite}{}{call line attribute!of call site entry}
+\hypertargeti{chap:DWATcallcolumnofcallsite}{}{call column attribute!of call site entry}
 each of whose value is an integer constant.
 These attributes represent the source file, source line number, and source
 column number, respectively, of the first character of the call statement or
@@ -2532,7 +2532,7 @@ was called, rather they describe the coordinates of the call.}
 
 \bb
 The call site may have a \DWATalloctypeDEFN{}
-\livetargi{chap:DWATalloctypeatcallsite}{}{allocated type attribute!of call site entry}
+\hypertargeti{chap:DWATalloctypeatcallsite}{}{allocated type attribute!of call site entry}
 attribute referencing a debugging information entry for the type
 that the type-agnostic callee operates on when called from this call site. 
 In particular, if the callee's primary purpose is to allocate memory,
@@ -2564,7 +2564,7 @@ the contents of the stack register plus some offset).
 \needlines{4}
 Each \DWTAGcallsiteparameter{} entry may have a
 \DWATcallvalueDEFN{}\addtoindexx{call value attribute}
-\livetargi{chap:DWATcallvalueofcallparameter}{attribute}{call value attribute}
+\hypertargeti{chap:DWATcallvalueofcallparameter}{attribute}{call value attribute}
 which is a DWARF expression
 which when evaluated yields the value of the parameter at the time of the call.
 
@@ -2581,13 +2581,13 @@ For parameters passed by reference, where the code passes a pointer to
 a location which contains the parameter, or for reference type parameters,
 the \DWTAGcallsiteparameter{} entry may also have a
 \DWATcalldatalocationDEFN{}\addtoindexx{call data location attribute}
-\livetargi{chap:DWATcalldatalocationofcallparameter}{attribute}{call data location attribute}
+\hypertargeti{chap:DWATcalldatalocationofcallparameter}{attribute}{call data location attribute}
 whose value is a location
 \bb
 expression
 \eb
 and a \DWATcalldatavalueDEFN{}\addtoindexx{call data value attribute}
-\livetargi{chap:DWATcalldatavalueofcallparameter}{attribute}{call data value attribute}
+\hypertargeti{chap:DWATcalldatavalueofcallparameter}{attribute}{call data value attribute}
 whose value is a DWARF expression.  The \DWATcalldatalocationNAME{} attribute
 \addtoindexx{call data location attribute}
 describes where the referenced value lives during the call.  If it is just
@@ -2603,7 +2603,7 @@ virtually unwinding from the called function back to the caller.
 \needlines{4}
 Each call site parameter entry may also have a
 \DWATcallparameterDEFN{}\addtoindexx{call parameter attribute}
-\livetargi{chap:DWATcallparameterofcallparameter}{attribute}{call parameter attribute}
+\hypertargeti{chap:DWATcallparameterofcallparameter}{attribute}{call parameter attribute}
 which contains a reference to a \DWTAGformalparameter{} entry,
 \DWATtype{} attribute referencing the type of the parameter or
 \DWATname{} attribute describing the parameter's name.
@@ -2616,7 +2616,7 @@ found in Appendix \refersec{app:callsiteexamples}.}
 \label{chap:lexicalblockentries}
 
 \textit{A
-lexical \livetargi{chap:lexicalblock}{block}{lexical block}
+lexical \hypertargeti{chap:lexicalblock}{block}{lexical block}
 is
 \addtoindexx{lexical block}
 a bracketed sequence of source statements
@@ -2630,7 +2630,7 @@ A lexical \nolink{block} is represented by a debugging information
 entry with the
 tag \DWTAGlexicalblockTARG.
 
-The lexical \livetargi{chap:lexicalblockentry}{block}{lexical block entry}
+The lexical \hypertargeti{chap:lexicalblockentry}{block}{lexical block entry}
 entry may have
 either a \DWATlowpc{} and
 \DWAThighpc{} pair of
@@ -2746,8 +2746,8 @@ the with statement.
 \needlines{6}
 \section{Try and Catch Block Entries}
 \label{chap:tryandcatchblockentries}
-\livetarg{chap:tryandcatchblockentries}{}
-\textit{In \addtoindex{C++}, a \livelink{chap:lexicalblock}{lexical block} may be
+\hypertargetx{chap:tryandcatchblockentries}{}
+\textit{In \addtoindex{C++}, a \hyperlinkx{chap:lexicalblock}{lexical block} may be
 designated as a \doublequote{catch \nolink{block}.}
 A catch \nolink{block} is an exception handler that
 handles exceptions thrown by an immediately preceding
@@ -2755,11 +2755,11 @@ handles exceptions thrown by an immediately preceding
 A catch \nolink{block}
 designates the type of the exception that it can handle.}
 
-A \livetarg{chap:tryblock}{try block} is represented
+A \hypertargetx{chap:tryblock}{try block} is represented
 by a debugging information entry
 \addtoindexx{try block entry}
 with the tag \DWTAGtryblockTARG.
-A \livetarg{chap:catchblock}{catch block} is represented by
+A \hypertargetx{chap:catchblock}{catch block} is represented by
 a debugging information entry
 \addtoindexx{catch block entry}
 with the tag \DWTAGcatchblockTARG.
@@ -2851,7 +2851,7 @@ This value indicates the beginning of a \addtoindex{range list}
 \end{enumerate}
 
 \textit{For example, the scope of a variable may begin somewhere
-in the midst of a lexical \livelink{chap:lexicalblock}{block} in a
+in the midst of a lexical \hyperlinkx{chap:lexicalblock}{block} in a
 language that allows executable code in a
 \nolink{block} before a variable declaration, or where one declaration
 containing initialization code may change the scope of a
