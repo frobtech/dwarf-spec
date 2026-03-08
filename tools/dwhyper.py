@@ -279,6 +279,39 @@ def leadingalpha(s):
     len = m.end(0)
     out = s[0:len]
     return out
+leadingaone = re.compile(r'^[A-Za-z\\]*')
+# Use that fixed compiled search to
+# get the CLASS name.
+def leadingalphaone(s):
+    #global leadinga
+    #print("leadingalphaoneinput is ",s)
+    m = leadingaone.search(s)
+    len = m.end(0)
+    if int(len) < 2:
+        return  
+    out = s[0:len]
+    if out.startswith("\\DW"):
+        return
+    if out.startswith("\\HFN"):
+        return
+    if out.startswith("\\HFT"):
+        return
+    if out[0] == "\\":
+        print(out)
+    #print("leadingalphaone is ",m)
+
+#  Returns list of \ names in context, does not try to interpret them.
+#  Caller will interpret
+def findrefdef(l,f,linenum):
+    reflist = []
+    done = False
+    cur = l
+    while not done:
+        if len(cur) < 4:
+            break;
+    return reflist    
+        
+
 
 # Or \DWFORMaddrxNand{  (not \DWFORMaddrxNand) (just examples 
 # for implicit livelinki.
@@ -421,8 +454,37 @@ def check_class_data(count,line,f,linenum,linkclasses,linki,linkt):
             print("Error: Class",classname," is Unknown")
         line = rest
 
-# reading all but dwarfnamecmds.tex
-def matchlinks(f,linkclasses,linki,linkt):
+
+def doprintinitialword(l):
+    l2 = l.strip()
+    w = leadingalphaone(l2)
+
+# Just finding 
+def printinitialword(f):
+    try:    
+        file = open(f, "r",encoding="utf-8")
+    except IOError as message:
+        print("File could not be opened: ", f)
+        sys.exit(1)
+    linenum = 0 
+    #print("matchlinks, file ",f)
+    while 1:
+        try:
+            rec = file.readline() 
+        except EOFError:
+            break
+        if len(rec) < 1:
+            # eof
+            break
+        linenum = linenum + 1
+        l = rec.strip()
+        if l.startswith("%"):
+            continue
+        doprintinitialword(l)
+    return
+
+
+def matchlinks(f,linkclasses,linkref,linkdef):
     try:
         file = open(f, "r",encoding="utf-8")
     except IOError as message:
@@ -443,31 +505,25 @@ def matchlinks(f,linkclasses,linki,linkt):
         if l.startswith("%"):
             continue
         #print("data ",l)
-        clcounts = "\\CLASS"
-        llis = "\\livelinki"
-        llts = "\\livetargi"
-        classcount = l.count(clcounts) 
-        livelinkicount = l.count(llis)
-        livetargicount = l.count (llts)
-        #print(" matches class,linki,livetarg:",classcount,\
-        #    livelinkicount,livetargicount)
-        # If there are any \DW sorts of names then
-        # such are LINKs
 
-        if classcount:
-            check_class_data(classcount,l,f,linenum,\
-                linkclasses,linki,linkt)
-        
+        rdlist = findrefdef(l,f,linenum) 
+        if len(rdlist) < 1:
+            continue;
+
+        #if classcount:
+        #    check_class_data(classcount,l,f,linenum,\
+        #        linkclasses,linki,linkt)
+        #
         # Look for explicit livelinki
-        if livelinkicount:
-            check_linki(livelinkicount,l,f,linenum,\
-                linkclasses,linki,linkt)
+        #if livelinkicount:
+        #    check_linki(livelinkicount,l,f,linenum,\
+        #       linkclasses,linki,linkt)
         # Look for explicit livetargi
-        if livetargicount:
-            check_targi(livetargicount,l,f,linenum,\
-                linkclasses,linki,linkt)
+        #if livetargicount:
+        #    check_targi(livetargicount,l,f,linenum,\
+        #        linkclasses,linki,linkt)
 
-def  showmissing(linkclasses,linki,linkt):
+def showmissing(linkclasses,linki,linkt):
     linklist = []
     for s in linki.keys():
         (count,fname,lnum) = linki[s]
@@ -550,9 +606,9 @@ def read_all_args(debug):
     filelist2 = []
     baselist1 = []
     baselist2 = []
-    linkclasses    = {}
-    linki    = {}
-    linkt    = {}
+    linkclasses= {}
+    linkref    = {}
+    linkdef    = {}
     basetarg = ""
     if debug :
         baselist1 = ["hypercmds.tex"]
@@ -593,11 +649,12 @@ def read_all_args(debug):
     if len(filelist2) < 1:
         print("No files specified in filelist2, internal error.")
         sys.exit(1)
-    for f in filelist1:
-        readlinkclasses(f, linkclasses)
-    #for f in filelist2:
-    #    matchlinks(f,linkclasses,linki,linkt)
-    #showmissing(linkclasses,linki,linkt)
+    #for f in filelist1:
+    #    readlinkclasses(f, linkclasses)
+    for f in filelist2:
+        printinitialword(f); 
+    #    matchlinks(f,linkclasses,linkref,linkdef)
+    #showmissing(linkclasses,linkref,linkdef)
 
 if __name__ == "__main__":
     debug = False

@@ -1,14 +1,29 @@
 
+% just a reminder
+\expandafter\def\csname #1LINK\endcsname{\index{#2}\hyperlink{chap:#1}{#2}}
+\expandafter\def\csname #1TARG\endcsname{\index{#2|definition}\hypertarget{chap:#1}{\definition{#2}}}
+\expandafter\def\csname #1INDX\endcsname{\index{#2}}
+\expandafter\def\csname #1MARK\endcsname{\index{#2}\hypertarget{chap:#1}{}}
+\expandafter\def\csname #1NAME\endcsname{\index{#2}{#2}}
+\expandafter\def\csname #1DEFN\endcsname{\index{#2|definition}{\definition{#2}}}
+% Normal, as in \foo  becomes LINK
+% DEFN uninteresting 
+% NAME uninteresting 
+% INDX uninteresting
+% TARG is hypertarget, as is MARK
+% LINK is hyperlink
+
+
 \newcommand{\MDfive}{\hyperlinkx{def:MDfive}{MD5}}
 \newcommand{\CLASSaddress}      {\hyperlinki{chap:classaddress}{address}{address class}}
 \newcommand{\CLASSaddrptr}      {\hyperlinki{chap:classaddrptr}{addrptr}{addrptr class}}
 \newcommand{\CLASSblock}        {\hyperlinki{chap:classblock}{block}{block class}}
  \newcommand{\DWOPbregtwo}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg2}}            % Link, don't index... 
-        \newcommand{\DWOPbregthree}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg3}}          %
-        \newcommand{\DWOPbregfour}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg4}}           %
-        \newcommand{\DWOPbregfive}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg5}}           %
-        \newcommand{\DWOPbregeleven}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg11}}        %
-    \newcommand{\DWOPbregtwelve}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg12}}    %
+ \newcommand{\DWOPbregthree}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg3}}          %
+ \newcommand{\DWOPbregfour}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg4}}           %
+ \newcommand{\DWOPbregfive}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg5}}           %
+ \newcommand{\DWOPbregeleven}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg11}}        %
+ \newcommand{\DWOPbregtwelve}{\hyperlink{chap:DWOPbregn}{DW\_OP\_breg12}}    %
 
 \newcommand{\DWFORMaddrxNand} {\DWFORMaddrxone, \DWFORMaddrxtwo, \DWFORMaddrxthree{} and \DWFORMaddrxfour}
 \newcommand{\DWOPlittwo}{\hyperlink{chap:DWOPlitn}{DW\_OP\_lit2}}           % Link, don't index...
