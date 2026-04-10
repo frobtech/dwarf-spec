@@ -501,6 +501,11 @@ produced during the compilation of an application.}
 application, and is given the same name with a \doublequote{\texttt{.dwp}}
 extension.\addtoindexx{\texttt{.dwp} file extension}}
 
+\bb
+\textit{The package file also contains a \dotdebugdwp{} section with a
+unique DWP ID.}
+\eb
+
 \needlines{4}
 A DWARF package file is itself an object file, using the
 \addtoindexx{package files}
@@ -607,7 +612,7 @@ and is independent of the DWARF version number.
 The version number is \versiondotdebugcuindex.
 
 \bb
-\item \HFNoffsetsizeflag{} (\HFTuhalf) \\
+\item \HFNoffsetsizeflag{} (\HFTubyte) \\
 If the \HFNoffsetsizeflag{} is zero, the header is for a 32-bit
 DWARF format unit index section and all offsets and lengths
 are 4 bytes long; if it is one, the header is for a 64-bit
@@ -615,7 +620,9 @@ DWARF format unit index section and all offsets and lengths
 are 8 bytes long.
 \eb
 
-\item \HFNpadding{} (\HFTuhalf) \\
+\bb
+\item \HFNpadding{} (\HFTubyte) \\
+\eb
 Reserved to DWARF (must be zero).
 
 \needlines{4}
@@ -750,6 +757,48 @@ the package file.
 
 For an example, see Figure \refersec{fig:examplecuindexsection}.
 
+\needlines{6}
+\bb
+\subsubsection{Format of the \dotdebugdwp{} Section}
+\label{datarep:formatofthedotdebugdwpsection}
+Both the DWARF package file and the original application object
+file containing the skeleton units contain a \dotdebugdwp{}
+section that establishes the relationship between the object
+file containing the skeleton units and the DWARF package file
+containing the dwo units.
+
+The \dotdebugdwp{} section contains:
+\begin{enumerate}[1. ]
+\item \HFNversion{} (\HFTubyte) \\
+A 2-byte unsigned integer representing the version of the DWARF
+information for the DWARF package file.
+
+The value in this field is 6.
+
+\item \HFNispackage{} (\HFTubyte) \\
+A 1-byte unsigned integer, which contains the value 1 if it
+is in the DWARF package file that other executable or shared
+object files refer to, or 0 if it is an executable or shared
+object with skeleton units referring to a DWARF package file.
+
+\item \HFNdwpfilepath{} (null terminated file path string) \\
+If \HFNispackage{} is 0, this contains either an absolute
+file path for the DWARF package file, or a file path
+relative to the object file containing the \dotdebugdwp{} section.
+If \HFNispackage{} is 1, then \HFNdwpfilepath{}
+is not needed and must be an empty string (a single null byte).
+
+\item \HFNdwpidlen{} (\HFTuleb) \\
+Length of the following \HFNdwpid{} field; this value may be 0
+indicating no id is provided.
+
+\item \HFNdwpid{} (\HFTarrayofubyte) \\
+An implementation-defined integer constant value that provides
+unique identification of the package file.
+
+\end{enumerate}
+\eb
+
 \needlines{8}
 \subsection{DWARF Supplementary Object Files}
 \label{datarep:dwarfsupplemetaryobjectfiles}
@@ -788,19 +837,47 @@ shared object files refer to, or 0 if it is an executable or shared object
 referring to a \addtoindex{supplementary object file}.
 
 \needlines{4}
-\item \HFNsupfilename{} (null terminated filename string) \\
+\bb
+\item \HFNsupfilepath\footnote{\HFNsupfilepath{} is a new name replacing the
+name sup\_filename\addtoindexx{sup\_filename (obsolete)} used in \DWARFVersionV.}
+(null terminated filename string) \\
+\eb
 If \HFNissupplementary{} is 0, this contains either an absolute
-filename for the \addtoindex{supplementary object file}, or a filename
+\bb
+file path
+\eb for the \addtoindex{supplementary object file}, or a
+\bb
+file path
+\eb
 relative to the object file containing the \dotdebugsup{} section.
-If \HFNissupplementary{} is 1, then \HFNsupfilename{}
+If \HFNissupplementary{} is 1, then
+\bb
+\HFNsupfilepath{}
+\eb
 is not needed and must be an empty string (a single null byte).
 
 \needlines{4}
-\item \HFNsupchecksumlen{} (\ULEB{}) \\
-Length of the following \HFNsupchecksum{} field;
-this value can be 0 if no checksum is provided.
+\bb
+\item \HFNsupidlen{}\footnote{\HFNsupidlen{} is a new name replacing the
+name sup\_checksum\_len\addtoindexx{sup\_checksum\_len (obsolete)} used in \DWARFVersionV.}
+(\ULEB{}) \\
+\eb
+Length of the following
+\bb
+\HFNsupid{}
+\eb
+field;
+this value can be 0 if no
+\bb
+id
+\eb
+is provided.
 
-\item \HFNsupchecksum{} (array of \HFTubyte) \\
+\bb
+\item \HFNsupid\footnote{\HFNsupid{} is a new name replacing the
+name sup\_checksum\addtoindexx{sup\_checksum (obsolete)} used in \DWARFVersionV.}
+(array of \HFTubyte) \\
+\eb
 An implementation-defined integer constant value that
 provides unique identification of the supplementary file.
 
@@ -817,6 +894,7 @@ expressions
 or using loclistsptr
 form attributes must not be moved to a \addtoindex{supplementary object file}.
 
+\needlines{5}
 Executable or shared object file compilation units can use
 \DWTAGimportedunit{} with an
 \DWATimport{} attribute that uses form \DWFORMrefsupfour{} or \DWFORMrefsupeight{}

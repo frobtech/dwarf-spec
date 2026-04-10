@@ -869,6 +869,7 @@
 \newcommand{\dotdebugabbrev}{\addtoindex{\texttt{.debug\_abbrev}}}
 \newcommand{\dotdebugaddr}{\addtoindex{\texttt{.debug\_addr}}}
 \newcommand{\dotdebugaranges}{\addtoindex{\texttt{.debug\_aranges}}}		% Made obsolete in V6
+\newcommand{\dotdebugdwp}{\addtoindex{\texttt{.debug\_dwp}}}
 \newcommand{\dotdebugframe}{\addtoindex{\texttt{.debug\_frame}}}
 \newcommand{\dotdebuginfo}{\addtoindex{\texttt{.debug\_info}}}
 \newcommand{\dotdebugline}{\addtoindex{\texttt{.debug\_line}}}
@@ -990,6 +991,10 @@
 \newcommand{\HFNdirectoryformatcount}     {\addttindex{directory\_format\_count}}
 \newcommand{\HFNdirectoryformattable}     {\addttindex{directory\_format\_table}}
 \newcommand{\HFNdwoid}					  {\addttindex{dwo\_id}}
+\newcommand{\HFNdwoidlen}				  {\addttindex{dwo\_id\_len}}
+\newcommand{\HFNdwpid}					  {\addttindex{dwp\_id}}
+\newcommand{\HFNdwpidlen}				  {\addttindex{dwp\_id\_len}}
+\newcommand{\HFNdwpfilepath}			  {\addttindex{dwp\_filepath}}
 \newcommand{\HFNfilenameformatcount}      {\addttindex{file\_name\_format\_count}}
 \newcommand{\HFNfilenameformattable}      {\addttindex{file\_name\_format\_table}}
 \newcommand{\HFNfilenamescount}           {\addttindex{file\_names\_count}}
@@ -1001,6 +1006,7 @@
 \newcommand{\HFNinitiallength}            {\addttindex{initial\_length}}
 \newcommand{\HFNinitiallocation}          {\addttindex{initial\_location}}
 \newcommand{\HFNinstructions}             {\addttindex{instructions}}
+\newcommand{\HFNispackage}				  {\addttindex{is\_package}}
 \newcommand{\HFNissupplementary}		  {\addttindex{is\_supplementary}}
 \newcommand{\HFNlength}                   {\addttindex{length}}
 \newcommand{\HFNlinebase}                 {\addttindex{line\_base}}
@@ -1031,9 +1037,12 @@
 \newcommand{\HFNslotcount}				  {\addttindex{slot\_count}}
 \newcommand{\HFNstrformat}				  {\addttindex{str\_format}}
 \newcommand{\HFNstroffsets}				  {\addttindex{str\_offsets}}
-\newcommand{\HFNsupchecksum}			  {\addttindex{sup\_checksum}}
-\newcommand{\HFNsupchecksumlen}			  {\addttindex{sup\_checksum\_len}}
-\newcommand{\HFNsupfilename}			  {\addtoindex{sup\_filename}}
+%newcommand{\HFNsupchecksum}			  {\addttindex{sup\_checksum}}
+%newcommand{\HFNsupchecksumlen}			  {\addttindex{sup\_checksum\_len
+%newcommand{\HFNsupfilename}			  {\addtoindex{sup\_filename}}
+\newcommand{\HFNsupfilepath}			  {\addtoindex{sup\_filepath}}
+\newcommand{\HFNsupid}					  {\addttindex{sup\_id}}
+\newcommand{\HFNsupidlen}				  {\addttindex{sup\_id\_len}}
 \newcommand{\HFNstandardopcodelengths}    {\addttindex{standard\_opcode\_lengths}}
 \newcommand{\HFNtypeoffset}               {\addttindex{type\_offset}}
 \newcommand{\HFNtypesignature}            {\addttindex{type\_signature}}
@@ -1046,15 +1055,18 @@
 %
 % ...and related types
 %
+\newcommand{\HFTarrayofubyte}{\addtoindex{array of ubyte}}
+\newcommand{\HFTaugstring}{sequence of \addtoindex{UTF-8} characters\addtoindexx{augmentation string}}
 \newcommand{\HFTinitiallength}{\addtoindex{initial length}}
 \newcommand{\HFTsectionlength}{\addtoindex{section length}}
 \newcommand{\HFTsectionoffset}{\addtoindex{section offset}}
 \newcommand{\HFTsbyte}{\addtoindex{sbyte}}
+\newcommand{\HFTsleb}{\addtoindex{SLEB}}
 \newcommand{\HFTubyte}{\addtoindex{ubyte}}
 \newcommand{\HFTuhalf}{\addtoindex{uhalf}}
+\newcommand{\HFTuleb}{\addtoindex{ULEB}}
 \newcommand{\HFTuword}{\addtoindex{uword}}
-\newcommand{\HFTaugstring}{sequence of \addtoindex{UTF-8} characters\addtoindexx{augmentation string}}
-%
+
 % Line Number State Registers
 %
 \newcommand{\LNSREGaddress}{\addttindex{address}}
