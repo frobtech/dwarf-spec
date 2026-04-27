@@ -3916,7 +3916,7 @@ Table \refersec{tab:callframeinstructionencodings}.
 \DWCFArestoreextended		&0   &0x06		&\ULEB{} register \\
 \DWCFAundefined				&0   &0x07		&\ULEB{} register \\
 \DWCFAsamevalue				&0   &0x08		&\ULEB{} register \\
-\DWCFAregister				&0   &0x09		&\ULEB{} register, \newline \ULEB{} offset \\
+\DWCFAregister				&0   &0x09		&\ULEB{} register, \newline \ULEB{} \bbeb register \\
 \DWCFArememberstate			&0   &0x0a		& \\
 \DWCFArestorestate			&0   &0x0b		& \\
 \DWCFAdefcfa				&0   &0x0c 		&\ULEB{} register, \newline \ULEB{} offset \\
@@ -3931,7 +3931,7 @@ Table \refersec{tab:callframeinstructionencodings}.
 \bb
 \DWCFAvaloffset				&0   &0x14		&\ULEB{} register, \newline \ULEB{} offset \\
 \DWCFAvaloffsetsf			&0   &0x15		&\ULEB{} register, \newline \SLEB{} offset \\
-\DWCFAvalexpression			&0   &0x16		&\ULEB{} register, \newline \CLASSlocexpr \\
+\DWCFAvalexpression			&0   &0x16		&\ULEB{} register, \newline \CLASSvalexpr \\
 \eb
 \DWCFAlouser				&0   &0x1c   	& \\
 \DWCFAhiuser				&0   &\xiiif 	& \\
