@@ -352,7 +352,13 @@
 \newdwfnamecommands{DWFORMstrxthree}{DW\_FORM\_strx3}
 \newdwfnamecommands{DWFORMstrxfour}{DW\_FORM\_strx4}
 \newdwfnamecommands{DWFORMudata}{DW\_FORM\_udata}
+%%%
+%%% Note: there are no Lo_user and hi_user names/codes for FORMs
+%%% because any additional forms are necessarily non-upward compatible.
+%%%
+
 % Helpers for lists of addrx forms
+%
 \newcommand{\DWFORMaddrxN}    {\DWFORMaddrxone, \DWFORMaddrxtwo, \DWFORMaddrxthree, \DWFORMaddrxfour}      % fixed size
 \newcommand{\DWFORMaddrxNor}  {\DWFORMaddrxone, \DWFORMaddrxtwo, \DWFORMaddrxthree{} or \DWFORMaddrxfour}  % fixed size
 \newcommand{\DWFORMaddrxNand} {\DWFORMaddrxone, \DWFORMaddrxtwo, \DWFORMaddrxthree{} and \DWFORMaddrxfour} % fixed size

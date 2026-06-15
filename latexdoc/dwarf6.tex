@@ -3,7 +3,7 @@
 % If draft is in the document class list, pix are just suggested
 % by an outline, that is, the pic does not appear as a picture.
 %
-\newcommand{\docdate}{April 27, 2026}
+\newcommand{\docdate}{June 14, 2026}
 \newcommand{\thisversion}{6}
 %
 
@@ -72,7 +72,15 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 \usepackage{changepage}    % For odd/even page checks
 \usepackage[usenames,dvipsnames]{xcolor}
 \usepackage{lscape}        % For landscape mode (Appendix B)
-\usepackage{tikz}	       % graphics (Name Index (Fig 6.1), Appendix B)
+% Packages needed for tikz drawings (from op-diagrams-demo.tex)
+% (not really sure if they are all necessary)
+%\usepackage[margin=1in]{geometry} -- not needed
+%\usepackage[usenames]{color} %used for font color -- already used above
+%\usepackage{amssymb} %maths                       -- already used above
+%\usepackage{amsmath} %maths                       -- already used above
+%\usepackage[utf8]{inputenc} %useful to type directly diacritic characters -- not needed
+%\usepackage{ellipsis}                             -- already used above
+\usepackage{tikz}	       % graphics (Op Diagrams (Chapter 3), Name Index (Fig 6.1), Appendix B)
     \usetikzlibrary{arrows}
     \usetikzlibrary{arrows.meta}
     \usetikzlibrary{backgrounds}
@@ -98,6 +106,10 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 
 %\nochangebars
 
+%%%
+% DWARF-specific macro definitions
+%%%
+
 \newcommand{\dwf}{DWARF Debugging Information Format}
 
 \newenvironment{myindentpara}[1]%
@@ -116,7 +128,7 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 
 % An environment to create a listing-like (boxed) presentation for
 % DWARF examples Use like \begin{nlnlisting}...\end{nlnlisting}.
-% Does not do line numbers but does full LaTex processing within its
+% Does not do line numbers but does full LaTeX processing within its
 % scope (unlike \verb).
 \newsavebox{\savedwf}
 \newenvironment{dwflisting}
@@ -290,6 +302,16 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
 % --------------------------------
 %
 \begin{document}
+
+% Define commands for tikz use in the operation definition diagrams
+% (Chapter 3, most subsections)
+%
+\include{op-diagrams-defs}
+\newcommand{\stackdiagrambbeb}[3]{
+    \vspace{2mm}
+    \bb
+	\stackdiagram{#1}{#2}{#3}
+	\eb}
 
 % Define commands for pgf use in the name index layout diagram
 % (Fig 7.1 in Section 7.1.1.2, Structure of the Name Index)

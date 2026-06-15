@@ -1,0 +1,73 @@
+%%%
+% This file is adapted from op-diagrams.tex created by Cary Coutant.
+% It provides the macro definitions needed to implement the diagrams
+% used for the DWARF operator commands as specified in Issue 260127.1:
+% Standardize Operation Headers.
+%
+% The original op-diagrams.tex file was split in two parts: First is
+% this file which provides the actual definitions used in the DWARF
+% Specification (by inclusion in dwarf6.tex). Second is
+% op-diagrams-demo.tex, which provides a simple LaTeX document context
+% to demonstrate diagram creation and the results.
+%%%
+
+
+% Macros for stack diagrams
+% Usage: \stackdiagram {left} {right} {arrows}
+% Left and right sides are a list of stack elements, bottom to top.
+% Arrows is a list of "M-N" pairs, drawing an arrow from element M
+% on the left to element N on the right (counting from the bottom
+% where 0 is the base, and 1 is the bottom-most labelled element).
+%
+\def\stackdiagramprologue{
+  \begin{tikzpicture}[
+    every node/.style={
+      node font=\small, align=center, anchor=north west,
+      text height=.8em, text depth=.2em, text width=1.25in,
+      inner sep=4pt, outer ysep=0, minimum height=14pt},
+    stackelement/.style={
+      % Could just use "draw" here, but it doesn't line up
+      % perfectly with the stackbottom element. So we draw
+      % the four sides manually.
+      append after command={
+        \pgfextra
+          \draw (\tikzlastnode.south west) --
+                (\tikzlastnode.north west) --
+                (\tikzlastnode.north east) --
+                (\tikzlastnode.south east) --
+                (\tikzlastnode.south west);
+        \endpgfextra}},
+    stackbottom/.style={
+      append after command={
+        \pgfextra
+          \draw (\tikzlastnode.south west) --
+                (\tikzlastnode.north west) --
+                (\tikzlastnode.north east) --
+                (\tikzlastnode.south east);
+        \endpgfextra}}
+  ]
+}
+\def\stackdiagramepilogue{\end{tikzpicture}}
+\def\stackdiagramstart#1{
+  \if#1L\def\XSHIFT{0}\else\def\XSHIFT{2in}\fi
+  \begin{scope}[name prefix=#1, start chain=going above, node distance=0, xshift=\XSHIFT]}
+\def\stackdiagramend{\end{scope}}
+\def\drawstackbottom{\node (N0) [on chain, stackbottom] {\dots};}
+\def\drawstackelement#1#2{\node (N#1) [on chain, stackelement] {#2};}
+\def\drawstackarrow#1-#2.{\draw [-Stealth] (LN#1.east) -- (RN#2.west);}
+\def\drawstackarrows#1{\foreach \A in {#1} {\expandafter\drawstackarrow \A.}}
+\def\stackdiagram#1#2#3{
+  \begin{center}
+  \stackdiagramprologue
+  \stackdiagramstart L
+  \drawstackbottom
+  \foreach \E [count=\N] in {#1} {\drawstackelement{\N}{\E}}
+  \stackdiagramend
+  \stackdiagramstart R
+  \drawstackbottom
+  \foreach \E [count=\N] in {#2} {\drawstackelement{\N}{\E}}
+  \stackdiagramend
+  \drawstackarrows {#3}
+  \stackdiagramepilogue
+  \end{center}
+}
