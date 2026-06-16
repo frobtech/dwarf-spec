@@ -214,8 +214,8 @@ lane is always 0.
 A current lane is required for the \DWOPpushlane{} operation (see Section 
 \refersec{chap:contextqueryoperations}), which pushes the value of the current lane.
 
+\needlines{5}
 \itembfnl{Current program counter (PC)}
-
 The current program counter (PC) identifies the current point of execution
 in the current call frame.
 
@@ -334,10 +334,10 @@ bits are pushed on the stack.
 The \DWOPlitnTARG{} operations encode the unsigned literal values
 from 0 through 31, inclusive.
 
-\itembfnl{\DWOPconstoneuTARG~(\textit{unsigned} data1 VALUE)\bbeb,\newline
-          \DWOPconsttwouTARG~(\textit{unsigned} data2 VALUE)\bbeb,\newline
-		  \DWOPconstfouruTARG~(\textit{unsigned} data4 VALUE)\bbeb,\newline
-		  \DWOPconsteightuTARG~(\textit{unsigned} data8 VALUE)\bbeb}
+\itembfnl{\DWOPconstoneuTARG~(\textit{unsigned} data1 VAL)\bbeb,\newline
+          \DWOPconsttwouTARG~(\textit{unsigned} data2 VAL)\bbeb,\newline
+		  \DWOPconstfouruTARG~(\textit{unsigned} data4 VAL)\bbeb,\newline
+		  \DWOPconsteightuTARG~(\textit{unsigned} data8 VAL)\bbeb}
           \DWOPconstnxMARK{}
 The single operand of a \DWOPconstnuTARG{} operation provides a 1-,
 2-, 4- or 8-byte unsigned integer constant, respectively.
@@ -370,7 +370,7 @@ interpreted by the consumer as a relocatable address
 (for example, offsets to thread-local storage).}
 
 \needlines{8}
-\itembfnl{\DWOPconsttypeTARG~(ref\_udata REF\_REF, block1 VALUE)\bbeb}
+\itembfnl{\DWOPconsttypeTARG~(ref\_udata REF\_DIE, block1 VAL)\bbeb}
 
 The \DWOPconsttypeNAME{} operation takes three operands. The first operand
 is an \ULEB{} integer that represents the offset of a debugging
@@ -409,7 +409,7 @@ type of the value contained in the specified register.
 
 \needlines{8}
 \itembfnl{\DWOPregvalbitsTARG~(udata NBITS)\bbeb}
-\stackdiagrambbeb {\textit{REG}, \textit{bit offset}} {\textit{bits from REG}} {1-1, 2-1}
+\stackdiagrambbeb {REG, BIT\_OFF} {\textit{bits from REG}} {1-1, 2-1}
 The \DWOPregvalbitsNAME{} operation takes a single \ULEB{}
 integer operand, which gives the number of bits to read. This number must
 be smaller or equal to the bit size of the \generictype.  It pops
@@ -465,7 +465,7 @@ its bitwise complement.
 \subsection{Binary Operations}\bbeb
 \label{chap:binaryoperations}
 
-\stackdiagrambbeb {B, A} {B \textit{op} A} {1-1, 2-1}
+\stackdiagrambbeb {B, A} {\textit{B op A}} {1-1, 2-1}
 
 \needlines{4}
 \begin{enumerate}[1. ]
@@ -549,7 +549,7 @@ pushes the result.
 \needlines{10}
 \begin{enumerate}
 \itembfnl{\DWOPplusuconstTARG~(udata B)\bbeb}
-\stackdiagrambbeb {A} {A + B} {1-1}
+\stackdiagrambbeb {A} {\textit{A + B}} {1-1}
 The \DWOPplusuconstNAME{} operation pops the top stack entry,
 adds it to the \ULEB{} constant operand
 interpreted as the same type as the value popped from the
@@ -593,7 +593,7 @@ see Appendix \refersec{app:aggregateexamples}.}
 
 \needlines{4}
 \itembfnl{\DWOPformtlslocationTARG}
-\stackdiagrambbeb {\textit{TLS offset}} {\textit{location}} {1-1}
+\stackdiagrambbeb {TLS\_OFF} {\textit{location}} {1-1}
 The \DWOPformtlslocationNAME{}
 operation pops a value from the stack, which must have an
 integral type, translates this value into a location 
@@ -818,7 +818,7 @@ which contains the given byte sequence. The offset of $L$
 is set to 0, and $L$ is pushed onto the stack.
 
 \itembfnl{\DWOPstackvalueTARG}
-\stackdiagrambbeb {\textit{value}} {\textit{location}} {1-1}
+\stackdiagrambbeb {VAL} {\textit{location}} {1-1}
 The \DWOPstackvalueNAME{} operation specifies that the object
 does not exist in memory but its value is nonetheless known
 and is at the top of the DWARF expression stack.
@@ -933,17 +933,17 @@ rather than add to a previous composite location on the stack).}
 
 The following operations are used to build a composite location
 in storage order, one piece at a time. Each piece operation
-expects a sub-location, $L$, at the top of the stack,
+expects a sublocation\bbeb{}, $L$, at the top of the stack,
 and the composite location under construction, $C$, in
 the preceding entry on the stack. It pops those two locations
 and extends $C$ by adding a new piece that maps the given
-number of bytes or bits to the sub-location $L$. The offset
+number of bytes or bits to the sublocation\bbeb{} $L$. The offset
 of the new location is the same as that of $C$. The new
 composite location is pushed onto the stack.
 
 \begin{enumerate}[2. ]
 \itembfnl{\DWOPpieceTARG~(udata SIZE)\bbeb}
-\stackdiagrambbeb {\textit{base location}, \textit{sublocation}}
+\stackdiagrambbeb {BASELOC, SUBLOC}
                   {\textit{location}}
 				  {1-1, 2-1}
 \needlines{4}
@@ -951,21 +951,21 @@ The \DWOPpieceNAME{} operation takes a single operand, which is
 an \ULEB{} number. The number describes the size, in bytes, of the
 piece of the object to be appended to the composite $C$.
 
-If the sub-location $L$ is a register location, but the piece
+If the sublocation\bbeb{} $L$ is a register location, but the piece
 does not occupy the entire register, the placement of the piece
 within that register is defined by the ABI.
 \end{enumerate}
 
 \begin{enumerate}[3. ]
 \itembfnl{\DWOPbitpieceTARG~(udata SIZE, udata OFFSET)\bbeb}
-\stackdiagrambbeb {\textit{base location}, \textit{sublocation}}
+\stackdiagrambbeb {BASELOC, SUBLOC}
                   {\textit{location}}
 				  {1-1, 2-1}
 \needlines{4}
 The \DWOPbitpieceNAME{} operation takes two operands. The first is
 an \ULEB{} number that gives the size, in bits, of the piece to be
 appended. The second is an \ULEB{} number that gives the offset in
-bits to be applied to the sub-location $L$.
+bits to be applied to the sublocation\bbeb{} $L$.
 
 Interpretation of the offset depends on the location. If the location
 is an undefined location (see Section \refersec{chap:undefinedlocations}),
@@ -1047,7 +1047,7 @@ the dereference operation reassembles the value from the component
 pieces.
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPderefTARG}
-\stackdiagrambbeb {\textit{location}} {\textit{value}} {1-1}
+\stackdiagrambbeb {LOC} {\textit{value}} {1-1}
 The \DWOPderefNAME{} operation pops a location $L$ from the
 top of the stack. The first $S$ bits, where $S$ is the
 size (in bits) of an address on the target machine, are retrieved
@@ -1055,7 +1055,7 @@ from the location $L$ and pushed onto the stack as a value
 of the \generictype.
 
 \itembfnl{\DWOPderefsizeTARG~(\textit{unsigned} data1 SIZE)\bbeb}
-\stackdiagrambbeb {\textit{location}} {\textit{value}} {1-1}
+\stackdiagrambbeb {LOC} {\textit{value}} {1-1}
 The \DWOPderefsizeNAME{} operation takes a single 1-byte unsigned
 integral operand that specifies the size $S$, in bytes, of
 the value to be retrieved. The size $S$ must be no larger
@@ -1066,7 +1066,7 @@ zero extended to the size of the \generictype, and pushed onto the
 stack as a value of the \generictype.
 
 \itembfnl{\DWOPdereftypeTARG~(\textit{unsigned} data1 SIZE, ref\_udata REF\_DIE)}
-\stackdiagrambbeb {\textit{location}} {\textit{value}} {1-1}
+\stackdiagrambbeb {LOC} {\textit{value}} {1-1}
 The \DWOPdereftypeNAME{} operation takes two operands. The first
 operand is a 1-byte unsigned integer that specifies the byte size
 $S$ of the type given by the second operand. The second
@@ -1080,7 +1080,7 @@ $S$ bytes are retrieved from the location $L$ and
 pushed onto the stack as a value of type $T$.
 
 \itembfnl{\DWOPxderefTARG}
-\stackdiagrambbeb {\textit{aspace}, \textit{location}} {\textit{value}} {1-1, 2-1}
+\stackdiagrambbeb {ASI, LOC} {\textit{value}} {1-1, 2-1}
 The \DWOPxderefNAME{} operation provides an extended dereference
 mechanism. The entry at the top of the stack is treated as an address.
 The second stack entry is treated as an “address space identifier” for
@@ -1092,7 +1092,7 @@ address calculation and pushed as the new stack top together with the
 address is the size of the \generictype.
 
 \itembfnl{\DWOPxderefsizeTARG~(\textit{unsigned} data1 SIZE)\bbeb}
-\stackdiagrambbeb {\textit{aspace}, \textit{location}} {\textit{value}} {1-1, 2-1}
+\stackdiagrambbeb {ASI, LOC} {\textit{value}} {1-1, 2-1}
 The \DWOPxderefsizeNAME{} operation behaves like the \DWOPxderef{}
 operation. The entry at the top of the stack is treated as an address.
 The second stack entry is treated as an “address space identifier” for
@@ -1108,7 +1108,7 @@ extended to the size of an address on the target machine before being
 pushed onto the expression stack together with the \generictype.
 
 \itembfnl{\DWOPxdereftypeTARG~(\textit{unsigned} data1 SIZE, ref\_udata REF\_DIE)}
-\stackdiagrambbeb {\textit{aspace}, \textit{location}} {\textit{value}} {1-1, 2-1}
+\stackdiagrambbeb {ASI, LOC} {\textit{value}} {1-1, 2-1}
 The \DWOPxdereftypeNAME{} operation behaves like the \DWOPxderefsize{}
 operation: it pops the top two stack entries, treats them as an address
 and an “address space identifier” for those architectures that support
@@ -1127,7 +1127,7 @@ entry that provides the type of the data pushed.
 \section{Offset Operations}
 \label{chap:offsetoperations}
 Locations may be modified by the following operations.
-\stackdiagrambbeb {\textit{location}, \textit{offset}} {\textit{adjusted location}} {1-1, 2-1}
+\stackdiagrambbeb {LOC, OFF} {\textit{adjusted location}} {1-1, 2-1}
 
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPoffsetTARG}
@@ -1157,8 +1157,8 @@ The following operations provide simple control of the flow of a
 DWARF expression.
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPleTARG, \DWOPgeTARG, \DWOPeqTARG, \DWOPltTARG, \DWOPgtTARG, \DWOPneTARG}
-\stackdiagrambbeb {\textit{first value}, \textit{second value}}
-                  {\textit{{\small 1 (true) or 0 (false)}}}
+\stackdiagrambbeb {B, A}
+                  {\textit{B cmp A}}
 				  {0-0, 1-1, 2-1}
 The six relational operators each:
 \begin{itemize}
@@ -1192,7 +1192,7 @@ or backward from the current operation, beginning after the
 2-byte constant.
 
 \itembfnl{\DWOPbraTARG~(sdata2 SKIP)\bbeb}
-\stackdiagrambbeb {\textit{condition}} {} {0-0}
+\stackdiagrambbeb {COND} {} {0-0}
 \DWOPbraNAME{} is a conditional branch. Its single operand is a
 2-byte signed integer constant.  This operation pops the
 top of stack. If the value popped is not 0,
@@ -1259,7 +1259,7 @@ The top of the stack must be a value.
 
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPconvertTARG~(udata REF\_DIE)\bbeb}
-\stackdiagrambbeb {A} {T(A)} {1-1}
+\stackdiagrambbeb {VAL} {\textit{T(VAL)}} {1-1}
 The \DWOPconvertNAME{} operation pops the top stack entry, converts it to a
 different type, then pushes the result. It takes one operand, which is an
 \ULEB{} integer that represents the offset of a debugging
@@ -1269,7 +1269,7 @@ referenced entry must be a \DWTAGbasetype{} entry that provides the type
 to which the value is converted.
 
 \itembfnl{\DWOPreinterpretTARG~(udata REF\_DIE)\bbeb}
-\stackdiagrambbeb {A} {T(A)} {1-1}
+\stackdiagrambbeb {VAL} {\textit{T(VAL)}} {1-1}
 The \DWOPreinterpretNAME{} operation pops the top stack entry, reinterprets
 the bits in its value as a value of a different type, then pushes the
 result. It takes one operand, which is an \ULEB{} integer that
