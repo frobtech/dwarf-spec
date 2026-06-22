@@ -295,7 +295,8 @@ index (0 through 255, inclusive) is pushed onto the stack.
 \itembfnl{\DWOPoverTARG}
 \stackdiagrambbeb {B, A} {B, A, \textit{copy of} B} {1-1, 2-2, 1-3}
 The \DWOPoverNAME{} operation duplicates the entry currently second
-in the stack at the top of the stack.
+in the stack.
+\db
 This is equivalent to a
 \DWOPpick{} operation, with index 1.
 
@@ -322,7 +323,7 @@ are found in Appendix \refersec{app:dwarfstackoperationexamples}.}
 \label{chap:literalandconstantoperations}
 The following operations all push a value onto the DWARF stack.
 Operations other than \DWOPconsttype{} push a value with the
-\generictype, and if the value of a constant in one of
+\generictype. If the value of an operand\bbeb{} in one of
 these operations is larger than can be stored in a single stack
 entry, the value is truncated to the entry size and the low-order
 bits are pushed on the stack.
@@ -342,17 +343,17 @@ from 0 through 31, inclusive.
 The single operand of a \DWOPconstnuTARG{} operation provides a 1-,
 2-, 4- or 8-byte unsigned integer constant, respectively.
 
-\itembfnl{\DWOPconstonesTARG~(\textit{signed} data1 VALUE)\bbeb,\newline 
-          \DWOPconsttwosTARG~(\textit{signed} data2 VALUE)\bbeb,\newline
-		  \DWOPconstfoursTARG~(\textit{signed} data4 VALUE)\bbeb,\newline
-		  \DWOPconsteightsTARG~(\textit{signed} data18 VALUE)\bbeb}
+\itembfnl{\DWOPconstonesTARG~(\textit{signed} data1 VAL)\bbeb,\newline 
+          \DWOPconsttwosTARG~(\textit{signed} data2 VAL)\bbeb,\newline
+		  \DWOPconstfoursTARG~(\textit{signed} data4 VAL)\bbeb,\newline
+		  \DWOPconsteightsTARG~(\textit{signed} data8 VAL)\bbeb}
 The single operand of a \DWOPconstnsTARG{} operation provides a 1-,
 2-, 4- or 8-byte signed integer constant, respectively.
 
-\itembfnl{\DWOPconstuTARG~(udata VALUE)\bbeb}
+\itembfnl{\DWOPconstuTARG~(udata VAL)\bbeb}
 The single operand of the \DWOPconstuNAME{} operation provides a \ULEB{} integer constant.
 
-\itembfnl{\DWOPconstsTARG~(sdata VALUE)\bbeb}
+\itembfnl{\DWOPconstsTARG~(sdata VAL)\bbeb}
 The single operand of the \DWOPconstsNAME{} operation provides a \SLEB{} integer constant.
 
 \itembfnl{\DWOPconstxTARG~(addrx INDEX)\bbeb}
@@ -409,7 +410,7 @@ type of the value contained in the specified register.
 
 \needlines{8}
 \itembfnl{\DWOPregvalbitsTARG~(udata NBITS)\bbeb}
-\stackdiagrambbeb {REG, BIT\_OFF} {\textit{bits from REG}} {1-1, 2-1}
+\stackdiagrambbeb {REG, BIT\_OFFSET} {\textit{bits from REG}} {1-1, 2-1}
 The \DWOPregvalbitsNAME{} operation takes a single \ULEB{}
 integer operand, which gives the number of bits to read. This number must
 be smaller or equal to the bit size of the \generictype.  It pops
@@ -593,7 +594,7 @@ see Appendix \refersec{app:aggregateexamples}.}
 
 \needlines{4}
 \itembfnl{\DWOPformtlslocationTARG}
-\stackdiagrambbeb {TLS\_OFF} {\textit{location}} {1-1}
+\stackdiagrambbeb {TLS\_OFFSET} {\textit{location}} {1-1}
 The \DWOPformtlslocationNAME{}
 operation pops a value from the stack, which must have an
 integral type, translates this value into a location 
@@ -1080,7 +1081,7 @@ $S$ bytes are retrieved from the location $L$ and
 pushed onto the stack as a value of type $T$.
 
 \itembfnl{\DWOPxderefTARG}
-\stackdiagrambbeb {ASI, LOC} {\textit{value}} {1-1, 2-1}
+\stackdiagrambbeb {ASPACE, ADDR} {\textit{value}} {1-1, 2-1}
 The \DWOPxderefNAME{} operation provides an extended dereference
 mechanism. The entry at the top of the stack is treated as an address.
 The second stack entry is treated as an “address space identifier” for
@@ -1092,7 +1093,7 @@ address calculation and pushed as the new stack top together with the
 address is the size of the \generictype.
 
 \itembfnl{\DWOPxderefsizeTARG~(\textit{unsigned} data1 SIZE)\bbeb}
-\stackdiagrambbeb {ASI, LOC} {\textit{value}} {1-1, 2-1}
+\stackdiagrambbeb {ASPACE, ADDR} {\textit{value}} {1-1, 2-1}
 The \DWOPxderefsizeNAME{} operation behaves like the \DWOPxderef{}
 operation. The entry at the top of the stack is treated as an address.
 The second stack entry is treated as an “address space identifier” for
@@ -1108,7 +1109,7 @@ extended to the size of an address on the target machine before being
 pushed onto the expression stack together with the \generictype.
 
 \itembfnl{\DWOPxdereftypeTARG~(\textit{unsigned} data1 SIZE, ref\_udata REF\_DIE)}
-\stackdiagrambbeb {ASI, LOC} {\textit{value}} {1-1, 2-1}
+\stackdiagrambbeb {ASPACE, ADDR} {\textit{value}} {1-1, 2-1}
 The \DWOPxdereftypeNAME{} operation behaves like the \DWOPxderefsize{}
 operation: it pops the top two stack entries, treats them as an address
 and an “address space identifier” for those architectures that support
@@ -1127,7 +1128,7 @@ entry that provides the type of the data pushed.
 \section{Offset Operations}
 \label{chap:offsetoperations}
 Locations may be modified by the following operations.
-\stackdiagrambbeb {LOC, OFF} {\textit{adjusted location}} {1-1, 2-1}
+\stackdiagrambbeb {LOC, OFFSET} {\textit{adjusted location}} {1-1, 2-1}
 
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPoffsetTARG}
@@ -1159,7 +1160,7 @@ DWARF expression.
 \itembfnl{\DWOPleTARG, \DWOPgeTARG, \DWOPeqTARG, \DWOPltTARG, \DWOPgtTARG, \DWOPneTARG}
 \stackdiagrambbeb {B, A}
                   {\textit{B cmp A}}
-				  {0-0, 1-1, 2-1}
+				  {1-1, 2-1}
 The six relational operators each:
 \begin{itemize}
 \item pop the top two stack values, which have the same type,
