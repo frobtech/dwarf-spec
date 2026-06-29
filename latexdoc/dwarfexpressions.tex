@@ -165,7 +165,7 @@ call stack (see Section \refersec{chap:callframeinformation}).
 
 \textit{When debugging a running program or examining a core file,
 the current frame may be the topmost (most recently activated) frame 
-(e.g., where a breakpoint has triggered), or may be selected by a user
+(for example, where a breakpoint has triggered), or may be selected by a user
 command to focus the view on a frame further down the call stack.
 The current frame provides a view of the state of the running process
 at a particular point in time.}
@@ -175,7 +175,7 @@ in the current call stack.
 
 \needlines{4}
 A current call frame is required for operations that use the contents
-of registers (e.g., \DWOPregn) or frame-local storage (e.g., \DWOPfbreg)
+of registers (for example, \DWOPregn) or frame-local storage (for example, \DWOPfbreg)
 so that the debugger can retrieve values from the selected view of the
 process state.
 
@@ -184,7 +184,7 @@ process state.
 \textit{On SIMD (Single-Instruction Multiple-Data Stream) and SIMT
 (Single-Instruction Multiple-Thread) architectures, fine-grained parallel
 execution can be achieved by dispatching a single instruction across
-multiple data streams (e.g., a vector or array). Some parallel programming
+multiple data streams (for example, a vector or array). Some parallel programming
 models allow for the vectorization of loops using SIMD instructions.
 These parallel streams can be considered fine-grain threads of execution,
 or lanes, where all lanes typically share a common stack, program counter,
@@ -242,15 +242,15 @@ The current object is a data object described by a data object entry
 (see Section \refersec{chap:dataobjectentries}) that is being inspected. 
 When evaluating expressions that provide attribute values of a data object,
 the containing debugging information entry is the current object. When 
-evaluating expressions that provide attribute values for a type (e.g.,
+evaluating expressions that provide attribute values for a type (for example,
 \DWATdatalocation{} for a \DWTAGmember), the current object is the data
-object entry (if there is one) that referred to the type entry (e.g., 
+object entry (if there is one) that referred to the type entry (for example, 
 via \DWATtype).
 
 A current object is required for the \DWOPpushobjectlocation{} (see
 Section \refersec{chap:contextqueryoperations}) operation and is implicitly
 defined by some attributes
-(e.g., \DWATdatamemberlocation{} and \DWATuselocation{}) where the object's
+(for example, \DWATdatamemberlocation{} and \DWATuselocation{}) where the object's
 location is provided as part of the initial stack.
 
 \end{enumerate}
@@ -894,7 +894,7 @@ memory location can be described more simply as an implicit value).}
 \label{chap:compositelocation}
 A composite location represents the location of an object or
 value that does not exist in a single block of contiguous storage
-\textit{(e.g., as the result of compiler optimization where
+\textit{(for example, as the result of compiler optimization where
 part of the object is promoted to a register)}.
 Its storage consists of a (possibly empty) sequence of pieces,
 where each piece maps a fixed range of bits from the object onto
@@ -926,8 +926,8 @@ empty, composite location onto the stack, with an offset of 0.
 
 \textit{This operator is provided so that a new series of piece
 operations can be started to form a composite location when the
-state of the stack is unknown (e.g., following a \DWOPcalln{}
-operation), or when a new composite is to be started (e.g.,
+state of the stack is unknown (for example, following a \DWOPcalln{}
+operation), or when a new composite is to be started (for example,
 rather than add to a previous composite location on the stack).}
 
 \end{enumerate}

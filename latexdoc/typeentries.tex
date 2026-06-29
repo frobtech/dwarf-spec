@@ -537,19 +537,25 @@ describing a base type, a user-defined type or another type
 modifier.
 
 \needlines{4}
-A modified type entry describing a
-\addtoindexx{pointer type entry}
+A modified type entry describing a \addtoindexx{pointer type entry}
 pointer or \addtoindex{reference type}
-(using \DWTAGpointertype,
-\DWTAGreferencetype{} or
-\DWTAGrvaluereferencetype)
-% Another instance of no-good-place-to-put-index entry.
-may have a
+(using \DWTAGpointertype, \DWTAGreferencetype{} or
+\DWTAGrvaluereferencetype) may have a
 \DWATaddressclassDEFN{}\addtoindexx{address class attribute}
 \hypertargeti{chap:DWATaddressclasspointerorreferencetypes}{attribute}
                 {pointer or reference types}
 to describe how objects having the given pointer
 or reference type are dereferenced.
+
+\bb
+A modified type entry describing a \addtoindexx{pointer type entry}
+pointer or \addtoindex{reference type}
+(using \DWTAGpointertype, \DWTAGreferencetype{} or
+\DWTAGrvaluereferencetype) may have a
+\DWATbytesize{} or \DWATbitsize{} attribute whose integer constant
+value (see Section \refersec{chap:byteandbitsizes}) is the amount
+of storage needed to hold the pointer value.
+\eb
 
 A modified type entry describing a \addtoindex{UPC} shared qualified type
 (using \DWTAGsharedtype) may have a

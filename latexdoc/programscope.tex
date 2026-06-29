@@ -336,7 +336,7 @@ Scheme & Encoding \\
 			website as the maximum version that is interpreted as
 			belonging to a specific release. This way producers can emit
 			version numbers for unreleased upcoming specifications, by
-			using, e.g., the date the compiler was built.
+			using, for example, the date the compiler was built.
 			\end{flushleft}
 \end{tablenotes}
 \end{threeparttable}
@@ -1320,14 +1320,11 @@ which is a \hyperlinkx{chap:classflag}{flag}.
 
 \textit{Additional attributes for functions that are members of a
 class or structure are described in
-Section \refersec{chap:memberfunctionentries}.
-}
+Section \refersec{chap:memberfunctionentries}.}
 
 A\hypertarget{chap:DWATmainsubprogrammainorstartingsubprogram}{}
-subroutine entry may contain a
-\DWATmainsubprogramDEFN{} attribute
-\addtoindexx{main subprogram attribute}
-which is
+subroutine entry may contain a \DWATmainsubprogramDEFN{} attribute
+\addtoindexx{main subprogram attribute}, which is
 a \CLASSflag{} whose presence indicates that the
 subroutine has been identified as the starting function of
 the program.  If more than one subprogram contains this
@@ -1546,26 +1543,7 @@ Section \refersec{chap:entryaddress}).
 An entry point has a \DWATlowpc{} attribute whose value is the
 relocated address of the first machine instruction generated
 for the entry point.
-
-%\bbpareb
-%\textit{While the \DWATentrypc{} attribute
-%\addtoindexx{entry pc attribute!for subroutine}
-%might also seem appropriate for this purpose, historically the
-%\DWATlowpc{} attribute was used before the
-%\DWATentrypc{} was introduced (in
-%\addtoindex{DWARF Version 3}).
-%There is insufficient reason to change this.}
-
-Subroutines and entry points may also have
-\bb
-a \DWATaddressclassDEFN{}\addtoindexx{address class attribute}
-\hypertargeti{chap:DWATaddressclasssubroutineorsubroutinetype}{}
-              {subroutine or subroutine type}
-attribute, if
-\eb
-appropriate, to specify
 \db
-the addressing mode to be used in calling that subroutine.
 
 A subroutine entry representing a subroutine declaration
 that is not also a definition does not have code address or
