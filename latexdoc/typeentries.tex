@@ -157,11 +157,11 @@ is treated as an unsigned integer.
 \DWATEnumericstringTARG & numeric string \\
 \DWATEeditedTARG        & edited string \\
 
-\EncodingGroup{Complex integral encodings} \bbeb \\
-\DWATEcomplexsignedTARG		& complex (signed) binary integral number   \bbeb \\
-\DWATEimaginarysignedTARG	& imaginary (signed) binary integral number \bbeb \\
-\DWATEcomplexunsignedTARG	& complex unsigned binary integral number   \bbeb \\
-\DWATEimaginaryunsignedTARG	& imaginary unsigned binary integral number \bbeb \\
+\EncodingGroup{Complex integer encodings} \bbeb \\
+\DWATEcomplexsignedTARG		& complex (signed) binary integer number   \bbeb \\
+\DWATEimaginarysignedTARG	& imaginary (signed) binary integer number \bbeb \\
+\DWATEcomplexunsignedTARG	& complex unsigned binary integer number   \bbeb \\
+\DWATEimaginaryunsignedTARG	& imaginary unsigned binary integer number \bbeb \\
 
 \hline
 \end{tabular}
@@ -401,9 +401,9 @@ in principle the digit count and scale are derivable by
 interpreting the picture string.}
 
 \bb
-\subsubsection{Complex Integral Encodings}
-\label{chap:complexintegralencodings}
-Complex types with binary integral encodings (\DWATEcomplexsigned,
+\subsubsection{Complex Integer Encodings}
+\label{chap:complexintegerencodings}
+Complex types with binary integer encodings (\DWATEcomplexsigned,
 \DWATEimaginarysigned, \DWATEcomplexunsigned{} and
 \DWATEimaginaryunsigned) are supported in some programming
 languages (for example, GNU \C\addtoindexx{GNU C} and \Rust) and are not discussed further."
@@ -546,6 +546,22 @@ pointer or \addtoindex{reference type}
                 {pointer or reference types}
 to describe how objects having the given pointer
 or reference type are dereferenced.
+\bb
+If omitted, the address class defaults to \DWACLASSdefault.
+\eb
+
+\needlines{4}
+\bb
+A modified type entry describing a \addtoindexx{pointer type entry}
+pointer or \addtoindex{reference type}
+(using \DWTAGpointertype, \DWTAGreferencetype{} or
+\DWTAGrvaluereferencetype) may have a
+\DWATaddressspaceDEFN{}\addtoindexx{address class attribute}
+\hypertargeti{chap:DWATaddressspacepointerorreferencetypes}{attribute}
+                {pointer or reference types}
+which specifies the target address space of the pointer or reference.
+If omitted, the address space defaults to \DWASPACEdefault.
+\eb
 
 \bb
 A modified type entry describing a \addtoindexx{pointer type entry}
@@ -1323,7 +1339,7 @@ As a fixed byte offset, relative to the location of the containing object.
 For this case, the \DWATdatamemberlocation{} attribute with a class
 \CLASSconstant{} form provides the byte offset from the beginning of the
 containing object to the beginning of the data member. This value must be
-an integral constant greater than or equal to zero.
+an integer constant greater than or equal to zero.
 
 \needlines{5}
 \textit{The result is the same as a location expression (as in case 1
@@ -1339,7 +1355,7 @@ preceding) consisting of}
 As a fixed bit offset, relative to the location of the containing object.
 For this case, the \DWATdatabitoffset{} attribute with a class \CLASSconstant{}
 form provides the bit offset from the beginning of the containing object to the
-beginning of the data member. This value must be an integral constant greater
+beginning of the data member. This value must be an integer constant greater
 than or equal to zero, but is not limited to less than the number of bits per
 byte.
 
@@ -1829,7 +1845,7 @@ required.
 \needlines{4}
 \textit{In \addtoindex{C} or \addtoindex{C++},
 the underlying type will be the appropriate
-integral type determined by the compiler from the properties
+integer type determined by the compiler from the properties
 of\hypertarget{chap:DWATenumclasstypesafeenumerationdefinition}{}
 the enumeration literal values.
 A \addtoindex{C++} type declaration written

@@ -3,23 +3,44 @@
 % If draft is in the document class list, pix are just suggested
 % by an outline, that is, the pic does not appear as a picture.
 %
-\newcommand{\docdate}{July 3, 2026}
+\newcommand{\docdate}{August 23, 2026}
 \newcommand{\thisversion}{6}
 %
-
+% Choose Major Options
+% ====================
+%
 \usepackage{ifthen}
-    \newcommand{\ifthen}[2]{\ifthenelse{#1}{#2}{}}
-    \newboolean{isdraft}\setboolean{isdraft}{true}
+	\newboolean{isdraft}\setboolean{isdraft}{true}
     \newboolean{uselinenumbers}\setboolean{uselinenumbers}{true}
     \newboolean{usechangesummary}\setboolean{usechangesummary}{true}
-\newcommand{\draftmark}{\ifthenelse{\boolean{isdraft}}{***WORKING DRAFT***}{}}
+%
+% Determine how many times pdfLaTeX has been run on this document
+%
+\newcounter{NumberOfRuns}
+\makeatletter
+\AtEndDocument{%
+  \immediate\write\@auxout{%
+    \string\setcounter{NumberOfRuns}{\number\value{NumberOfRuns}}%
+  }%
+}%
+\AtBeginDocument{%
+  \refstepcounter{NumberOfRuns}%
+}%
+\makeatother
+
+\newcommand{\draftmark}{
+	\ifthenelse{\boolean{isdraft}}
+		{***WORKING DRAFT***}
+%		{***WORKING DRAFT (pass \arabic{NumberOfRuns})***}
+	{}}
+
+%
+\newcommand{\ifthen}[2]{\ifthenelse{#1}{#2}{}}
 %
 \usepackage[T1]{fontenc}
 \usepackage{palatino}
 \usepackage{cmtt}
     \renewcommand{\ttdefault}{cmtt}	% Use Computer Modern Typewriter instead of Courier
-
-
 \usepackage{url} 	        % for color in letters. Links instead?
 \usepackage[usenames]{color}% for color in letters. Links instead?
 \usepackage{ellipsis} 	    % provides ... as \dots
@@ -68,7 +89,6 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
     \setlength{\headheight}{15pt}  % avoids warning from latex
 \usepackage{needspace}     % For assuring space remaining on a page
 \usepackage{ifthen}        % For conditional processing
-\input{dwarfchangebarpatch}% Patch needed for package changebar
 \usepackage{changepage}    % For odd/even page checks
 \usepackage[usenames,dvipsnames]{xcolor}
 \usepackage{lscape}        % For landscape mode (Appendix B)
@@ -90,9 +110,10 @@ escapeinside={\%*}{*)}     % if you want to add a comment within your code
     \usetikzlibrary{shapes.geometric}
     \usetikzlibrary{shapes.multipart}
     \usetikzlibrary{shapes.symbols}
+\input{dwarfchangebarpatch}% Patch needed for package changebar
 \usepackage[color]{changebar}     % For change bars in margin
     \cbcolor{red}
-\ifthenelse{\boolean{isdraft}}{}{\nochangebars} % Use no bars in APPROVED Standard
+	\ifthenelse{\boolean{isdraft}}{}{\nochangebars} % Use no bars in APPROVED Standard
 \usepackage{xspace}
 \usepackage{makeidx}       % For making an index
 % hyperref must be the last package listed.

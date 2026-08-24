@@ -64,14 +64,18 @@ on the top of the stack after evaluating the operations.
 
 Values on the stack are typed, and can represent a value of
 any supported base type of the target machine, or of the
-\generictypeTARG, which is an integral type that has the size of
+\generictypeTARG, which is an
+\bb
+integer
+\eb
+type that has the size of
 an address in the default address space on the target machine,
 and unspecified signedness.
 
 An implicit conversion between a location and a value may happen
 during the execution of any operation or when evaluation of the
 expression is completed. If a location is expected, but the result
-is a value of integral type, the value is implicitly treated as a
+is a value of an integer type, the value is implicitly treated as a
 memory address in the default address space, and converted to a
 memory location. If a value is expected, and the result is an
 addressable memory location (that is, if the offset is a multiple
@@ -142,17 +146,32 @@ and possibly its own block of memory for thread-local storage (TLS).
 These threads may be implemented in user-space or with kernel threads,
 or by a combination of the two.}
 
-The current thread identifies a current thread of execution. When
-debugging a multi-threaded program, the current thread may be selected
-by a user command that focuses on a specific thread, or it may be selected
-automatically when the running thread stops at a breakpoint.
+If there is no current process (nor an image of a process, as from
+a core file), there is no current thread.
 
-\textit{If there is no current process (or an image of a process, as from
-a core file), there is no current thread.}
+\bb
+On a multi-processor target a current thread is required to identify
+which instance of a register any register operation is referring to.
+
+On multi-processor targets that support address spaces that are local
+to a processor or a thread, a current thread may be required to identify
+the instance of the address space that a memory operation refers to.
 
 A current thread is required for the \DWOPformtlslocation{} operation 
 (see Section \refersec{chap:stackoperations}) which provides access to 
 thread-local storage.
+
+\textit{When debugging a multi-threaded program, the current thread
+may be selected by a user command that focuses on a specific thread,
+or it may be selected automatically when the running thread stops
+at a breakpoint.
+The current thread is then used by the consumers to identify which
+processor within a multi-processor target that a thread is executing
+on. The processor then determines which instance of a register to
+refer to and when a target has address spaces that are local to a
+particular processor, it defines which instance of that address space
+it should refer to.}
+\eb
 
 \itembfnl{Current call frame}
 
@@ -200,16 +219,30 @@ The current lane is a SIMD/SIMT lane identifier. This applies to source
 languages with scalar code that is vectorized by the compiler using a
 SIMD/SIMT execution model. These implementations map vectorized operations
 to SIMD/SIMT lanes of execution (see Section \refersec{chap:lanesinsimdvectorization}).
-When debugging a SIMD/SIMT program, the current lane is typically selected
-by a user command that focuses on a specific lane.
+
+\bb
+On SIMD/SIMT targets that support address spaces that are local
+to a particular lane, a current lane may be required to identify
+the instance of the address space that a memory operation refers to.
+\eb
+
+\bb
+\textit{When debugging a SIMD/SIMT program, the current lane is
+typically selected by a user command that focuses on a specific lane.}
+\eb
 
 The current lane number must be consistent with the value of the \DWATnumlanes{}
 attribute of the subprogram corresponding to the current frame and program 
 location. It is consistent if the lane number is greater than or equal to 0 and 
 less than the, possibly default, value of the \DWATnumlanes{} attribute.
 
-If the current program is not using a SIMD/SIMT execution model, the current
-lane is always 0.
+If the current program is not using a SIMD/SIMT execution model,
+the current lane is 0.
+
+\bb
+If there is no current process (nor an image of a process, as from
+a core file), there is no current lane.
+\eb
 
 A current lane is required for the \DWOPpushlane{} operation (see Section 
 \refersec{chap:contextqueryoperations}), which pushes the value of the current lane.
@@ -435,7 +468,15 @@ has the same type as the type of the value(s) popped from the stack.
 
 Operations other than \DWOPabs{},
 \DWOPdiv{}, \DWOPminus{}, \DWOPmul{}, \DWOPneg{} and \DWOPplus{}
-operate only on integral types (either an integral base type
+operate only on
+\bb
+integer
+\eb
+types (either an
+\bb
+integer
+\eb
+base type
 or the \generictype).  Operations do not cause an exception
 on overflow.
 
@@ -581,7 +622,11 @@ as part of evaluation of a user presented expression.
 \textit{This object may correspond
 to an independent variable described by its own debugging
 information entry or it may be a component of an array,
-structure, or class whose address has been dynamically
+structure, or class whose
+\bb
+location
+\eb
+has been dynamically
 determined by an earlier step during user expression
 evaluation.}
 
@@ -597,7 +642,10 @@ see Appendix \refersec{app:aggregateexamples}.}
 \stackdiagrambbeb {TLS\_OFFSET} {\textit{location}} {1-1}
 The \DWOPformtlslocationNAME{}
 operation pops a value from the stack, which must have an
-integral type, translates this value into a location 
+\bb
+integer
+\eb
+type, translates this value into a location 
 in the \addtoindex{thread-local storage} for
 the current thread (see Section 
 \refersec{chap:dwarfexpressionevaluationcontext}),
@@ -614,9 +662,16 @@ library containing this DWARF expression is used.
 \addtoindex{C}, \addtoindex{C++}, \addtoindex{Fortran}, and other
 languages, support a
 thread-local storage class. Variables with this storage class
-have distinct values and addresses in distinct threads, much
-as automatic variables have distinct values and addresses in
-each function invocation. Typically, there is a single \nolink{block}
+have distinct values and
+\bb
+locations
+\eb
+in distinct threads, much
+as automatic variables have distinct values and
+\bb
+locations
+\eb
+in each function invocation. Typically, there is a single \nolink{block}
 of storage containing all thread\dash local variables declared in
 the main executable, and a separate \nolink{block} for the variables
 declared in each shared library. Each
@@ -624,8 +679,11 @@ thread\dash local variable can then be accessed in its block using an
 identifier. This identifier is typically an offset into the block and
 pushed onto the DWARF stack by one of the \DWOPconstnx{} operations
 prior to the \DWOPformtlslocation{} operation.
-Computing the address of
-the appropriate \nolink{block} can be complex (in some cases, the
+Computing the
+\bb
+location
+\eb
+of the appropriate \nolink{block} can be complex (in some cases, the
 compiler emits a function call to do it), and difficult
 to describe using ordinary DWARF location expressions.
 Instead of forcing complex thread-local storage calculations into
@@ -667,16 +725,16 @@ of an object or other entity in memory. On architectures that
 support multiple address spaces, a memory location identifies
 storage associated with the address space.
 
-In contexts that
-expect a location, a value of the \generictype{} will be implicitly
-converted to a memory location in the default address space.
+In contexts that expect a location, a value of the \generictype{}
+will be implicitly converted to a memory location in the default 
+address space.
 
+\needlines{8}
 The following operations push memory locations onto the stack.
 
-\stackdiagrambbeb {} {\textit{location}} {0-0}
-
 \begin{enumerate}[1. ]
-\itembfnl{\DWOPaddrTARG~(address A)\bbeb}
+\itembfnl{\DWOPaddrTARG~(address ADDR)\bbeb}
+\stackdiagrambbeb {} {\textit{location}} {0-0}
 The \DWOPaddrNAME{} operation has a single operand that encodes
 a machine address and whose size is the \addtoindex{size of an address}
 on the target machine. The value of this operand is treated as an
@@ -685,6 +743,7 @@ location is pushed onto the stack.
 
 \needlines{4}
 \itembfnl{\DWOPaddrxTARG~(uleb INDEX)\bbeb}
+\stackdiagrambbeb {} {\textit{location}} {0-0}
 The \DWOPaddrxNAME{} operation has a single operand that
 encodes an \ULEB{} value, which is a zero-based index into the
 \dotdebugaddr{} section, where a machine address is stored.
@@ -694,7 +753,21 @@ The address obtained is treated as an address in the default
 address space and the corresponding memory location is pushed
 onto the stack.
 
+\bb
+\itembfnl{\DWOPmemTARG}
+\stackdiagrambbeb {ASPACE, ADDR} {\textit{location}} {1-1, 2-1}
+\DWOPmem{} pops top two stack entries, an address ADDR and an
+address space identifier ASPACE. The address ADDR must be an
+integer value that represents a valid offset into the address
+space ASPACE. The address space ASPACE must be a target
+architecture-specific address space identifier.
+
+\textit{\DWOPaddr(X) is a more compact form of \DWOPlitzero; \DWOPconstnu(X); \DWOPmem.}
+\eb
+
+\needlines{12}
 \itembfnl{\DWOPfbregTARG~(sleb OFFSET)\bbeb}
+\stackdiagrambbeb {} {\textit{location}} {0-0}
 The \DWOPfbregNAME{} operation provides a \SLEB{} byte offset
 $B$ from the location specified by the location expression in the
 \DWATframebase{} attribute of the current function
@@ -716,11 +789,24 @@ The offset is added to the address obtained from the register and the
 resulting memory location is pushed onto the stack.
 
 \itembfnl{\DWOPbregxTARG~(udata REG, sdata OFFSET)\bbeb}
+\stackdiagrambbeb {} {\textit{location}} {0-0}
 The \DWOPbregxNAME{} operation has two operands. The first operand is a
 register number, which is specified by an \ULEB{} number. The second operand
 is a \SLEB{} byte offset. The operation is the same as \DWOPbregn{} 
 except it uses the register and offset provided by the operands.
 
+\bb
+\itembfnl{\DWOPaspacebregxTARG~(udata REG, sdata OFFSET)\bbeb}
+\stackdiagrambbeb {ASPACE} {\textit{location}} {1-1}
+The \DWOPaspacebregxNAME{} operation has two immediate operands. The first operand is a
+register number REG, which is specified by an \ULEB{} number. The second operand
+is a \SLEB{} byte offset. 
+The operation pops one integer value that is a target architecture-specific address
+space identifier ASPACE.
+
+The operation is the same as \DWOPbregx{} 
+except that ASPACE is used as the address space identifier.
+\eb
 \end{enumerate}
 
 \section{Register Locations}
@@ -1046,23 +1132,27 @@ Dereferencing a composite location takes into account that the value
 may be spread across more than one of the pieces of the composite;
 the dereference operation reassembles the value from the component
 pieces.
+
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPderefTARG}
 \stackdiagrambbeb {LOC} {\textit{value}} {1-1}
-The \DWOPderefNAME{} operation pops a location $L$ from the
-top of the stack. The first $S$ bits, where $S$ is the
+The \DWOPderefNAME{} operation pops a location LOC from the
+top of the stack. The first SIZE bits, where SIZE is the
 size (in bits) of an address on the target machine, are retrieved
-from the location $L$ and pushed onto the stack as a value
+from the location LOC and pushed onto the stack as a value
 of the \generictype.
 
 \itembfnl{\DWOPderefsizeTARG~(\textit{unsigned} data1 SIZE)\bbeb}
 \stackdiagrambbeb {LOC} {\textit{value}} {1-1}
 The \DWOPderefsizeNAME{} operation takes a single 1-byte unsigned
-integral operand that specifies the size $S$, in bytes, of
-the value to be retrieved. The size $S$ must be no larger
+\bb
+integer
+\eb
+operand that specifies the size SIZE, in bytes, of
+the value to be retrieved. The size SIZE must be no larger
 than the size of the \generictype. The operation behaves like the
-\DWOPderef{} operation: it pops a location $L$ from the stack.
-The first $S$ bytes are retrieved from the location $L$,
+\DWOPderef{} operation: it pops a location LOC from the stack.
+The first SIZE bytes are retrieved from the location LOC,
 zero extended to the size of the \generictype, and pushed onto the
 stack as a value of the \generictype.
 
@@ -1070,58 +1160,79 @@ stack as a value of the \generictype.
 \stackdiagrambbeb {LOC} {\textit{value}} {1-1}
 The \DWOPdereftypeNAME{} operation takes two operands. The first
 operand is a 1-byte unsigned integer that specifies the byte size
-$S$ of the type given by the second operand. The second
+SIZE of the type given by the second operand. The second
 operand is an \ULEB{} integer that represents the offset of a
 debugging information entry in the current compilation unit, which
-must be a \DWTAGbasetype{} entry that provides the type $T$
-of the value to be retrieved. The size $S$ must be the same
-as the byte size of the base type represented by the type $T$.
-This operation pops a location $L$ from the stack. The first
-$S$ bytes are retrieved from the location $L$ and
-pushed onto the stack as a value of type $T$.
+must be a \DWTAGbasetype{} entry that provides the type T
+of the value to be retrieved. The size SIZE must be the same
+as the byte size of the base type represented by the type TYPE.
+This operation pops a location LOC from the stack. The first
+SIZE bytes are retrieved from the location LOC and
+pushed onto the stack as a value of type TYPE.
 
-\itembfnl{\DWOPxderefTARG}
+\bb
+\needlines{6}
+\itembfnl{\DWOPaspacederefTARG\footnote{\DWOPaspacederefNAME{} is a new name in
+	\DWARFVersionVI{} that replaces DW\_OP\_xderef used in \DWARFVersionV{}
+	and before. The two names may be treated as synonyns.}}
+	\index{DW\_OP\_xderef (deprecated) |see{DW\_OP\_aspace\_deref}}
 \stackdiagrambbeb {ASPACE, ADDR} {\textit{value}} {1-1, 2-1}
-The \DWOPxderefNAME{} operation provides an extended dereference
-mechanism. The entry at the top of the stack is treated as an address.
-The second stack entry is treated as an “address space identifier” for
-those architectures that support multiple address spaces. Both of
-these entries must have integral types. The top two stack entries
-are popped, and a data item is retrieved through an implementation-defined
-address calculation and pushed as the new stack top together with the
-\generictype. The size of the data retrieved from the dereferenced
-address is the size of the \generictype.
+The \DWOPaspacederefNAME{} operation pops top two stack entries,
+an address ADDR and
+an address space identifier ASPACE. The address ADDR must be an
+integer value that represents the offset into the address space
+ASPACE. The address space ASPACE must be an integer value
+that represents a target architecture-specific address space identifier.
+A value whose size is the size of the generic type is retrieved
+from the memory location whose address space is ASPACE and whose
+address is ADDR. The retrieved data is pushed onto the stack as a value
+of the \generictype.
 
-\itembfnl{\DWOPxderefsizeTARG~(\textit{unsigned} data1 SIZE)\bbeb}
+\itembfnl{\DWOPaspacederefsizeTARG\footnote{\DWOPaspacederefsizeNAME{} is a new name in
+	\DWARFVersionVI{} that replaces DW\_OP\_xderef\_size used in \DWARFVersionV{}
+	and before. The two names may be treated as synonyns.}
+	~(\textit{unsigned} data1 SIZE)\bbeb}
+	\index{DW\_OP\_xderef\_size (deprecated) |see{DW\_OP\_aspace\_deref\_size}}
 \stackdiagrambbeb {ASPACE, ADDR} {\textit{value}} {1-1, 2-1}
-The \DWOPxderefsizeNAME{} operation behaves like the \DWOPxderef{}
-operation. The entry at the top of the stack is treated as an address.
-The second stack entry is treated as an “address space identifier” for
-those architectures that support multiple address spaces. Both of these
-entries must have integral types. The top two stack entries are popped,
-and a data item is retrieved through an implementation-defined address
-calculation and pushed as the new stack top. In the \DWOPxderefsize{}
-operation, however, the size in bytes of the data retrieved from the
-dereferenced address is specified by the single operand. This operand
-is a 1-byte unsigned integral constant whose value may not be larger than
-the size of an address on the target machine. The data retrieved is zero 
-extended to the size of an address on the target machine before being
-pushed onto the expression stack together with the \generictype.
+The \DWOPaspacederefsizeNAME{} operation takes a single 1-byte unsigned integer operand
+that specifies the size SIZE, in bytes, of the value to be retrieved. It
+pops the top two stack entries, an address ADDR and an address space
+identifier ASPACE. The address ADDR must be an integer value that represents
+the offset into the address space ASPACE. The address space ASPACE must
+be an integer value that represents a target architecture-specific
+address space identifier. \DWOPaspacederefsize{} behaves like
+\DWOPaspacederef{} except a value whose size is SIZE (rather than the
+size of a generic type) is retrieved from the memory location whose
+address space is ASPACE and whose address is ADDR. The data retrieved is
+zero-extended to the size of the generic type, and pushed onto the stack
+as a value of the \generictype.
 
-\itembfnl{\DWOPxdereftypeTARG~(\textit{unsigned} data1 SIZE, ref\_udata REF\_DIE)}
+\itembfnl{\DWOPaspacedereftypeTARG\footnote{\DWOPaspacedereftypeNAME{} is a new name in
+	\DWARFVersionVI{} that replaces DW\_OP\_xderef\_type used in \DWARFVersionV{}
+	and before. The two names may be treated as synonyns.}
+	~(\textit{unsigned} data1 SIZE, ref\_udata REF\_DIE)}
+		\index{DW\_OP\_xderef\_type (deprecated) |see{DW\_OP\_aspace\_deref\_type}}
 \stackdiagrambbeb {ASPACE, ADDR} {\textit{value}} {1-1, 2-1}
-The \DWOPxdereftypeNAME{} operation behaves like the \DWOPxderefsize{}
-operation: it pops the top two stack entries, treats them as an address
-and an “address space identifier” for those architectures that support
-multiple address spaces, and pushes the value retrieved. In the
-\DWOPxdereftype{} operation, the size in bytes of the data retrieved from
-the dereferenced address is specified by the first operand. This operand
-is a 1-byte unsigned integral constant whose value is the same as the
-size of the base type referenced by the second operand. The second operand
-is an \ULEB{} integer that represents the offset of a debugging information
-entry in the current compilation unit, which must be a \DWTAGbasetype{}
-entry that provides the type of the data pushed.
-
+The \DWOPaspacedereftype{} operation takes two immediate operands.
+The first operand is a
+1-byte unsigned integer operand that specifies the byte size SIZE
+of the type given by the second operand. The second operand is
+an \ULEB{} integer that represents the offset of a debugging
+information entry in the current compilation unit, which must
+be a \DWTAGbasetype{} entry that provides the type T of the
+value to be retrieved. The size SIZE must be the same as the byte
+size of the base type represented by the type T. The operation
+pops the top two stack entries, an address ADDR and an address space 
+identifier ASPACE. The address ADDR must be an integer value that
+represents the offset into the address space ASPACE. The address
+space ASPACE must be an integer type value that represents a
+target architecture-specific address space identifier. 
+\DWOPaspacedereftypeNAME{} behaves like \DWOPaspacederef{} except a
+value whose size is SIZE (rather than the size of a generic type)
+is retrieved from the memory location whose address space is ASPACE
+and whose address is ADDR. That value is pushed onto the stack as
+a value of type T.
+\eb
 \end{enumerate}
 
 \needlines{6}
@@ -1133,14 +1244,22 @@ Locations may be modified by the following operations.
 \begin{enumerate}[1. ]
 \itembfnl{\DWOPoffsetTARG}
 The \DWOPoffset{} operation pops two stack entries. The first (top of stack)
-must be an integral type value, which represents a signed byte displacement.
+must be an
+\bb
+integer value,
+\eb
+which represents a signed byte displacement.
 The second must be a location. It forms an updated location by adding the
 given byte displacement to the offset component of the original location
 and pushes the updated location onto the stack.
 
 \itembfnl{\DWOPbitoffsetTARG}
 The \DWOPbitoffset{} operation pops two stack entries. The first (top of stack)
-must be an integral type value, which represents a signed bit displacement.
+must be an
+\bb
+integer
+\eb
+value, which represents a signed bit displacement.
 The second must be a location. It forms an updated location by adding the
 given bit displacement to the offset component of the original location and
 pushes the updated location onto the stack.

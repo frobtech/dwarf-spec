@@ -32,9 +32,14 @@
 \newdwfnamecommands{DWACCESSprotected}{DW\_ACCESS\_protected}
 \newdwfnamecommands{DWACCESSpublic}{DW\_ACCESS\_public}
 %
-% DW_ADDR
+% DW_ACLASS
 %
-\newdwfnamecommands{DWADDRnone}{DW\_ADDR\_none}
+\newdwfnamecommands{DWACLASSdefault}{DW\_ACLASS\_default}	% Replaces DW_ADDR_none
+
+%
+% DW_ASPACE
+%
+\newdwfnamecommands{DWASPACEdefault}{DW\_ASPACE\_default}
 %
 % DW_AT
 %
@@ -42,6 +47,7 @@
 \newdwfnamecommands{DWATaccessibility}{DW\_AT\_accessibility}
 \newdwfnamecommands{DWATaddrbase}{DW\_AT\_addr\_base}
 \newdwfnamecommands{DWATaddressclass}{DW\_AT\_address\_class}
+\newdwfnamecommands{DWATaddressspace}{DW\_AT\_address\_space}
 \newdwfnamecommands{DWATalignment}{DW\_AT\_alignment}
 \newdwfnamecommands{DWATallocated}{DW\_AT\_allocated}
 \newdwfnamecommands{DWATalloctype}{DW\_AT\_alloc\_type}
@@ -608,6 +614,10 @@
 \newdwfnamecommands{DWOPaddr}{DW\_OP\_addr}
 \newdwfnamecommands{DWOPaddrx}{DW\_OP\_addrx}
 \newdwfnamecommands{DWOPand}{DW\_OP\_and}
+\newdwfnamecommands{DWOPaspacebregx}{DW\_OP\_aspace\_bregx}
+\newdwfnamecommands{DWOPaspacederef}{DW\_OP\_aspace\_deref}				% Replace DW_OP_xderef
+\newdwfnamecommands{DWOPaspacederefsize}{DW\_OP\_aspace\_deref\_size}	% Replace DW_OP_xderef_size
+\newdwfnamecommands{DWOPaspacedereftype}{DW\_OP\_aspace\_deref\_type}	% Replace DW_OP_xderef_type
 \newdwfnamecommands{DWOPbitoffset}{DW\_OP\_bit\_offset}
 \newdwfnamecommands{DWOPbitpiece}{DW\_OP\_bit\_piece}
 \newdwfnamecommands{DWOPbra}{DW\_OP\_bra}
@@ -676,6 +686,7 @@
 \newdwfnamecommands{DWOPlitthirtyone}{DW\_OP\_lit31}
 \newdwfnamecommands{DWOPlouser}{DW\_OP\_lo\_user}
 \newdwfnamecommands{DWOPlt}{DW\_OP\_lt}
+\newdwfnamecommands{DWOPmem}{DW\_OP\_mem}
 \newdwfnamecommands{DWOPminus}{DW\_OP\_minus}
 %newdwfnamecommands{DWOPmod}{DW\_OP\_mod}				% Deprecate in V6
 \newdwfnamecommands{DWOPmodfloor}{DW\_OP\_mod\_floor}	% New in V6

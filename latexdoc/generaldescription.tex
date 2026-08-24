@@ -20,7 +20,13 @@ The set of tag names
 \addtoindexx{tag names|see{debugging information entry}}
 is listed in Table \refersec{tab:tagnames}.
 The debugging information entries they identify are
-described in Chapters 3, 4 and 5.
+described in Chapters
+\bb
+\refersec{chap:programscopeentries},
+\refersec{chap:dataobjectandobjectlistentries} and
+\refersec{chap:typeentries}.
+\eb
+
 
 \begin{table}[p]
 \caption{Tag names}
@@ -108,8 +114,14 @@ described in Chapters 3, 4 and 5.
 \end{table}
 
 
-\textit{The debugging information entry descriptions in
-Chapters 3, 4 and 5 generally include mention of
+\textit{The debugging information entry descriptions 
+in Chapters
+\bb
+\refersec{chap:programscopeentries},
+\refersec{chap:dataobjectandobjectlistentries} and
+\refersec{chap:typeentries}
+\eb
+generally include mention of
 most, but not necessarily all, of the attributes
 that are normally or possibly used with the entry.
 Some attributes, whose applicability tends to be
@@ -239,11 +251,16 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 	\addtoindexx{DW\_AT\_address\_class!use with subprogram and entry DIEs
 			     deprecated in V6}
 &\hyperlinki{chap:DWATaddressclasspointerorreferencetypes}
-        {Pointer or reference types}
-        {pointer or reference types}\db\bb\footnote{\DWATaddressclass{}
+        {Address\bbeb{} class of pointer or reference types}
+        {address class of pointer or reference types}\db\bb\footnote{\DWATaddressclass{}
 			may also be used with subprogram and
             entry DIEs in \DWARFVersionV{} and earlier.}\eb
 		\\
+\bbeb
+\DWATaddressspaceTARG
+&\hyperlinki{chap:DWATaddressspacepointerorreferencetypes}
+		{Address space of pointer or reference types}
+		{address space of pointer or reference types} \\
 \DWATaddrbaseTARG
 &\hyperlinki{chap:DWATaddrbaseforaddresstable}
         {Base offset for address table}
@@ -1465,7 +1482,7 @@ which is a \hyperlinkx{chap:classflag}{flag}.
 \bb
 \section{Address Classes and Address Spaces}
 \label{chap:addressclassesandaddressspaces}
-Some systems support different classes of addresses.
+\textit{Some systems support different classes of addresses.
 The address class may affect the representation of a
 pointer and how it is dereferenced. Normally, a pointer
 is represented as an address in the default memory address
@@ -1474,10 +1491,10 @@ and store instruction. On some systems with segmented
 memory models or global virtual address spaces, an
 alternative pointer representation may consist of a
 separate segment identifier and an offset within that
-segment.
+segment.}
 
 \needlines{7}
-Examples of alternate address classes include:
+\textit{Examples of alternate address classes include:
 \begin{itemize}
 \item
 x86 “far” pointers, which consist of a 16-bit segment
@@ -1492,16 +1509,34 @@ PA-RISC “long” pointers, which consist of a 32-bit segment
 the address space identifier to a free space register and
 using the explicit address space register number on the load
 or store instruction.
-\end{itemize}
+\item
+Tagged pointers, where unused bits are repurposed to store other information.
+\end{itemize}}
 
-Some systems may also support more than one memory address space.
+\textit{Some systems may also support more than one memory address space.
 There is always a default address space, and the default size of
-a pointer corresponds to the size of the default address space.
-The size of any other address space is not necessarily the same
-as the size of the default address space.
+a pointer corresponds to the size of the default address space.\db}
+
+\textit{Address spaces are used when the value of the address is 
+not sufficient to unambiguously identify the storage being referenced.
+They are often used when the memory has some contextual locality.
+For example, every compute unit within a GPU may have its own local
+storage. A consumer may need to refer the current thread or lane to
+identify which instance of the address space to refer to.}
+
+\textit{The size of any alternative address space is not necessarily
+the same as the size of the default address space. Consequently,
+the size of a pointer into an alternative address space is not
+necessarily the same size as a pointer into the target's default
+address space.}
+
+\textit{The storage referred to by different address spaces are not
+guaranteed to be independent of one another. For example, one address
+space might provide an alternate addressing scheme for the same
+storage as another address space.}
 
 \needlines{8}
-Examples of alternate address spaces include:
+\textit{Examples of alternate address spaces include:
 \begin{itemize}
 \item
 ”Harvard” architectures with separate code and data spaces.
@@ -1510,28 +1545,44 @@ Embedded systems with a separate address space for flash memory.
 \item
 Heterogeneous systems with local memory spaces for each GPU, or
 where large register files are mapped to their own address space.
-\end{itemize}
+\end{itemize}}
 \eb
 
 Any debugging information entry representing a pointer or reference type
 \db
-may have a \DWATaddressclass{} attribute, whose value is an integer
+may have a \DWATaddressclassDEFN{} attribute, whose value is an integer
 constant.  The set of permissible values is specific to
-each target architecture. The value \DWADDRnoneTARG, however,
-is common to all encodings, and means that no address class
+each target architecture. The value
+\DWACLASSdefaultTARG\footnote{\bb\DWACLASSdefault{} is new in \DWARFVersionVI.
+It replaces DW\_ADDR\_none,
+which was defined in \DWARFVersionV{} and before.
+The two may be treated as synonyms.\eb},
+\index{DW\_ADDR\_none (deprecated)|see{DW\_ACLASS\_default}}
+however, is common to all encodings, and means that no address class
 has been specified.
 \db
 
 \bb
-Address spaces are not guaranteed to be independent of one
-another; for example, one address space might provide an
-alternate addressing scheme for the same memory as another
-address space.
+Any debugging information entry representing a pointer or reference
+type may also have a \DWATaddressspace{} attribute, whose value is a
+non-negative integer constant that identifies the address space to
+which the pointer refers. The value \DWASPACEdefault{} identifies
+the default address space; other values and their uses are defined
+by the ABI.
 
-Address space identifiers are used by the DW\_OP\_xderef*
-operations (see Section \refersec{chap:dereferencingoperations}).
+On multi-processor targets that support address spaces that are local
+to a processor or a thread, a current thread may be required to
+identify the instance of the address space that a memory operation
+refers to. Likewise on vectorized processors with address spaces that
+are local to a lane, a current lane may be required to identify the
+instance of the address space that a memory operation refers to.
+
+Address space identifiers are also used by the DWARF operations
+\DWOPmem{} (see Section \refersec{chap:memorylocations}),
+\DWOPaspacebregx{} (see Section \refersec{chap:memorylocations})
+and \DWOPaspacederef* (see Section
+\refersec{chap:dereferencingoperations}).
 \eb
-
 
 \needlines{12}
 \section{Non-Defining Declarations and Completions}

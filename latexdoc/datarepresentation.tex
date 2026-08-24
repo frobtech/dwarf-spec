@@ -2128,6 +2128,10 @@ Table \referfol{tab:attributeencodings}.
 					&0x98&  \CLASSreference \\
 \bbeb
 \DWATtag~\ddag		&0x99&	\CLASSconstant \\
+\bbeb
+\DWATaddressspace~\ddag
+					&0x9a&	\CLASSconstant
+								\addtoindexx{address space attribute}  \\
 
 \DWATlouser			& 0x2000 & --- \addtoindexx{low user attribute encoding}  \\
 \DWAThiuser			&\xiiifff& --- \addtoindexx{high user attribute encoding} \\
@@ -2948,7 +2952,10 @@ Table \refersec{tab:dwarfoperationencodings}.
 \DWOPpick			&0x15& 1 & 1-byte stack index   \\
 \DWOPswap			&0x16& 0 &   \\
 \DWOProt			&0x17& 0 &   \\
-\DWOPxderef			&0x18& 0 &   \\
+\DWOPaspacederef\footnote{The name \DWOPaspacederefNAME{} replaces the name
+	DW\_OP\_xderef used in \DWARFVersionV{} and before.}~\ddag
+	\index{DW\_OP\_xderef (obsolete)|see{DW\_OP\_aspace\_deref}}
+					&0x18& 0 &   \\
 \DWOPabs			&0x19& 0 &   \\
 \DWOPand			&0x1a& 0 &   \\
 \DWOPdiv			&0x1b& 0 &   \\
@@ -2998,7 +3005,10 @@ Table \refersec{tab:dwarfoperationencodings}.
 					&      &   & \SLEB{} offset \\
 \DWOPpiece{} 		& 0x93 & 1 & \ULEB{} size of piece \\
 \DWOPderefsize{} 	& 0x94 & 1 & 1-byte size of data retrieved \\
-\DWOPxderefsize{} 	& 0x95 & 1 & 1-byte size of data retrieved \\
+\DWOPaspacederefsize{}\footnote{The name \DWOPaspacederefsizeNAME{} replaces the name
+	DW\_OP\_xderef\_size used in \DWARFVersionV{} and before.}~\ddag
+	\index{DW\_OP\_xderef (obsolete)|see{DW\_OP\_aspace\_deref}}
+					& 0x95 & 1 & 1-byte size of data retrieved \\
 \DWOPnop{} 			& 0x96 & 0 & \\
 \bb
 \DWOPpushobjectlocation\footnote{\DWOPpushobjectlocation{} is a new name in
@@ -3044,15 +3054,20 @@ share the same encoding.}
                     &      &   & \ULEB{} constant offset \\
 \DWOPdereftype    	& 0xa6 & 2 & 1-byte size, \\*
                     &      &   & \ULEB{} type entry offset \\
-\DWOPxdereftype     & 0xa7 & 2 & 1-byte size, \\*
+\DWOPaspacedereftype\footnote{The name \DWOPaspacedereftypeNAME{} replaces the name
+	DW\_OP\_xderef\_type used in \DWARFVersionV{} and before.}~\ddag
+	\index{DW\_OP\_xderef_type (obsolete)|see{DW\_OP\_aspace\_deref\_type}}
+					& 0xa7 & 2 & 1-byte size, \\*
                     &      &   & \ULEB{} type entry offset \\
 \DWOPconvert		& 0xa8 & 1 & \ULEB{} type entry offset \\
 \DWOPreinterpret	& 0xa9 & 1 & \ULEB{} type entry offset \\
 \bb
 \DWOPregvalbits~\ddag&0xaa & 1 & \ULEB{} field size, \\*
-					&   &TOS~\dag  &integer bit offset, \\*
+					&      &TOS~\dag
+							   & integer bit offset, \\*
 \eb
-					&	&TOS~-~1   &integer register number \\
+					&	   &TOS~-~1
+							   & integer register number \\
 \bbeb
 \DWOPpushlane~\ddag	& 0xab & 0 & \\
 \bbeb
@@ -3065,6 +3080,14 @@ share the same encoding.}
 \DWOPundefined~\ddag& 0xaf & 0 & \\
 \bbeb
 \DWOPmodfloor~\ddag	& 0xb0 & 0 & \\
+\bbeb
+\DWOPmem~\ddag		& 0xb1 & 0 & \\
+\bb
+\DWOPaspacebregx~\ddag
+					& 0xb2 & 2 & \ULEB{} register number, \\*
+					&	   &   & \SLEB{} byte displacement \\
+\eb
+
 %
 % Extensions ranges...
 %
@@ -3449,9 +3472,18 @@ defined language.
 \section{Address Class Encodings}
 \label{datarep:addressclassencodings}
 
-The value of the common
+The value of the default
 \addtoindex{address class} encoding
-\DWADDRnone{} is 0.
+\DWACLASSdefault{}\bbeb{} is 0.
+
+\bb
+\section{Address Space Encodings}
+\label{datarep:addressspaceencodings}
+
+The value of the default
+\addtoindex{address space} encoding
+\DWASPACEdefault{} is 0.
+\eb
 
 \needlines{16}
 \section{Identifier Case}
@@ -4427,6 +4459,8 @@ code, and the attribute value.
 \DWATname,
 \DWATaccessibility,
 \DWATaddressclass,
+\bbeb
+\DWATaddressspace,
 \DWATalignment,
 \DWATallocated,
 \DWATartificial,
