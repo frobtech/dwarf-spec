@@ -198,7 +198,7 @@ relocation.
 
 \item A DWARF expression may contain a \DWOPaddr{} (see Section
 \bb
-\refersec{chap:memorylocations})
+\refersec{chap:memorylocationoperations})
 \eb
 which contains a location within
 the virtual address space of the program, and require relocation.
@@ -871,7 +871,7 @@ is provided.
 
 \bb
 \item \HFNsupid\footnote{\HFNsupid{} is a new name replacing the
-name sup\_checksum\addtoindexx{sup\_checksum (obsolete)} used in \DWARFVersionV.}
+name sup\_checksum\addtoindexx{sup\_checksum (deprecated)} used in \DWARFVersionV.}
 (array of \HFTubyte) \\
 \eb
 An implementation-defined integer constant value that
@@ -2335,7 +2335,7 @@ in the \sixtyfourbitdwarfformat, it is an 8-byte unsigned value
 \needlines{6}
 \bb
 \item \CLASSlocexpr\footnote{Class \CLASSlocexpr{} is new in \DWARFVersionVI.
-Class exprloc\addtoindexx{exprloc (obsolete)}
+Class exprloc\addtoindexx{exprloc (deprecated)}
 from \DWARFVersionV{} was split into two classes: \CLASSlocexpr{}
 and \CLASSvalexpr.}
 \\
@@ -2645,7 +2645,7 @@ it is an 8-byte unsigned value (see Section
 \needlines{5}
 \bb
 \item \CLASSvalexpr\footnote{Class \CLASSvalexpr{} is new in \DWARFVersionVI.
-Class exprloc\addtoindexx{exprloc (obsolete)}
+Class exprloc\addtoindexx{exprloc (deprecated)}
 from \DWARFVersionV{} was split into two classes: \CLASSlocexpr{}
 and \CLASSvalexpr.}
 \\
@@ -2904,10 +2904,23 @@ gives algorithms for encoding and decoding these forms.}
 A \addtoindexx{DWARF expression!operator encoding}
 DWARF expression is stored in a \nolink{block} of contiguous
 bytes. The bytes form a sequence of operations. Each operation
-is a 1-byte code that identifies that operation, followed by
-zero or more bytes of additional data. The encodings for the
-operations are described in
+is
+\bb
+traditionally
+\eb
+a 1-byte code that identifies that operation, followed by
+zero or more bytes of additional data.
+\bb
+Beginning with \DWARFVersionVI{}, an extended range of operation
+codes is defined that consists of the \DWOPproducerextended{} operation
+code followed by an \ULEB{} extended operation subcode. 
+\eb
+The encodings for the operations are described in
 Table \refersec{tab:dwarfoperationencodings}.
+\bb
+The encodings for the extended operations are described in
+Table \refersec{tab:dwarfextendedoperationencodings}.
+\eb
 
 \needlines{10}
 \begin{centering}
@@ -2924,8 +2937,8 @@ Table \refersec{tab:dwarfoperationencodings}.
   \multicolumn{4}{l}{\emph{Continued on next page}}
 \endfoot
   \hline
-  \multicolumn{2}{l}{\ddagnewinversionx} &
-  \multicolumn{2}{l}{\dag~TOS indicates parameter on top of stack}
+  \multicolumn{1}{l}{\ddagnewinversionx} &
+  \multicolumn{3}{l}{\dag~TOS indicates parameter on top of stack}
 \endlastfoot
 
 \textit{Reserved}	&0x01& - & \\
@@ -2954,7 +2967,7 @@ Table \refersec{tab:dwarfoperationencodings}.
 \DWOProt			&0x17& 0 &   \\
 \DWOPaspacederef\footnote{The name \DWOPaspacederefNAME{} replaces the name
 	DW\_OP\_xderef used in \DWARFVersionV{} and before.}~\ddag
-	\index{DW\_OP\_xderef (obsolete)|see{DW\_OP\_aspace\_deref}}
+	\index{DW\_OP\_xderef (deprecated)|see{DW\_OP\_aspace\_deref}}
 					&0x18& 0 &   \\
 \DWOPabs			&0x19& 0 &   \\
 \DWOPand			&0x1a& 0 &   \\
@@ -3005,33 +3018,28 @@ Table \refersec{tab:dwarfoperationencodings}.
 					&      &   & \SLEB{} offset \\
 \DWOPpiece{} 		& 0x93 & 1 & \ULEB{} size of piece \\
 \DWOPderefsize{} 	& 0x94 & 1 & 1-byte size of data retrieved \\
-\DWOPaspacederefsize{}\footnote{The name \DWOPaspacederefsizeNAME{} replaces the name
-	DW\_OP\_xderef\_size used in \DWARFVersionV{} and before.}~\ddag
-	\index{DW\_OP\_xderef (obsolete)|see{DW\_OP\_aspace\_deref}}
-					& 0x95 & 1 & 1-byte size of data retrieved \\
+\multicolumn{4}{l}{\DWOPaspacederefsize{}\bb\footnote{The name
+\DWOPaspacederefsizeNAME{} replaces the name
+DW\_OP\_xderef\_size used in \DWARFVersionV{} and before.}~\ddag} \\
+\index{DW\_OP\_xderef (deprecated)|see{DW\_OP\_aspace\_deref}}
+					& 0x95 & 1 & 1-byte size of data retrieved 
+\eb
+\\
 \DWOPnop{} 			& 0x96 & 0 & \\
-\bb
-\DWOPpushobjectlocation\footnote{\DWOPpushobjectlocation{} is a new name in
-\DWARFVersionVI{} that replaces DW\_OP\_push\_object\_address. 
-\addtoindexx{DW\_OP\_push\_object\_address (obsolete)}
-The new name
-reflects the more general nature of locations compared to addresses in
-Version 6. The two names can generally be considered synonyms and thus
-share the same encoding.}~\ddag 
+\multicolumn{4}{l}{\DWOPpushobjectlocation\bb\footnote{The name
+\DWOPpushobjectlocationNAME{} replaces the name
+DW\_OP\_push\_object\_address used in \DWARFVersionV{} and before.}~\ddag} \\
+\index{DW\_OP\_push\_object\_address (deprecated)|see{\DWOPpushobjectlocationNAME}}
 					& 0x97 & 0 &
 \eb
 \\
 \DWOPcalltwo		& 0x98 & 1 & 2-byte offset of DIE \\
 \DWOPcallfour		& 0x99 & 1 & 4-byte offset of DIE \\
-\DWOPcallref		& 0x9a & 1 & 4\dash\ or 8-byte offset of DIE \\
-\bb
-\DWOPformtlslocation\footnote{\DWOPformtlslocation{} is a new name in
-\DWARFVersionVI{} that replaces DW\_OP\_form\_tls\_address.
-\addtoindexx{DW\_OP\_form\_tls\_address (obsolete)}
-The new name
-reflects the more general nature of locations compared to addresses in
-Version 6. The two names can generally be considered synonyms and thus
-share the same encoding.}	
+\DWOPcallref		& 0x9a & 1 & 4- or 8-byte offset of DIE \\
+\multicolumn{4}{l}{\DWOPformtlslocation\bb\footnote{The name
+\DWOPformtlslocationNAME{} replaces the name
+DW\_OP\_form\_tls\_address used in \DWARFVersionV{} and before.}~\ddag}	\\
+\index{DW\_OP\_form\_tls\_address (deprecated)|see{\DWOPformtlslocationNAME}}
 					& 0x9b & 0 &
 \eb
 \\
@@ -3054,10 +3062,13 @@ share the same encoding.}
                     &      &   & \ULEB{} constant offset \\
 \DWOPdereftype    	& 0xa6 & 2 & 1-byte size, \\*
                     &      &   & \ULEB{} type entry offset \\
-\DWOPaspacedereftype\footnote{The name \DWOPaspacedereftypeNAME{} replaces the name
-	DW\_OP\_xderef\_type used in \DWARFVersionV{} and before.}~\ddag
-	\index{DW\_OP\_xderef_type (obsolete)|see{DW\_OP\_aspace\_deref\_type}}
-					& 0xa7 & 2 & 1-byte size, \\*
+\multicolumn{4}{l}{\DWOPaspacedereftype\bb\footnote{The name
+\DWOPaspacedereftypeNAME{} replaces the name
+DW\_OP\_xderef\_type used in \DWARFVersionV{} and before.}~\ddag} \\
+\index{DW\_OP\_xderef\_type (deprecated)|see{DW\_OP\_aspace\_deref\_type}}
+					& 0xa7 & 2 & 1-byte size, 
+\eb
+\\*
                     &      &   & \ULEB{} type entry offset \\
 \DWOPconvert		& 0xa8 & 1 & \ULEB{} type entry offset \\
 \DWOPreinterpret	& 0xa9 & 1 & \ULEB{} type entry offset \\
@@ -3091,19 +3102,55 @@ share the same encoding.}
 %
 % Extensions ranges...
 %
-\bbeb
-\DWOPextended~\ddag & 0xde & 1~+ & \\
-\bbeb
-\DWOPuserextended~\ddag
-					& 0xdf & 1~+ & \\
+\bb
+\DWOPextended~\ddag & 0xde & 1~+ 
+						& \textit{See Table \referfol{tab:dwarfextendedoperationencodings}} \\*
+\multicolumn{4}{l}{\DWOPproducerextended~\ddag} \\
+					& 0xdf & 1~+ & 
+\eb
+\\
 
-\DWOPlouser			& 0xe0 && \\
+\DWOPlouser\footnote{\bb{}The traditional user extension range is retained for
+					 backward compatibility. However, its use is deprecated.
+					 Producers are encouraged to instead use the DW\_OP\_producer\_extended
+					 prefix and register extensions as described in
+					 \refersec{chap:producerextenedoperations.}
+					 \eb}
+					& 0xe0 && \\
 \DWOPhiuser			& \xff && \\
 
 \end{longtable}
 \end{centering}
 
-\db
+\bb
+The \DWOPextended{} prefix operation is reserved to DWARF to extend the number
+of DWARF operations beyond the limit imposed by the 1-byte representation.
+The names of operations in this range all begin with the prefix \DWOPEXT.
+\needlines{10}
+\begin{centering}
+\setlength{\extrarowheight}{0.1cm}
+\begin{longtable}{l|c|c|l}
+  \caption{DWARF extended operation encodings} \label{tab:dwarfextendedoperationencodings} \\
+  \hline 
+  \bfseries Extended &\bfseries \ULEB{} &\bfseries Extended &               \\
+  \bfseries Operation&\bfseries Subcode &\bfseries Operands &\bfseries Notes\\ \hline
+\endfirsthead
+  \bfseries Extended & 		                 &\bfseries No. of &\\
+  \bfseries Operation&\bfseries \ULEB{} Code &\bfseries Operands &\bfseries Notes\\ \hline
+\endhead
+  \hline
+  \multicolumn{4}{l}{\emph{Continued on next page}}
+\endfoot
+  \hline
+  \multicolumn{2}{l}{\ddagnewinversionx} &
+  \multicolumn{2}{l}{\dag~TOS indicates parameter on top of stack}
+\endlastfoot
+
+\textit{Reserved}	&0x00& 0 & \textit{Reserved to DWARF} \\
+
+\end{longtable}
+\end{centering}
+\eb
 
 \subsection{Location Lists}
 \label{datarep:locationlists}
@@ -3461,7 +3508,8 @@ defined language.
 \DWLNAMENim~\ddag			&0x002f &0 \\
 \DWLNAMEErlang~\ddag		&0x0030 &1 \\
 \DWLNAMEElixir~\ddag		&0x0031 &1 \\
-\DWLNAMEGleam~\ddag			&0x0032 &0
+\DWLNAMEGleam~\ddag			&0x0032 &0 \\
+\DWLNAMERoc~\ddag			&0x0033 &0
 \eb
 \\
 \DWLNAMElouser				&0x8000 &  \\

@@ -514,6 +514,7 @@
 \newdwfnamecommands{DWLNAMEPLI}{DW\_LNAME\_PLI}					\newcommand{\PLI}{\addtoindex{PL/I}}
 \newdwfnamecommands{DWLNAMEPython}{DW\_LNAME\_Python}			\newcommand{\Python}{\addtoindex{Python}}
 \newdwfnamecommands{DWLNAMERenderScript}{DW\_LNAME\_RenderScript}\newcommand{\RenderScript}{\addtoindex{RenderScript}}
+\newdwfnamecommands{DWLNAMERoc}{DW\_LNAME\_Roc}					\newcommand{\Roc}{\addtoindex{Roc}}
 \newdwfnamecommands{DWLNAMERuby}{DW\_LNAME\_Ruby}				\newcommand{\Ruby}{\addtoindex{Ruby}}
 \newdwfnamecommands{DWLNAMERust}{DW\_LNAME\_Rust}				\newcommand{\Rust}{\addtoindex{Rust}}
 \newdwfnamecommands{DWLNAMESwift}{DW\_LNAME\_Swift}				\newcommand{\Swift}{\addtoindex{Swift}}
@@ -664,8 +665,6 @@
 \newdwfnamecommands{DWOPeq}{DW\_OP\_eq}
 \newdwfnamecommands{DWOPextended}{DW\_OP\_extended}
 \newdwfnamecommands{DWOPfbreg}{DW\_OP\_fbreg}
-% The following line is temporary -- delete when 230524.1 is completed
-%newdwfnamecommands{DWOPformtlsaddress}{DW\_OP\_form\_tls\_address}
 \newdwfnamecommands{DWOPformtlslocation}{DW\_OP\_form\_tls\_location}
 \newdwfnamecommands{DWOPge}{DW\_OP\_ge}
 \newdwfnamecommands{DWOPgt}{DW\_OP\_gt}
@@ -703,9 +702,8 @@
 \newdwfnamecommands{DWOPpiece}{DW\_OP\_piece}
 \newdwfnamecommands{DWOPplus}{DW\_OP\_plus}
 \newdwfnamecommands{DWOPplusuconst}{DW\_OP\_plus\_uconst}
+\newdwfnamecommands{DWOPproducerextended}{DW\_OP\_producer\_extended}
 \newdwfnamecommands{DWOPpushlane}{DW\_OP\_push\_lane}
-% The following line is temporary -- delete when 230524.1 is completed
-%newdwfnamecommands{DWOPpushobjectaddress}{DW\_OP\_push\_object\_address}
 \newdwfnamecommands{DWOPpushobjectlocation}{DW\_OP\_push\_object\_location}
 \newdwfnamecommands{DWOPregn}{DW\_OP\_reg<n>}								% Generic DW_OP_reg[0..31] name
 \newdwfnamecommands{DWOPregzero}{DW\_OP\_reg0}
@@ -730,10 +728,9 @@
 \newdwfnamecommands{DWOPstackvalue}{DW\_OP\_stack\_value}
 \newdwfnamecommands{DWOPswap}{DW\_OP\_swap}
 \newdwfnamecommands{DWOPundefined}{DW\_OP\_undefined}
-\newdwfnamecommands{DWOPuserextended}{DW\_OP\_user\_extended}
-\newdwfnamecommands{DWOPxderef}{DW\_OP\_xderef}
-\newdwfnamecommands{DWOPxdereftype}{DW\_OP\_xderef\_type}
-\newdwfnamecommands{DWOPxderefsize}{DW\_OP\_xderef\_size}
+%\newdwfnamecommands{DWOPxderef}{DW\_OP\_xderef}
+%\newdwfnamecommands{DWOPxdereftype}{DW\_OP\_xderef\_type}
+%\newdwfnamecommands{DWOPxderefsize}{DW\_OP\_xderef\_size}
 \newdwfnamecommands{DWOPxor}{DW\_OP\_xor}
 %
 % DW_OP_EXT
@@ -885,7 +882,7 @@
 %
 \newcommand{\dotdebugabbrev}{\addtoindex{\texttt{.debug\_abbrev}}}
 \newcommand{\dotdebugaddr}{\addtoindex{\texttt{.debug\_addr}}}
-\newcommand{\dotdebugaranges}{\addtoindex{\texttt{.debug\_aranges}}}		% Made obsolete in V6
+\newcommand{\dotdebugaranges}{\addtoindex{\texttt{.debug\_aranges}}}		% Deprecated in V6
 \newcommand{\dotdebugdwp}{\addtoindex{\texttt{.debug\_dwp}}}
 \newcommand{\dotdebugframe}{\addtoindex{\texttt{.debug\_frame}}}
 \newcommand{\dotdebuginfo}{\addtoindex{\texttt{.debug\_info}}}
@@ -901,7 +898,7 @@
 %
 \newcommand{\dotdebugabbrevdwo}{\addtoindex{\texttt{.debug\_abbrev.dwo}}}
 \newcommand{\dotdebugaddrdwo}{\addtoindex{\texttt{.debug\_addr.dwo}}}
-\newcommand{\dotdebugarangesdwo}{\addtoindex{\texttt{.debug\_aranges.dwo}}}	% Made obsolete in V6
+\newcommand{\dotdebugarangesdwo}{\addtoindex{\texttt{.debug\_aranges.dwo}}}		% Deprecated in V6
 \newcommand{\dotdebugframedwo}{\addtoindex{\texttt{.debug\_frame.dwo}}}
 \newcommand{\dotdebuginfodwo}{\addtoindex{\texttt{.debug\_info.dwo}}}
 \newcommand{\dotdebuglinedwo}{\addtoindex{\texttt{.debug\_line.dwo}}}
