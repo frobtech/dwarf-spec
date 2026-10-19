@@ -4861,7 +4861,7 @@ Figure \referfol{fig:propertyexampledwarfencoding}.
         ...
     \DWTAGproperty                      ! property PropFromMethods: integer
         \DWATaccessibility(\DWACCESSpublic)
-	    \DWATname("PropFromMethods")
+        \DWATname("PropFromMethods")
         \DWTAGpropertygetter           !          read GetProp
             \DWATpropertyforward(ref to GetProp)
         \DWTAGpropertysetter           !          write SetProp;    
@@ -4883,17 +4883,17 @@ Figure \referfol{fig:propertyexampledwarfencoding}.
         \DWATaccessibility(\DWACCESSprivate)
         \DWATname("GetValue")           !        (x: word; AIndex: Integer): char;
         \DWATtype(ref to char)
-        \DWTAGformalparameter          ! implicit _this
-        \DWTAGformalparameter          ! x (no default specified)
-        \DWTAGformalparameter          ! AIndex
-             \DWATdefaultvalue         !
-                 \DWOPlitone              ! default index =1
         ...
     \DWTAGproperty                      ! property Indexed[x: word]: char index 1 
         \DWATaccessibility(\DWACCESSpublic)
         \DWATname("Indexed")
         \DWTAGpropertygetter           !          read GetValue;
             \DWATpropertyforward(ref to GetValue)
+        \DWTAGformalparameter          ! implicit _this
+        \DWTAGformalparameter          ! x (no default specified)
+        \DWTAGformalparameter          ! AIndex
+             \DWATdefaultvalue         !
+                 \DWOPlitone              ! default index =1
     !
     ! Stored property
     !
