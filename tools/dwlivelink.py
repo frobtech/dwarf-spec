@@ -337,7 +337,13 @@ def check_targi(count,l,f,linenum,linkclasses,linki,linkt):
             ltargprinta = "\\livetarg"
             (left,lli,rest) = l.partition(ltargi)
             if not ltargi == lli:
-                continue
+                ltargi = "\\hypertarget{"
+                ltargprinta = "\\hypertarget"
+                (left,lli,rest) = l.partition(ltargi)
+                if not ltargi == lli:
+                    continue
+                else:
+                    print("***\hyper...") 
         (l2,lli2,llname) = rest.partition("}")
         #print("l2 = ",l2)
         chapname = l2
