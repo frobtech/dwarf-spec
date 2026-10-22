@@ -885,9 +885,9 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 	\texttt{DW\_AT\_vtable\_elem\_location}
 		\addtoindexx{DW\_AT\_vtable\_elem\_location (deprecated)},
 	which is deprecated.}
-&\hyperlinki{chap:DWATvtableelemindexvirtualfunctiontablevtableslotindex}
-        {Virtual function vtable slot index}
-        {virtual function vtable slot index} \\
+&\hyperlinki{chap:DWATvtableelemindexvirtualtablevtableslotindex}
+        {Vtable slot index}
+        {vtable slot index} \\
 \DWATvtablefortypeTARG
 &\hyperlinki{chap:DWATvtablefortypereference}
 		{Type corresponding to a vtable}
@@ -895,7 +895,7 @@ The attributes are listed in Table \referfol{tab:attributenames}.
 \DWATvtablelocationTARG
 &\hyperlinki{chap:DWATvtablelocationlocationofthevirtualtable}
 		{Location of the virtual table}
-		{location of the virtual table} \\
+		{location of the virtual table}
 \eb
 \\
 \end{longtable}
@@ -955,6 +955,7 @@ Attribute value forms belong
 \addtoindexx{tag names!list of}
 to one of the classes shown in Table \referfol{tab:classesofattributevalue}.
 
+\clearpage
 \begin{longtable}{P{3cm}|P{11cm}}
 \caption{Classes of attribute value}
 \label{tab:classesofattributevalue} \\
@@ -1787,7 +1788,7 @@ or \DWOPcallref{} DWARF expression operator
 Any debugging information entry describing an entity that has
 a machine code address or range of machine code addresses
 \bb
-or virtual tables (see Section \refersec{chap:virtualfunctiontableentries}),
+or virtual tables (see Section \refersec{chap:virtualtableentries}),
 \eb
 which includes compilation units, module initialization,
 subroutines, lexical \nolink{blocks},

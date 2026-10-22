@@ -325,9 +325,9 @@ information entry representing the declaration of the item
 whose name appears in the namelist.
 
 \bb
-\section{Virtual Function Table (vtable) Entries}
-\label{chap:virtualfunctiontableentries}
-A virtual function table (vtable) is represented by a debugging
+\section{Virtual Table (vtable) Entries}
+\label{chap:virtualtableentries}
+A virtual table (vtable) is represented by a debugging
 information entry with the tag \DWTAGvtableTARG. It may have the
 following attributes:
 \begin{enumerate}
@@ -345,8 +345,10 @@ entry represents an object created by the compiler that does not correspond
 directly to source code.
 \end{enumerate}
 
-\textit{A virtual function table entry allow a debugger to associate a vtable
+\textit{A virtual table entry allow a debugger to associate a vtable
 with the corresponding class type, in order to downcast a pointer whose type
 is "pointer-to-base-class" to a pointer with type "pointer-to-derived-class,"
 using the vtable pointer of the object.}
+
+For an example, see Section \refersec{app:virtualfunctionexampleexample}.
 \eb

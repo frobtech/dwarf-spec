@@ -5112,3 +5112,64 @@ Figure~\ref{fig:recursivepartofvariadictemplateexampledwarfencoding}:
 Figure~\ref{fig:recursivepartofvariadictemplateexampledwarfencoding}:
     Recursive Part of Variadic Template Example: DWARF Encoding \textit{(concluded)}
 \end{figure}
+
+\needlines{10}
+\clearpage
+\bb
+\section{Virtual Table Example}
+\label{app:virtualtableexample}
+
+Consider a C++ class with a virtual table as shown in
+Figure \referfol{fig:virtualtableexampleCplusplussource}.
+\eb
+
+\begin{figure}[ht]
+\begin{nlnlisting}
+
+class MyClass {
+public:
+    virtual void doSomething();
+    int myData; // 4 bytes
+};
+
+\end{nlnlisting}
+\caption{Virtual Table Example: \Cplusplus Source}
+\label{fig:virtualtableexampleCplusplussource}
+\end{figure}
+
+\bb
+A DWARF representation for this example, with many details elided,
+is shown in Figure \referfol{fig:virtualtableeexampledwarfencoding}.
+\eb
+
+\begin{figure}[ht]
+\begin{dwflisting}
+\begin{alltt}
+
+    \DWTAGclasstype
+        \DWATname("MyClass")
+        \DWATbytesize(16)
+        \DWATvtablelocation(\DWOPderef)
+
+        \DWTAGmember
+            \DWATname("myData")
+            \DWATtype((reference to 'int' type>)
+            \DWATdatamemberlocation(8)
+
+        \DWTAGsubprogram
+            \DWATname("doSomething")
+            \DWATvirtuality(DW_VIRTUALITY_virtual)
+            \DWATvtableelemindex(0)
+            \DWATdeclaration(1)
+
+    \DWTAGvtable
+        \DWATartificial(1)
+        \DWATlocation(<address of the vtable>)
+        \DWATvtablefortype(<reference to MyClass class>)
+
+\end{alltt}
+\end{dwflisting}
+\caption{Virtual Table Example: DWARF Encoding}
+\label{fig:virtualtableeexampledwarfencoding}
+\end{figure}
+
