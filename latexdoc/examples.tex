@@ -3881,9 +3881,12 @@ label3:
 \clearpage
 \section{String Type Examples}
 \label{app:stringtypeexamples}
+
+\subsection{Simple String Type Examples}
+\label{app:simplestringtypeexamples}
 Consider the \addtoindex{Fortran 2003} string type example source in
-Figure \referfol{fig:stringtypeexamplesource}. The DWARF representation in
-Figure \refersec{fig:stringtypeexampledwarf} is appropriate.
+Figure \referfol{fig:stringtypeexamplessource}. The DWARF representation in
+Figure \refersec{fig:stringtypeexamplesdwarf} is appropriate.
 
 \begin{figure}[ht]
 \addtoindexx{ISO 10646 character set standard}
@@ -3911,8 +3914,8 @@ Figure \refersec{fig:stringtypeexampledwarf} is appropriate.
             write (*,*) trim (hello_world)
         end program character_kind
 \end{nlnlisting}
-\caption{String type example: source}
-\label{fig:stringtypeexamplesource}
+\caption{String type examples: source}
+\label{fig:stringtypeexamplessource}
 \end{figure}
 
 \begin{figure}[ht]
@@ -3920,50 +3923,192 @@ Figure \refersec{fig:stringtypeexampledwarf} is appropriate.
 \begin{alltt}
 
 1\$: \DWTAGbasetype
-        \DWATencoding (\DWATEASCII)
+        \DWATencoding(\DWATEASCII)
 
 2\$: \DWTAGbasetype
-        \DWATencoding (\DWATEUCS)
-        \DWATbytesize (4)
+        \DWATencoding(\DWATEUCS)
+        \DWATbytesize(4)
 
 3\$: \DWTAGstringtype
-        \DWATbytesize (10)
+        \DWATbytesize(10)
 
 4\$: \DWTAGconsttype
-        \DWATtype (reference to 3\$)
+        \DWATtype(reference to 3\$)
 
 5\$: \DWTAGstringtype
-        \DWATtype (1\$)
-        \DWATstringlength ( ... )
-        \DWATstringlengthbytesize ( ... )
-        \DWATdatalocation ( ... )
+        \DWATtype(1\$)
+        \DWATstringlength( ... )
+        \DWATstringlengthbytesize( ... )
+        \DWATdatalocation( ... )
 
 6\$: \DWTAGstringtype
-        \DWATtype (2\$)
-        \DWATstringlength ( ... )
-        \DWATstringlengthbytesize ( ... )
-        \DWATdatalocation ( ... )
+        \DWATtype(2\$)
+        \DWATstringlength( ... )
+        \DWATstringlengthbytesize( ... )
+        \DWATdatalocation( ... )
 
 7\$: \DWTAGvariable
-        \DWATname (alphabet)
-        \DWATtype (5\$)
-        \DWATlocation ( ... )
+        \DWATname("alphabet")
+        \DWATtype(5\$)
+        \DWATlocation( ... )
 
 8\$: \DWTAGconstant
-        \DWATname (all\_digits)
-        \DWATtype (4\$)
-        \DWATconstvalue ( ... )
+        \DWATname("all\_digits")
+        \DWATtype(4\$)
+        \DWATconstvalue( ... )
 
 9\$: \DWTAGvariable
-        \DWATname (hello\_world)
-        \DWATtype (6\$)
-        \DWATlocation ( ... )
+        \DWATname("hello\_world")
+        \DWATtype(6\$)
+        \DWATlocation( ... )
 
 \end{alltt}
 \end{dwflisting}
-\caption{String type example: DWARF representation}
-\label{fig:stringtypeexampledwarf}
+\caption{String type examples: DWARF representation}
+\label{fig:stringtypeexamplesdwarf}
 \end{figure}
+
+\clearpage
+\bb
+\subsection{Deferred-Length String Type Example}
+\label{app:deferredlengthstringtypeexample}
+Consider a deferred-length string in Fortran, as declared in
+Figure \referfol{fig:deferredlengthstringtypeexamplesource},
+where the compiler represents the string as a descriptor with
+two fields — a pointer to the data and a length.
+\eb
+\begin{figure}[ht]
+\begin{nlnlisting}
+
+      character (:), allocatable :: s1
+ 
+\end{nlnlisting}
+\caption{Deferred-length string type example: source}
+\label{fig:deferredlengthstringtypeexamplesource}
+\end{figure}
+
+\bb
+The DWARF in Figure \referfol{fig:deferredlengthstringtypeexampledwarf}
+describes this representation.
+\eb
+
+\begin{figure}[ht]
+\begin{dwflisting}
+\begin{alltt}
+
+1\$: \DWTAGvariable
+        \DWATname("s1")
+        \DWATtype(reference to 2\$)
+        \DWATlocation(...)
+
+2\$: \DWTAGstringtype
+        \DWATbytesize(8)
+        \DWATdatalocation(expression=
+            \DWOPpushobjectlocation
+            \DWOPderef)
+        \DWATstringlength(expression=
+            \DWOPpushobjectlocation
+            \DWOPplusuconst(4))
+
+\end{alltt}
+\end{dwflisting}
+\caption{Deferred-length string type example: DWARF}
+\label{fig:deferredlengthstringtypeexampledwarf}
+\end{figure}
+
+\bb
+If the compiler instead represents the string as two
+separate variables — one for the pointer to the allocated
+data and a second for the length — the DWARF in
+Figure \referfol{fig:deferredlengthstringtypeexamplealternatedwarf}
+could be used to describe the representation.
+\eb
+
+\begin{figure}[ht]
+\begin{dwflisting}
+\begin{alltt}
+
+1\$: \DWTAGvariable
+        \DWATname("s1")
+        \DWATtype(reference to 3\$)
+        \DWATlocation(...)
+        \DWATstringlength(reference to 2\$)
+
+2\$: \DWTAGvariable
+        \DWATname("s1_length")
+        \DWATartificial(1)
+        \DWATtype(reference to INTEGER)
+        \DWATlocation(...)
+
+3\$: \DWTAGstringtype
+        \DWATbytesize(4)
+        \DWATdatalocation(expression=
+            \DWOPpushobjectlocation
+            \DWOPderef)
+        \DWATstringlength(flag 1)
+
+\end{alltt}
+\end{dwflisting}
+\caption{Deferred-length string type example: alternate DWARF}
+\label{fig:deferredlengthstringtypeexamplealternatedwarf}
+\end{figure}
+
+\clearpage
+\bb
+\subsection{Deferred-length Array of Strings}
+\label{app:deferredlengtharrayofstrings}
+A deferred-length array of strings in Fortran, as shown
+in Figure \referfol{fig:deferredlengtharrayofstringsstringssource}
+would store the length of each element of the array as part
+of the array descriptor. The DWARF in Figure 
+\referfol{fig:deferredlengtharrayofstringsstringsdwarf}
+illustrates this representation.
+\eb
+
+\begin{figure}[ht]
+\begin{nlnlisting}
+
+     character (len=:), allocatable :: a (:)
+
+\end{nlnlisting}
+\caption{Deferred-length array of strings: source}
+\label{fig:deferredlengtharrayofstringsstringssource}
+\end{figure}
+
+\begin{figure}[ht]
+\begin{dwflisting}
+\begin{alltt}
+
+1\$: \DWTAGvariable
+        \DWATname("a")
+        \DWATtype(reference to 2$)
+        \DWATlocation(...)
+
+2\$: \DWTAGstringarraytype
+        \DWATtype(reference to 3$)
+        \DWATbytesize(20)
+        \DWATdatalocation(expression=
+            \DWOPpushobjectlocation
+            \DWOPderef)
+        \DWATallocated(...)
+        \DWATstringlength(expression=
+            \DWOPpushobjectlocation
+            \DWOPplusuconst(4))
+        \DWTAGsubrangetype
+            \DWATtype(reference to INTEGER)
+            \DWATlowerbound(...)
+            \DWATcount(...)
+            \DWATbytestride(...)
+
+3\$: \DWTAGbasetype
+        \DWATencoding(DW_ATE_ASCII)
+
+\end{alltt}
+\end{dwflisting}
+\caption{Deferred-length array of strings: DWARF}
+\label{fig:deferredlengtharrayofstringsstringsdwarf}
+\end{figure}
+
 
 \clearpage
 \section{Call Site Examples}
@@ -4010,7 +4155,7 @@ fn3 (long int x, long int (*fn4) (long int *))
     return z;
 }
 \end{nlnlisting}
-\caption{Call Site Example \#1: Source}
+\caption{Call site example \#1: source}
 \label{fig:callsiteexample1source}
 \end{figure}
 
@@ -4065,7 +4210,7 @@ L8:
     %reg3 = %reg3 + 32    ! Leave stack frame
     return
 \end{nlnlisting}
-\caption{Call Site Example \#1: Code}
+\caption{Call site example \#1: code}
 \label{fig:callsiteexample1code}
 \end{figure}
 
@@ -4215,7 +4360,7 @@ This is shown in Figure \refersec{fig:callsiteexample1dwarf}.
             \DWATlocation(\DWOPregone)
             ! Value of the 2nd argument can be computed using the preserved
             !   register 4 multiplied by 2
-            \DWATcallvalue(\DWOPlittwo{} \DWOPregfour{} 0 \DWOPmul)
+            \DWATcallvalue(\DWOPlittwo{} \DWOPbregfour{} 0 \DWOPmul)
         \DWTAGcallsiteparameter
             \DWATcallparameter(reference to formal parameter c in subprogram fn2)
             \DWATlocation(\DWOPregtwo)
@@ -4677,7 +4822,7 @@ void vec_add (int dst[], int src[], int len) {
 }
 
 \end{nlnlisting}
-\caption{SIMD Lane Example: C OpenMP Source}
+\caption{SIMD lane example: C OpenMP source}
 \label{fig:simdlaneexamplecopenmpsource}
 \end{figure}
 
@@ -4720,7 +4865,7 @@ void vec_add (int dst[], int src[], int len) {
     return
 
 \end{nlnlisting}
-\caption{SIMD Lane Example: Pseudo-Assembly Code}
+\caption{SIMD Lane Example: Pseudo-assembly code}
 \label{fig:simdlaneexamplepseudoassemblycode}
 \end{figure}
 
@@ -4767,7 +4912,7 @@ This function may be described in DWARF as shown in Figure
 
 \end{alltt}
 \end{dwflisting}
-\caption{SIMD Lane Example: DWARF Encoding}
+\caption{SIMD lane example: DWARF encoding}
 \label{fig:simdlaneexampledwarfencoding}
 \end{figure}
 \clearpage
@@ -4818,7 +4963,7 @@ TClass = class
 end;
 
 \end{nlnlisting}
-\caption{Property Example: Pascal Source}
+\caption{Property example: Pascal source}
 \label{fig:propertyexamplepascalsource}
 \end{figure}
 
@@ -4868,7 +5013,7 @@ Figure \referfol{fig:propertyexampledwarfencoding}.
             \DWATpropertyforward(ref to SetProp)
 \end{alltt}
 \end{dwflisting}
-\caption{Property Example: DWARF Encoding}
+\caption{Property example: DWARF encoding}
 \label{fig:propertyexampledwarfencoding}
 \end{figure}
 
@@ -4889,11 +5034,11 @@ Figure \referfol{fig:propertyexampledwarfencoding}.
         \DWATname("Indexed")
         \DWTAGpropertygetter           !          read GetValue;
             \DWATpropertyforward(ref to GetValue)
-        \DWTAGformalparameter          ! implicit _this
-        \DWTAGformalparameter          ! x (no default specified)
-        \DWTAGformalparameter          ! AIndex
-             \DWATdefaultvalue         !
-                 \DWOPlitone              ! default index =1
+            \DWTAGformalparameter      ! implicit _this
+            \DWTAGformalparameter      ! x (no default specified)
+            \DWTAGformalparameter      ! AIndex
+                \DWATdefaultvalue      !
+                    \DWOPlitone           ! default index =1
     !
     ! Stored property
     !
@@ -4957,7 +5102,7 @@ int x;
 printf<int, char, int> ("%c %d", x, 'x', 3);
 
 \end{nlnlisting}
-\caption{Variadic Template Example: \Cplusplus Source}
+\caption{Variadic template example: \Cplusplus source}
 \label{fig:variadictemplateexampleCplusplussource}
 \end{figure}
 
@@ -4995,7 +5140,7 @@ Figure \referfol{fig:basepartofvariadictemplateexampledwarfencoding}.
 
 \end{alltt}
 \end{dwflisting}
-\caption{Base Part of Variadic Template Example: DWARF Encoding}
+\caption{Base part of variadic template example: DWARF encoding}
 \label{fig:basepartofvariadictemplateexampledwarfencoding}
 \end{figure}
 
@@ -5043,7 +5188,7 @@ instantiations, is show in Figure
                   \DWATtype(reference to base type "int")
 \end{alltt}
 \end{dwflisting}
-\caption{Recursive Part of Variadic Template Example: DWARF Encoding}
+\caption{Recursive part of variadic template example: DWARF encoding}
 \label{fig:recursivepartofvariadictemplateexampledwarfencoding}
 \end{figure}
 
@@ -5133,7 +5278,7 @@ public:
 };
 
 \end{nlnlisting}
-\caption{Virtual Table Example: \Cplusplus Source}
+\caption{Virtual table example: \Cplusplus source}
 \label{fig:virtualtableexampleCplusplussource}
 \end{figure}
 
@@ -5159,7 +5304,7 @@ is shown in Figure \referfol{fig:virtualtableeexampledwarfencoding}.
         \DWTAGsubprogram
             \DWATname("doSomething")
             \DWATvirtuality(DW_VIRTUALITY_virtual)
-            \DWATvtableelemindex(0)
+            \DWATvtableslotindex(0)
             \DWATdeclaration(1)
 
     \DWTAGvtable
@@ -5169,7 +5314,7 @@ is shown in Figure \referfol{fig:virtualtableeexampledwarfencoding}.
 
 \end{alltt}
 \end{dwflisting}
-\caption{Virtual Table Example: DWARF Encoding}
+\caption{Virtual table example: DWARF encoding}
 \label{fig:virtualtableeexampledwarfencoding}
 \end{figure}
 

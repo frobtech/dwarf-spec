@@ -86,6 +86,7 @@ not shown.
 &\DWATbitsize{} \\*
 &\DWATbitstride{} \\*
 &\DWATbytesize{} \\*
+\bbeb&\DWATbytestride{} \\*
 &\DWATdatalocation{} \\*
 &\DWATdeclaration{} \\*
 %\DWATdescription{} \\*
@@ -94,6 +95,9 @@ not shown.
 &\DWATrank{} \\*
 &\DWATspecification{} \\*
 &\DWATstartscope{} \\*
+\bbeb&\DWATstringlength \\*
+\bbeb&\DWATstringlengthbitsize \\*
+\bbeb&\DWATstringlengthbytesize \\* 
 &\DWATtype{} \\*
 &\DWATvisibility{} \\
 
@@ -345,7 +349,9 @@ not shown.
 &\DWATisoptional{} \\*
 &\DWATlocation{} \\*
 &\DWATname{} \\*
-\db
+\bbeb&\DWATstringlength \\*
+\bbeb&\DWATstringlengthbitsize \\*
+\bbeb&\DWATstringlengthbytesize \\*
 &\DWATtype{} \\*
 &\DWATvariableparameter{} \\
 
@@ -476,6 +482,9 @@ not shown.
 %\DWATdescription{} \\*
 &\DWATmutable{} \\*
 &\DWATname{} \\*
+\bbeb&\DWATstringlength \\*
+\bbeb&\DWATstringlengthbitsize \\*
+\bbeb&\DWATstringlengthbytesize \\*
 &\DWATtype{} \\*
 &\DWATvisibility{} \\*
 
@@ -676,8 +685,8 @@ not shown.
 \hline
 \DWTAGstringtype
 &\DECL  \\*
-&\DWATalignment{} \\*
 &\DWATaccessibility{}  \\*
+&\DWATalignment{} \\*
 &\DWATallocated{}  \\*
 &\DWATassociated{}  \\*
 &\DWATbitsize{}  \\*
@@ -691,6 +700,30 @@ not shown.
 &\DWATstringlengthbitsize{}  \\*
 &\DWATstringlengthbytesize{}  \\*
 &\DWATvisibility{}  \\
+
+\hline
+\DWTAGstringarraytype
+\bbeb&\DECL  \\*
+\bbeb&\DWATaccessibility{}  \\*
+\bbeb&\DWATalignment{}  \\*
+\bbeb&\DWATallocated{}  \\*
+\bbeb&\DWATassociated{}  \\*
+\bbeb&\DWATbitsize{}  \\*
+\bbeb&\DWATbitstride{}  \\*
+\bbeb&\DWATbytesize{}  \\*
+\bbeb&\DWATbytestride{} \\*
+\bbeb&\DWATdatalocation{}  \\*
+\bbeb&\DWATdeclaration{}  \\*
+\bbeb&\DWATname{}  \\*
+\bbeb&\DWATordering{}  \\*
+\bbeb&\DWATrank{}  \\*
+\bbeb&\DWATspecification{}  \\*
+\bbeb&\DWATstartscope{}  \\*
+\bbeb&\DWATstringlength{}  \\*
+\bbeb&\DWATstringlengthbitsize{}  \\*
+\bbeb&\DWATstringlengthbytesize{}  \\*
+\bbeb&\DWATtype{}  \\*
+\bbeb&\DWATvisibility{}  \\
 
 \hline
 \DWTAGstructuretype
@@ -754,7 +787,7 @@ not shown.
 &\DWATtype{}  \\*
 &\DWATvisibility{}  \\*
 &\DWATvirtuality{}  \\*
-&\bbeb \DWATvtableelemindex  \\
+&\bbeb \DWATvtableslotindex  \\
 
 \hline
 \DWTAGsubroutinetype
@@ -926,6 +959,9 @@ not shown.
 \db
 &\DWATspecification{}    \\*
 &\DWATstartscope{}    \\*
+\bbeb&\DWATstringlength \\*
+\bbeb&\DWATstringlengthbitsize \\*
+\bbeb&\DWATstringlengthbytesize \\*
 &\DWATtype{}    \\*
 &\DWATvisibility{}    \\
 

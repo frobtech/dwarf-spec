@@ -1069,7 +1069,7 @@ to evaluating the location expression.
 
 If a class type has more than one virtual table, the \DWATvtablelocation{}
 attribute provides the location of the virtual table to which the
-\DWATvtableelemindex{} attribute of its member function entries refers
+\DWATvtableslotindex{} attribute of its member function entries refers
 (see Section \refersec{chap:memberfunctionentries}).
 
 If a class has no \DWATvtablelocation, it inherits the \DWATvtablelocation{}
@@ -1379,6 +1379,15 @@ or a \DWATbitsize{} attribute\addtoindexx{bit size attribute} whose
 is the amount
 of storage needed to hold the value of the data member.
 
+\needlines{5}
+\bb
+For a data member with a string type, where the size is dynamic
+and stored in a separate member of the containing type
+(for example, a Fortran deferred-length array), the entry may
+have a \DWATstringlength{} attribute, as described in Section
+\refersec{chap:stringtypeentries}.
+\eb
+
 \textit{For showing nested and packed records and arrays,
 see Appendix \refersec{app:pascalexample} and
 \refersec{app:ccppbitfieldexamples}.}
@@ -1451,9 +1460,9 @@ function, then that entry has a
 \DWATexplicitDEFN{} attribute.
 
 \needlines{6}
-An\hypertarget{chap:DWATvtableelemindexvirtualtablevtableslotindex}{}
+An\hypertarget{chap:DWATvtableslotindexvirtualtablevtableslotindex}{}
 entry for a virtual function also has a
-\DWATvtableelemindexDEFN{}
+\DWATvtableslotindexDEFN{}
 \addtoindexi{attribute}{vtable element index attribute} whose value contains
 \bb
 a constant, which is the zero-based index of the slot 
@@ -2000,8 +2009,7 @@ A string type is represented by a debugging information entry
 with the tag \DWTAGstringtypeTARG.
 If a name has been given to
 the string type in the source program, then the corresponding
-string type entry has a
-\DWATname{} attribute
+string type entry has a \DWATname{} attribute
 \addtoindexx{name attribute}
 whose value is a null-terminated string containing the string type name.
 
@@ -2035,7 +2043,7 @@ storage needed to hold a value of the string type.
 The\hypertarget{chap:DWATstringlengthstringlengthofstringtype}{}
 string type entry may also have a
 \DWATstringlengthDEFN{} attribute\addtoindexx{string length attribute}
-whose value is either
+whose value is:
 \bb
 (a)
 \eb
@@ -2043,15 +2051,19 @@ a \hyperlinkx{chap:classreference}{reference}
 (see Section \ref{chap:staticanddynamicvaluesofattributes})
 \bb
 to another debugging information entry that provides the
-value of
-\eb
-the length of the
-\bb
-string, or (b) a location expression
+value of the length of the string, 
+(b) a location expression
 \eb
 yielding the location
-where the length of the string is stored in the program.
-If the \DWATstringlengthNAME{} attribute is not present, the size
+where the length of the string is stored in the program, or
+\bb
+(c) a flag that indicates that each variable or data member
+\addtoindexx{flag attribute for string length}
+of this type has a \DWATstringlength{} attribute that provides
+the string length for that instance of the string type.
+\eb
+
+If a \DWATstringlengthNAME{} attribute is not present, the size
 of the string is assumed to be the amount of storage that is
 allocated for the string (as specified by the \DWATbytesize{}
 or \DWATbitsize{} attribute).
@@ -2083,6 +2095,34 @@ is the same as the
 \end{itemize}
 In \DWARFVersionV{}, \DWATbytesize{} always specifies the amount of storage
 allocated for objects of the string type.}
+\needlines{6}
+\bb
+\section{String Array Type Entries}
+\label{chap:stringarraytypeentries}
+\textit{In Fortran, an array of strings declares an array of
+string elements, all of which have a common size.}
+
+A string array type is represented by a debugging information
+entry with the tag \DWTAGstringarraytypeTARG. It has the same
+attributes and children as \DWTAGarraytype{}
+(see Section \refersec{chap:arraytypeentries}),
+with the following exceptions:
+
+\begin{enumerate}
+\item
+A string array type entry may not have a \DWATtensor{} attribute.
+\item
+The \DWATtype{} entry, if present, refers to a type that describes
+how each character of the string elements is encoded and interpreted,
+as described in Section \refersec{chap:stringtypeentries} for string
+type entries.
+\item
+A string array type entry may also have any of the other attributes
+of a string type, including \DWATstringlength{}, as described in
+Section \refersec{chap:stringtypeentries} for string type entries.
+These attributes describe the encoding of the string elements of the array.
+\eb
+\end{enumerate}
 
 \needlines{6}
 \section{Set Type Entries}

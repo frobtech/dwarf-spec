@@ -88,6 +88,7 @@ described in Chapters
 \DWTAGsharedtype,
 \DWTAGskeletonunit,
 \DWTAGstringtype,
+\bb\eb\DWTAGstringarraytype,
 \DWTAGstructuretype,
 \DWTAGsubprogram,
 \DWTAGsubrangetype,
@@ -803,8 +804,8 @@ The attributes are listed in Table \referfol{tab:attributenames}.
            {line number information for unit}\\
 \DWATstringlengthTARG
 &\hyperlinki{chap:DWATstringlengthstringlengthofstringtype}
-           {String length of string type}
-           {string length of string type} \\
+           {String length of string type \bbeb{} or object}
+           {string length of string type or object} \\
 \DWATstringlengthbitsizeTARG
 &\hyperlinki{chap:DWATstringlengthstringlengthofstringtype}
            {Size of string length of string type}
@@ -880,12 +881,12 @@ The attributes are listed in Table \referfol{tab:attributenames}.
         {Visibility of declaration}
         {visibility of declaration} \\*
 \bb
-\DWATvtableelemindexTARG
-\footnote{\DWATvtableelemindex{} is new in DWARF Version 6. It replaces
+\DWATvtableslotindexTARG
+\footnote{\DWATvtableslotindex{} is new in DWARF Version 6. It replaces
 	\texttt{DW\_AT\_vtable\_elem\_location}
 		\addtoindexx{DW\_AT\_vtable\_elem\_location (deprecated)},
 	which is deprecated.}
-&\hyperlinki{chap:DWATvtableelemindexvirtualtablevtableslotindex}
+&\hyperlinki{chap:DWATvtableslotindexvirtualtablevtableslotindex}
         {Vtable slot index}
         {vtable slot index} \\
 \DWATvtablefortypeTARG
@@ -2047,10 +2048,8 @@ operand of a \DWFORMsecoffset{} location list.  The offset identifies the
 first entry of a location list whose entries are to be regarded as part of
 the current location list, up to the \DWRLEendoflist{} entry.
 \eb
-
 \end{enumerate}
 
-\needlines{12}
 \section{Entry Address}
 \label{chap:entryaddress}
 \textit{The entry or first executable instruction generated
@@ -2076,12 +2075,11 @@ or, if it is of class
 when added to the base address of the function, gives the entry
 address.
 
-
 If no \DWATentrypcNAME{} attribute is present,
 then the entry address is assumed to be the same as the
 base address of the containing scope.
 
-
+\needlines{6}
 \section{Static and Dynamic Values of Attributes}
 \label{chap:staticanddynamicvaluesofattributes}
 

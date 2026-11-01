@@ -1583,6 +1583,8 @@ with null bytes.}
 %\bbeb \DWTAGformalparameterpack~\ddag 	& 0x51 \\    From 250516.1, reverted by 250925.1
 \bbeb \DWTAGvtable~\ddag	& 0x50  \\
 \bbeb \DWTAGpack~\ddag		& 0x51	\\
+\bbeb \DWTAGstringarraytype~\ddag
+							& 0x52	\\
 \DWTAGlouser				& 0x4080\\
 \DWTAGhiuser				& \xffff\\
 \end{longtable}
@@ -1785,14 +1787,16 @@ Table \referfol{tab:attributeencodings}.
 \DWATdiscrvalue		&0x16	&\CLASSconstant
 								\addtoindexx{discriminant value attribute}  \\
 \DWATvisibility		&0x17	&\CLASSconstant
-								\addtoindexx{visibility attribute} \\
+								\addtoindexx{visibility attribute}  \\
 \DWATimport			&0x18	&\CLASSreference
-								\addtoindexx{import attribute}  \\
-\bbeb
+								\addtoindexx{import attribute} \\
+\bbeb 
 \DWATstringlength	&0x19	&\CLASSlocexpr,
 							\CLASSloclist,
-							\CLASSreference
-								\addtoindexx{string length attribute}  \\
+							\CLASSreference,
+								\addtoindexx{string length attribute}
+							\bbeb \CLASSflag
+								\addtoindexx{flag attribute for string length}  \\
 \DWATcommonreference&0x1a	&\CLASSreference
 								\addtoindexx{common reference attribute}  \\
 \DWATcompdir		&0x1b	&\CLASSstring
@@ -2121,7 +2125,7 @@ Table \referfol{tab:attributeencodings}.
 \bbeb
 \DWATalloctype~\ddag&0x96&	\CLASSreference \\
 \bbeb
-\DWATvtableelemindex~\ddag
+\DWATvtableslotindex~\ddag
 					&0x97&	\CLASSconstant \\
 \bbeb
 \DWATvtablefortype~\ddag
@@ -3655,13 +3659,12 @@ Table \refersec{tab:orderingencodings}.
 \end{longtable}
 \end{centering}
 
-
+\needlines{12}
 \section{Discriminant Lists}
 \label{datarep:discriminantlists}
 
 The descriptors used in
-\addtoindexx{discriminant list attribute}
-the
+\addtoindexx{discriminant list attribute} the
 \DWATdiscrlist{} attribute are
 encoded as 1-byte constants. The
 defined values are given in
@@ -3790,9 +3793,8 @@ Table \refersec{tab:linenumberstandardopcodeencodings}.
   \multicolumn{2}{l}{\ddagnewinversionx}
 \endlastfoot
 
-\bb
+\bbeb
 \DWLNSextendedop~\ddag	&0x00 \\
-\eb
 \DWLNScopy				&0x01 \\
 \DWLNSadvancepc			&0x02 \\
 \DWLNSadvanceline		&0x03 \\
@@ -3808,7 +3810,6 @@ Table \refersec{tab:linenumberstandardopcodeencodings}.
 \end{longtable}
 \end{centering}
 
-\clearpage
 \needlines{12}
 The encodings for the extended opcodes are given in
 \addtoindexx{line number opcodes!extended opcode encoding}
@@ -3845,7 +3846,7 @@ Table \refersec{tab:linenumberextendedopcodeencodings}.
 \end{longtable}
 \end{centering}
 
-\needlines{6}
+\needlines{16}
 The encodings for the line number header entry formats are given in
 \addtoindexx{line number opcodes!file entry format encoding}
 Table \refersec{tab:linenumberheaderentryformatencodings}.
@@ -4363,7 +4364,7 @@ by the index of the position of their corresponding offset in the
 array of offsets, which indirectly specifies the offset to the
 target list.
 
-\needlines{6}
+\needlines{16}
 \section{Dependencies and Constraints}
 \label{datarep:dependenciesandconstraints}
 The debugging information in this format is intended to
@@ -4561,7 +4562,7 @@ code, and the attribute value.
 \DWATvariableparameter,
 \DWATvirtuality,
 \DWATvisibility,
-\bbeb \DWATvtableelemindex
+\bbeb \DWATvtableslotindex
 }
 \end{center}
 \simplerule[\textwidth]
@@ -4826,7 +4827,7 @@ uint32_t /* must be a 32-bit integer type */
     }
 
 \end{nlnlisting}
-\caption{Name Table Hash Function Definition}
+\caption{Name table hash function definition}
 \label{fig:nametablehashfunctiondefinition}
 \end{figure}
 
