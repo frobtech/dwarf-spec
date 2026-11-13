@@ -2265,14 +2265,28 @@ debugging information entries or data bytes.
 
 \item \CLASSconstant \\
 \hypertargetx{datarep:classconstant}{}
-There are eight forms of constants. There are fixed length
-constant data forms for one-, two-, four-, eight- and sixteen-byte values
-(respectively,
+There are
+\bb
+thirteen
+\eb
+forms of constants. There are fixed length
+constant data forms for one-, two-, four-, eight- and sixteen-byte
+\bb
+constants for unsigned and non-signed values (namely,
+\eb
 \DWFORMdataoneTARG,
 \DWFORMdatatwoTARG,
 \DWFORMdatafourTARG,
 \DWFORMdataeightTARG{} and
-\DWFORMdatasixteenTARG).
+\DWFORMdatasixteenTARG),
+\bb
+and similarly for signed values (namely,
+\DWFORMsdataoneTARG,
+\DWFORMsdatatwoTARG,
+\DWFORMsdatafourTARG,
+\DWFORMsdataeightTARG{} and
+\DWFORMsdatasixteenTARG).
+\eb
 There are variable length constant data forms encoded using
 \SLEB{} numbers (\DWFORMsdataTARG) and
 \ULEB{} numbers (\DWFORMudataTARG).
@@ -2281,29 +2295,20 @@ There is also an implicit constant (\DWFORMimplicitconst,
 see Section \refersec{datarep:attributeencodingsimplicitconst}),
 whose value is provided as part of an abbreviation specification.
 \eb
-\needlines{4}
-The data in
-\DWFORMdataone,
-\DWFORMdatatwo,
-\DWFORMdatafour{},
-\DWFORMdataeight{} and
-\DWFORMdatasixteen{}
-can be anything. Depending on context, it may
-be a signed integer, an unsigned integer, a floating-point
-constant, or anything else. A consumer must use context to
-know how to interpret the bits, which if they are target
-machine data (such as an integer or floating-point constant)
-will be in target machine \byteorder.
 
-\textit{If one of the \DWFORMdatanTARG{}
-forms is used to represent a
-signed or unsigned integer, it can be hard for a consumer
-to discover the context necessary to determine which
-interpretation is intended. Producers are therefore strongly
-encouraged to use \DWFORMsdata{} or
-\DWFORMudata{} for signed and
-unsigned integers respectively, rather than
-\DWFORMdatan{}.}
+\needlines{4}
+\bb
+The \DWFORMdatan{} forms provide a fixed amount of data. A consumer
+must use context to know how to interpret the bits, which if they are
+target machine data, are in target machine byte order. Where the context
+calls for an integer, the data is interpreted as an unsigned integer;
+if the value is used in a context with a width larger than the form,
+it is zero-extended.
+
+The \DWFORMsdatan{} forms provide a fixed amount of data encoding a signed
+integer in target machine byte order. If the value is used in a context
+with a width larger than the form, it is sign-extended.
+\eb
 
 \needlines{8}
 \item \CLASSflag \\
@@ -2754,7 +2759,11 @@ Table \referfol{tab:attributeformencodings}.
 \bbeb \DWFORMstrpeight~\ddag    &0x2d &\CLASSstring \\
 \bbeb \DWFORMstrpsupeight~\ddag &0x2e &\CLASSstring \\
 \bbeb \DWFORMaddroffset~\ddag   &0x2f &\CLASSaddress \\
-
+\bbeb \DWFORMsdataone~\ddag		&0x30 &\CLASSconstant \\
+\bbeb \DWFORMsdatatwo~\ddag		&0x31 &\CLASSconstant \\
+\bbeb \DWFORMsdatafour~\ddag	&0x32 &\CLASSconstant \\
+\bbeb \DWFORMsdataeight~\ddag	&0x33 &\CLASSconstant \\
+\bbeb \DWFORMsdatasixteen~\ddag	&0x34 &\CLASSconstant \\
 \end{longtable}
 \end{centering}
 

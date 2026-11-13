@@ -106,8 +106,6 @@ For a type with simple encodings, the type entry may have a \DWATbias{} attribut
 \hypertargeti{chap:DWATbiassimpleencodingbias}{}{bias added to an encoded value}
 whose value is an integer constant which is added to the encoded value to
 determine the value of an object of the type in the source program.
-If the \DWATbias{} is encoded using \DWFORMdatan{}, then the bias value
-is treated as an unsigned integer.
 \eb
 
 
@@ -1691,10 +1689,6 @@ attribute\addtoindexx{discriminant value attribute}
 whose value represents the discriminant value selecting
 this variant.
 \db
-The number is signed
-if the tag type for the variant part containing this variant
-is a signed type. The number is unsigned if the tag type is
-an unsigned type.
 
 \needlines{5}
 Alternatively,\hypertarget{chap:DWATdiscrlistlistofdiscriminantvalues}{}
@@ -1708,13 +1702,18 @@ mixture of discriminant values and discriminant ranges.
 Each item on the list is prefixed with a discriminant value
 descriptor that determines whether the list item represents
 a single label or a label range. A single case label is
-represented as a \SLEB{} or \ULEB{} number as defined above for the
+represented as a \SLEB{} or \ULEB{} number.
+\db
 \addtoindexx{discriminant value attribute}
-\DWATdiscrvalue{}
-attribute. A label range is represented by two \SLEB{} or
+A label range is represented by two \SLEB{} or
 \ULEB{} numbers, the low value of the range followed by the
-high value. Both values follow the rules for signedness just
-described. The discriminant value descriptor is an integer
+high value.
+\bb
+Values are signed if the tag type for the variant part containing
+this variant is a signed type, and unsigned if the tag type is an
+unsigned type.
+\eb
+The discriminant value descriptor is an integer
 constant that may have one of the values given in
 Table \refersec{tab:discriminantdescriptorvalues}.
 
