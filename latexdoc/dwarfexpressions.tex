@@ -413,7 +413,9 @@ This index is relative to the value of the
 \textit{The \DWOPconstxNAME{} operation is provided for constants
 that require link-time relocation but should not be
 interpreted by the consumer as a relocatable address
-(for example, offsets to thread-local storage).}
+(for example, offsets to thread-local storage
+\bb
+or dynamically linked storage\eb).}
 
 \needlines{8}
 \itembfnl{\DWOPconsttypeTARG~(ref\_udata REF\_DIE, block1 VAL)\bbeb}
@@ -1304,6 +1306,63 @@ to describe using ordinary DWARF location expressions.
 Instead of forcing complex thread-local storage calculations into
 the DWARF expressions, the \DWOPformtlslocation{} allows the consumer
 to perform the computation based on the run-time environment.}
+
+\needlines{4}
+\bb
+\itembfnl{\DWOPformdlslocationTARG}
+\stackdiagrambbeb {DLS\_OFFSET} {\textit{location}} {1-1}
+The \DWOPformdlslocationNAME{}
+operation is analogous to \DWOPformtlslocation{}, but for
+\addtoindex{dynamically linked storage} rather than thread-local
+storage. It pops a value from the stack, which must have an
+integer type, translates this value (whose meaning is defined by
+the run-time environment, as with \DWOPformtlslocation{}) into a
+memory location in the default address space within the dynamically
+linked storage for the executable or shared library containing this
+DWARF expression, and pushes the location onto the stack.
+
+\needlines{6}
+\textit{Some object file formats and run-time environments support
+dynamically linked storage (DLS), in which writable static data
+associated with an executable or shared library is allocated
+dynamically at a run-time address independent of the object's load
+image. Unlike \DWOPformtlslocation{}, dynamically linked storage is
+not thread\dash local and does not require a current thread context;
+it requires only the same memory context as other memory locations.
+As with \DWOPformtlslocation{}, the offset value is typically pushed
+onto the DWARF stack by one of the \DWOPconstnx{} or \DWOPconstx{}
+operations prior to \DWOPformdlslocation{}, allowing the consumer to
+form the memory location using run-time environment information.}
+
+\needlines{10}
+\textit{For example, in an ELF object file where the link editor may
+place a variable either in dynamically linked storage or in an ordinary
+loadable segment, a producer can emit a single link-time-agnostic
+location expression referencing an address-sized ELF relocated value at
+index $I$ in \dotdebugaddr{} (where the link editor sets the
+most-significant bit when encoding a zero-based DLS offset and leaves it
+clear for an ordinary virtual address):}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\DWOPconstx{}($I$)       & \textit{push raw relocated value $V$} \\
+\DWOPdup{}               & \textit{duplicate $V$} \\
+\DWOPlitzero{}           & \textit{push 0} \\
+\DWOPge{}                & \textit{signed $V \ge 0$ (sign bit clear)?} \\
+\DWOPbra{}(8)            & \textit{if non-DLS, skip 8 bytes to \DWOPdrop{}} \\
+\DWOPlitone{}            & \textit{clear sign bit (logical shift)} \\
+\DWOPshl{}               & \\
+\DWOPlitone{}            & \\
+\DWOPshr{}               & \\
+\DWOPformdlslocation{}   & \textit{form DLS location from offset} \\
+\DWOPskip{}($L$)         & \textit{skip \DWOPdrop{} and \DWOPaddrx{}($I$)} \\
+\DWOPdrop{}              & \textit{discard $V$} \\
+\DWOPaddrx{}($I$)        & \textit{form ordinary memory location}
+\end{tabular}
+\end{center}
+\textit{Here $L$ is the byte length of \DWOPdrop{} plus
+\DWOPaddrx{}($I$). An equivalent sequence using an inline address-sized
+\DWOPconstnu{} and \DWOPaddr{} works without \dotdebugaddr{}.}
+\eb
 
 \needlines{6}
 \itembfnl{\DWOPcallframecfaTARG}
